@@ -39,7 +39,7 @@ export default function CleanTable() {
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-2 text-muted">
           <span>customers.csv</span>
-          <span aria-live="polite">{done >= rows.length ? "all rows clean" : `${done}/${rows.length} cleaned`}</span>
+          <span>{done >= rows.length ? "all rows clean" : `${done}/${rows.length} cleaned`}</span>
         </div>
         <div className="grid grid-cols-[1.3fr_1fr_0.8fr] px-4 py-2 text-muted">
           {heads.map((h) => (
