@@ -16,9 +16,9 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The page is `src/app/page.tsx`. All site content (profile, about, projects, skills) is in `src/data/site.ts`, so edit that file to update the site. The animated table is `src/components/CleanTable.tsx`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Fonts are loaded with `next/font/google` in `src/app/layout.tsx`: Bricolage Grotesque for text and Geist Mono for monospace.
 
 ## Learn More
 
