@@ -73,7 +73,7 @@ export const projects: Project[] = [
   {
     title: "Excel Sales Dashboard",
     summary:
-      "A messy sales dataset cleaned step by step in a workbook with a cleaning log, summary tables and an interactive one-page dashboard. Built with an AI coding assistant; Excel-side checks were done in Excel itself.",
+      "A messy sales dataset cleaned step by step in a workbook with a cleaning log, summary tables and an interactive one-page dashboard. Built with an AI coding assistant and checked in Excel 365 only; not tested in LibreOffice or on Mac.",
     stack: ["Excel","Python","openpyxl"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/excel-sales-dashboard",
@@ -121,7 +121,7 @@ export const projects: Project[] = [
   {
     title: "Job Alert Automation",
     summary:
-      "A daily job digest: fetches postings, scores fit against my profile with an LLM, and prints the best matches. Includes an n8n workflow and a scheduled script. Tested on synthetic postings.",
+      "A daily job digest: fetches postings, scores fit against my profile with an LLM, and prints the best matches. Includes an n8n workflow and a scheduled script. Dry run works on made-up postings; not run with a live key.",
     stack: ["Python","n8n","Gemini API"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/job-alert-automation",
@@ -137,7 +137,7 @@ export const projects: Project[] = [
   {
     title: "Job Fit Extension",
     summary:
-      "A Chrome extension: press Alt+Shift+F on a job page to get a 0-10 fit score, matched skills and gaps. Tested in mock mode.",
+      "A Chrome extension: press Alt+Shift+F on a job page to get a 0-10 fit score, matched skills and gaps. Tested in mock mode; the live Gemini call is untested.",
     stack: ["JavaScript","Chrome extension","Gemini API"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/job-fit-extension",
