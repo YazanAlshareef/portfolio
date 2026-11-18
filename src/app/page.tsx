@@ -188,12 +188,14 @@ export default function Home() {
           <p className="mt-4 max-w-xl text-lg text-muted">
             Looking for an AI or data internship. Email me and I will reply.
           </p>
-          <a
-            href={`mailto:${profile.email}`}
-            className={`mt-6 inline-block rounded-md bg-clean px-5 py-3 font-medium text-background ${focus}`}
-          >
-            {profile.email}
-          </a>
+          {profile.email && (
+            <a
+              href={`mailto:${profile.email}`}
+              className={`mt-6 inline-block rounded-md bg-clean px-5 py-3 font-medium text-background ${focus}`}
+            >
+              {profile.email}
+            </a>
+          )}
         </section>
       </main>
 
