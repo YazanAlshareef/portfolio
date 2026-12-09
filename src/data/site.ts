@@ -55,6 +55,7 @@ export const projects: Project[] = [
       "A bilingual web app for Quran teachers and students: teachers grade each surah and chat with students; students track all 114 surahs on a colour-coded grid. Includes dark mode and notifications.",
     stack: ["TypeScript", "Vite", "Node server"],
     status: "done",
+    demo: "https://quran-henna-psi.vercel.app",
   },
   {
     title: "Keys of Dunya",
@@ -62,6 +63,7 @@ export const projects: Project[] = [
       "A website of Arabic content with translations, tooltips and explanations. I wrote Python scripts to fix Arabic encoding and translations across the data.",
     stack: ["TypeScript", "Vite", "Python"],
     status: "done",
+    demo: "https://keys-of-dunya.vercel.app",
   },
   {
     title: "Pokemon Game in C++",
@@ -101,6 +103,7 @@ export const projects: Project[] = [
     stack: ["Next.js","TypeScript","Gemini API"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/handbook-rag-chatbot",
+    demo: "https://handbook-rag-chatbot.vercel.app",
   },
   {
     title: "RAG Eval Harness",
@@ -149,6 +152,7 @@ export const projects: Project[] = [
     stack: ["JavaScript","HTML","CSS"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/keyboard-cheatsheet",
+    demo: "https://keyboard-cheatsheet.vercel.app",
   },
   {
     title: "Excel Automation Scripts",
