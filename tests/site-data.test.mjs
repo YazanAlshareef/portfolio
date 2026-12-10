@@ -1,0 +1,34 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { profile, projects, next } from "../src/data/site.ts";
+
+const all = [...projects, ...next];
+const STATUSES = new Set(["live", "building", "done", "planned"]);
+
+test("every project has a title, summary, stack and known status", () => {
+  for (const p of all) {
+    assert.ok(p.title.trim(), "empty title");
+    assert.ok(p.summary.trim().length > 20, `short summary: ${p.title}`);
+    assert.ok(p.stack.length > 0, `no stack: ${p.title}`);
+    assert.ok(STATUSES.has(p.status), `bad status: ${p.title}`);
+  }
+});
+
+test("project titles are unique", () => {
+  const titles = all.map((p) => p.title);
+  assert.equal(new Set(titles).size, titles.length);
+});
+
+test("repo links point to the owner's GitHub over https", () => {
+  for (const p of all) {
+    if (p.repo) assert.match(p.repo, /^https:\/\/github\.com\/YazanAlshareef\/[\w.-]+$/, p.title);
+  }
+});
+
+test("demo and profile links are absolute https URLs", () => {
+  const urls = [...all.map((p) => p.demo).filter(Boolean), profile.github, profile.linkedin];
+  for (const u of urls) {
+    const parsed = new URL(u);
+    assert.equal(parsed.protocol, "https:", u);
+  }
+});
