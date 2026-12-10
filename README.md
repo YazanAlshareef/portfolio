@@ -1,39 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+My personal site: who I am, what I'm studying, and the projects I've built, with links to each repo and live demo.
 
-First, run the development server:
+Live: https://portfolio-yazanalshareef.vercel.app
+
+## Stack
+
+- Next.js 16 (App Router) and React 19
+- Tailwind CSS 4
+- TypeScript
+- Deployed on Vercel. Every push to `main` deploys; other branches get a preview.
+
+## Run it locally
+
+Needs Node.js 22 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-The page is `src/app/page.tsx`. All site content (profile, about, projects, skills) is in `src/data/site.ts`, so edit that file to update the site. The animated table is `src/components/CleanTable.tsx`.
+| What | File |
+|---|---|
+| All site content (profile, about, projects, skills) | `src/data/site.ts` |
+| The page | `src/app/page.tsx` |
+| Fonts and metadata | `src/app/layout.tsx` (Bricolage Grotesque, Geist Mono via `next/font/google`) |
+| Animated table | `src/components/CleanTable.tsx` |
+| Styles | `src/app/globals.css` |
 
-Fonts are loaded with `next/font/google` in `src/app/layout.tsx`: Bricolage Grotesque for text and Geist Mono for monospace.
+To add or change a project, edit the `projects` list in `src/data/site.ts`. A `demo` link only shows when it is set.
 
-## Learn More
+## CI
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub Actions runs `npm run lint` and `npm run build` on pushes to `main` and on pull requests.
 
 ## Diagrams
 
