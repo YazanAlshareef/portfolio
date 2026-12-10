@@ -36,7 +36,7 @@ To add or change a project, edit the `projects` list in `src/data/site.ts`. A `d
 
 ## CI
 
-GitHub Actions runs `npm run lint` and `npm run build` on every push and pull request.
+GitHub Actions runs `npm run lint` and `npm run build` on pushes to `main` and on pull requests.
 
 ## Diagrams
 
