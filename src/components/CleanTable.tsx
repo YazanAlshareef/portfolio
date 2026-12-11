@@ -14,21 +14,14 @@ const heads = ["name", "city", "amount"];
 
 export default function CleanTable() {
   const [done, setDone] = useState(0);
-  const [run, setRun] = useState(0);
 
+  // one timer per step; stops by itself once every row is clean
   useEffect(() => {
+    if (done >= rows.length) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const id = setInterval(() => {
-      setDone((d) => {
-        if (d >= rows.length) {
-          clearInterval(id);
-          return d;
-        }
-        return d + 1;
-      });
-    }, reduced ? 0 : 650);
-    return () => clearInterval(id);
-  }, [run]);
+    const id = setTimeout(() => setDone((d) => Math.min(d + 1, rows.length)), reduced ? 0 : 650);
+    return () => clearTimeout(id);
+  }, [done]);
 
   return (
     <figure className="w-full">
@@ -69,10 +62,7 @@ export default function CleanTable() {
         <span>Messy in, clean out. This is the work I like most.</span>
         <button
           type="button"
-          onClick={() => {
-            setDone(0);
-            setRun((n) => n + 1);
-          }}
+          onClick={() => setDone(0)}
           className="rounded-md border border-line px-3 py-1 font-medium text-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
           Replay
