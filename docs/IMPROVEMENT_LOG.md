@@ -41,6 +41,7 @@ Component and data-flow diagrams are in `docs/diagrams/` (components.md, data-fl
 ### Status
 
 All branches are local. Nothing is pushed or merged. They wait for the owner's approval.
+(Superseded: see the 2026-12-12 status update below.)
 
 ## 2026-12-12, status update
 
