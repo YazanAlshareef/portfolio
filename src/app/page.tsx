@@ -103,7 +103,7 @@ export default function Home() {
               <li
                 key={p.title}
                 style={{ top: `${5 + i * 1.5}rem` }}
-                className="sticky mb-6 rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8"
+                className="mb-6 rounded-2xl [@media(min-width:40rem)_and_(min-height:50rem)]:sticky border border-line bg-surface p-6 shadow-sm sm:p-8"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-2xl font-semibold">{p.title}</h3>
