@@ -1,115 +1,274 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f2f5f4;
-  --foreground: #12202a;
-  --muted: #475862;
-  --line: #d3dcdb;
-  --surface: #ffffff;
-  --clean: #0f766e;
-  --dirty: #b45309;
+  --ink: #0e0d0b;
+  --ink-2: #181613;
+  --paper: #efe9df;
+  --muted: #a39b8f;
+  --line: rgb(239 233 223 / 0.12);
+  --accent: #ff6a3d;
+  --clean: #7ee0c0;
+  --dirty: #f3b45a;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--ink);
+  --color-surface: var(--ink-2);
+  --color-foreground: var(--paper);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-surface: var(--surface);
+  --color-accent: var(--accent);
   --color-clean: var(--clean);
   --color-dirty: var(--dirty);
   --font-sans: var(--font-display);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0c1a21;
-    --foreground: #e8f0f0;
-    --muted: #9db0b6;
-    --line: #213540;
-    --surface: #12262f;
-    --clean: #5eead4;
-    --dirty: #fbbf24;
-  }
-}
-
 html {
-  scroll-behavior: smooth;
+  background: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Scroll progress bar: CSS scroll-driven animation, no JavaScript. */
-.progress {
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* Film grain over everything. Static SVG noise, no animation. */
+.grain {
   position: fixed;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--clean);
-  transform-origin: left;
-  transform: scaleX(0);
-  z-index: 50;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@supports (animation-timeline: scroll()) {
-  .progress {
-    animation: grow linear both;
-    animation-timeline: scroll(root);
-  }
-  /* Section content fades up as it enters the viewport. */
-  .reveal {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 45%;
-  }
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  transition: top 0.2s var(--ease-out);
+}
+.skip-link:focus {
+  top: 1rem;
 }
 
-@keyframes grow {
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Intro shutter: eight slats lift away on first paint ---------- */
+.shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  pointer-events: none;
+}
+.shutter span {
+  background: var(--ink-2);
+  border-right: 1px solid var(--line);
+  transform-origin: top;
+  animation: shutter-up 0.75s var(--ease-out) both;
+  animation-delay: calc(0.15s + var(--i) * 0.05s);
+}
+@keyframes shutter-up {
   to {
-    transform: scaleX(1);
+    transform: scaleY(0);
   }
 }
 
-@keyframes rise {
+/* ---------- Hero name: letters rise behind a mask ---------- */
+.rise-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.rise {
+  display: inline-block;
+  animation: rise-in 1s var(--ease-out) both;
+  animation-delay: calc(0.45s + var(--i) * 0.035s);
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+.fade-in {
+  animation: fade-up 0.9s var(--ease-out) both;
+  animation-delay: var(--d, 0.9s);
+}
+@keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
 }
 
-/* One entrance: the hero text settles in on load. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-in > * {
-    animation: settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .hero-in > *:nth-child(2) {
-    animation-delay: 0.1s;
-  }
-  .hero-in > *:nth-child(3) {
-    animation-delay: 0.2s;
-  }
-  .hero-in > *:nth-child(4) {
-    animation-delay: 0.3s;
-  }
+/* Portrait reveal: a clip that opens from the bottom. */
+.portrait-reveal {
+  animation: clip-open 1.2s var(--ease-out) both;
+  animation-delay: 0.7s;
 }
-
-@keyframes settle {
+@keyframes clip-open {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    clip-path: inset(100% 0 0 0);
   }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 0.8rem 1.4rem;
+  font-weight: 500;
+  transition:
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    transform 0.15s ease-out;
+}
+/* Fill wipes up from the bottom on hover. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  transform: translateY(101%);
+  border-radius: inherit;
+  transition: transform 0.45s var(--ease-out);
+}
+.btn:hover {
+  color: var(--ink);
+  border-color: var(--paper);
+}
+.btn:hover::before {
+  transform: translateY(0);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Link underline that draws in from the left. */
+.draw {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.4s var(--ease-out);
+}
+.draw:hover,
+.draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* ---------- Gallery ---------- */
+.gallery-track {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: max(1rem, calc((100vw - 72rem) / 2));
+}
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+.gallery-track > * {
+  scroll-snap-align: center;
+}
+/* When GSAP pins the section, the track is moved by transform instead. */
+.is-pinned .gallery-track {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+/* Shutter slats over each slide image. */
+.slats {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  pointer-events: none;
+}
+.slats span {
+  background: var(--ink);
+  transform-origin: right;
+  transform: scaleX(0);
+}
+
+/* ---------- Project index rows ---------- */
+.index-row {
+  transition:
+    padding 0.5s var(--ease-out),
+    color 0.3s;
+}
+.index-row:hover {
+  padding-left: 1rem;
+}
+.index-row:hover .index-title {
+  color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .shutter {
+    display: none;
   }
-  .progress,
-  .reveal {
+  .rise,
+  .fade-in,
+  .portrait-reveal,
+  .marquee-track {
     animation: none;
+  }
+  .btn::before,
+  .index-row,
+  .draw {
+    transition: none;
+  }
+  .index-row:hover {
+    padding-left: 0;
   }
 }
