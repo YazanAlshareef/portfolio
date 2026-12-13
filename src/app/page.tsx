@@ -186,7 +186,8 @@ export default function Home() {
             Get in touch
           </h2>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Looking for an AI or data internship. Email me and I will reply.
+            Looking for an AI or data internship.
+            {profile.email && " Email me and I will reply."}
           </p>
           {profile.email && (
             <a

@@ -55,4 +55,4 @@ The three cycle 1 branches above (status live region, README, empty-email guard)
 | 4. Portrait image has no `sizes` hint | Dropped: Chromium picked the same image file with and without it |
 | 5. `fs.existsSync` photo check | Open, low value: the page is static, so the check runs at build time, not on every visit |
 
-Still open from the cycle 1 notes: with the email empty, "Email me and I will reply." would still show while the button is hidden. The email is set, so nothing shows wrong today.
+Still open from the cycle 1 notes: with the email empty, "Email me and I will reply." would still show while the button is hidden. The email is set, so nothing shows wrong today. Done 2026-12-13: that sentence now shows only when an email is set.
