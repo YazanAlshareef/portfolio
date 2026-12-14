@@ -709,13 +709,12 @@ export type Job = {
 /** From the resume. Numbers marked "about" are my own estimates. Add `photo` once an approved, location-free photo exists. */
 export const experience: Job[] = [
   {
-    role: "Barista and Sales Assistant",
+    role: "Cafe Manager and Sales Assistant",
     org: "The Orient Cafe",
     when: "Jun 2025 to Dec 2025",
     facts: [
-      "Cut cafe costs by 18% through less waste and portion control",
-      "Improved service speed by 25% and profit margin by 22% with a work system, stronger hires and a clearer work area",
-      "Made 150+ drinks a day and ran POS setup, menu entries, reports and stock orders",
+      "Set up and ran the POS system, entering menu items and prices, for a cafe making 150+ drinks a day",
+      "Managed inventory, counted stock, ordered supplies and handled sales reports",
     ],
   },
   {
