@@ -9,10 +9,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * on their own, and clicking one makes it hop and say a line.
  */
 
-const SKIN = "#f1c9a5";
 const INK = "#0e0d0b";
 
-type Member = { name: string; line: string; delay: string; art: ReactNode };
+type Member = {
+  name: string;
+  role: string;
+  line: string;
+  delay: string;
+  art: ReactNode;
+};
 
 const Eye = ({ cx, cy, r = 6 }: { cx: number; cy: number; r?: number }) => (
   <g className="crew-blink" style={{ transformOrigin: `${cx}px ${cy}px` }}>
@@ -26,164 +31,345 @@ const Eye = ({ cx, cy, r = 6 }: { cx: number; cy: number; r?: number }) => (
 
 const members: Member[] = [
   {
-    name: "Mika",
-    line: "My Projects are above. Scroll them sideways.",
+    name: "Y",
+    role: "builds",
+    line: "Ship it first. Argue about naming later.",
     delay: "0s",
     art: (
       <>
-        {/* sword on the back */}
-        <rect x="78" y="40" width="7" height="86" rx="3" fill="#b8c4cc" transform="rotate(14 80 80)" />
-        <rect x="76" y="108" width="11" height="14" rx="2" fill="#8a5a3c" transform="rotate(14 80 80)" />
-        {/* ponytail */}
-        <g className="crew-sway" style={{ transformOrigin: "78px 46px" }}>
-          <path d="M78 44c22 2 28 22 20 46-6-14-10-20-22-26z" fill="#3a2a4a" />
-        </g>
         {/* legs */}
-        <rect x="46" y="118" width="12" height="30" rx="5" fill="#2a2a36" />
-        <rect x="62" y="118" width="12" height="30" rx="5" fill="#2a2a36" />
-        <rect x="43" y="142" width="18" height="8" rx="4" fill="#efe9df" />
-        <rect x="59" y="142" width="18" height="8" rx="4" fill="#efe9df" />
-        {/* torso */}
-        <path d="M38 90h44l4 32H34z" fill="#ff6a3d" />
-        <rect x="34" y="108" width="52" height="7" fill="#0e0d0b" opacity=".35" />
-        {/* arms */}
-        <rect x="26" y="92" width="11" height="28" rx="5" fill="#ff6a3d" />
-        <rect x="83" y="92" width="11" height="28" rx="5" fill="#ff6a3d" />
-        <circle cx="31" cy="122" r="5" fill={SKIN} />
-        <circle cx="89" cy="122" r="5" fill={SKIN} />
-        {/* scarf */}
-        <path d="M42 84h36v10H42z" fill="#efe9df" />
-        <g className="crew-sway" style={{ transformOrigin: "44px 92px" }}>
-          <path d="M44 90l-14 22 10 2 10-18z" fill="#efe9df" />
+        <rect x="47" y="118" width="12" height="30" rx="5" fill="#3b4a6b" />
+        <rect x="63" y="118" width="12" height="30" rx="5" fill="#3b4a6b" />
+        <rect x="43" y="142" width="19" height="8" rx="4" fill="#8a5a3c" />
+        <rect x="60" y="142" width="19" height="8" rx="4" fill="#8a5a3c" />
+        {/* open vest over a bare chest, like a deckhand */}
+        <path d="M38 90h46l4 32H34z" fill="#f1c9a5" />
+        <path d="M38 90h14l6 32H34zM70 90h14l4 32H64z" fill="#c8402e" />
+        <rect x="34" y="112" width="54" height="6" fill="#efe9df" />
+        {/* left arm raised with a wrench */}
+        <g className="crew-sway" style={{ transformOrigin: "90px 96px" }}>
+          <rect
+            x="86"
+            y="70"
+            width="10"
+            height="30"
+            rx="5"
+            fill="#f1c9a5"
+            transform="rotate(24 91 96)"
+          />
+          <rect
+            x="100"
+            y="36"
+            width="6"
+            height="40"
+            rx="3"
+            fill="#9aa6b2"
+            transform="rotate(24 103 56)"
+          />
+          <circle
+            cx="110"
+            cy="38"
+            r="8"
+            fill="none"
+            stroke="#9aa6b2"
+            strokeWidth="5"
+          />
         </g>
+        <rect x="24" y="92" width="11" height="28" rx="5" fill="#f1c9a5" />
         {/* head */}
-        <circle cx="60" cy="62" r="26" fill={SKIN} />
-        <path d="M34 62c-2-24 14-36 28-36 18 0 30 14 26 36-4-12-10-18-18-20-8 6-24 8-36 20z" fill="#3a2a4a" />
-        <Eye cx={51} cy={64} />
-        <Eye cx={69} cy={64} />
-        <ellipse cx="44" cy="74" rx="4" ry="2.4" fill="#ff8f6b" opacity=".6" />
-        <ellipse cx="76" cy="74" rx="4" ry="2.4" fill="#ff8f6b" opacity=".6" />
-        <path d="M56 77q4 3 8 0" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <circle cx="60" cy="64" r="25" fill="#f1c9a5" />
+        <path
+          d="M36 62c2-18 14-26 24-26s22 8 24 26c-8-8-14-10-24-10s-16 2-24 10z"
+          fill="#17120f"
+        />
+        {/* wide straw hat */}
+        <ellipse cx="60" cy="46" rx="46" ry="10" fill="#e9c46a" />
+        <path d="M36 46c0-26 48-26 48 0z" fill="#f0d27f" />
+        <rect x="36" y="38" width="48" height="6" fill="#1f7a6d" />
+        <Eye cx={52} cy={66} r={4.6} />
+        <Eye cx={68} cy={66} r={4.6} />
+        <path
+          d="M48 78q12 12 24 0z"
+          fill="#fff"
+          stroke="#17120f"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
       </>
     ),
   },
   {
-    name: "Nori",
-    line: "He cleans data. I just float orbs. Teamwork.",
-    delay: "0.6s",
+    name: "A",
+    role: "prompts",
+    line: "Say it precisely. The model listens. Mostly.",
+    delay: "0.45s",
     art: (
       <>
-        {/* floating orb */}
-        <g className="crew-float">
-          <circle cx="100" cy="58" r="14" fill="#f3b45a" opacity=".25" />
-          <circle cx="100" cy="58" r="8" fill="#f3b45a" />
-          <circle cx="97" cy="55" r="2.4" fill="#fff" />
+        <rect x="47" y="118" width="12" height="30" rx="5" fill="#1b1d26" />
+        <rect x="63" y="118" width="12" height="30" rx="5" fill="#1b1d26" />
+        <rect x="43" y="142" width="19" height="8" rx="4" fill="#efe9df" />
+        <rect x="60" y="142" width="19" height="8" rx="4" fill="#efe9df" />
+        {/* high-collar dark jacket */}
+        <path d="M36 88h48l6 34H30z" fill="#232634" />
+        <path d="M48 88l12 14 12-14" fill="#0e0d0b" />
+        <rect x="26" y="92" width="11" height="28" rx="5" fill="#232634" />
+        <rect x="83" y="92" width="11" height="28" rx="5" fill="#232634" />
+        <circle cx="31" cy="122" r="5" fill="#f1c9a5" />
+        {/* glowing prompt orb in the raised hand */}
+        <g className="crew-sway" style={{ transformOrigin: "89px 118px" }}>
+          <circle cx="92" cy="104" r="12" fill="#7ee0c0" opacity=".25" />
+          <circle
+            cx="92"
+            cy="104"
+            r="8"
+            fill="#0e0d0b"
+            stroke="#7ee0c0"
+            strokeWidth="2"
+          />
+          <path
+            d="M88 102l3 2-3 2M93 107h4"
+            stroke="#7ee0c0"
+            strokeWidth="1.8"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <circle cx="89" cy="121" r="5" fill="#f1c9a5" />
         </g>
-        {/* robe */}
-        <path d="M36 150L44 92h32l8 58z" fill="#2f9e87" />
-        <path d="M60 92v58" stroke="#1d6b5b" strokeWidth="2" />
-        <rect x="42" y="118" width="36" height="6" fill="#f3b45a" />
-        <rect x="26" y="94" width="11" height="30" rx="5" fill="#2f9e87" />
-        <rect x="83" y="94" width="11" height="30" rx="5" fill="#2f9e87" />
-        <circle cx="31" cy="126" r="5" fill={SKIN} />
-        <circle cx="89" cy="126" r="5" fill={SKIN} />
-        {/* head */}
-        <circle cx="60" cy="68" r="24" fill={SKIN} />
-        <path d="M36 66c0-14 10-24 24-24s24 10 24 24c-6-6-14-10-24-10s-18 4-24 10z" fill="#d7a86e" />
-        <Eye cx={52} cy={70} r={5} />
-        <Eye cx={68} cy={70} r={5} />
-        {/* round glasses */}
-        <circle cx="52" cy="70" r="9" fill="none" stroke={INK} strokeWidth="1.8" />
-        <circle cx="68" cy="70" r="9" fill="none" stroke={INK} strokeWidth="1.8" />
-        <path d="M61 70h-2" stroke={INK} strokeWidth="1.8" />
-        <path d="M56 82q4 3 8 0" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round" />
-        {/* hat */}
-        <ellipse cx="60" cy="48" rx="34" ry="8" fill="#1d6b5b" />
-        <path d="M34 48c4-6 16-38 26-38s22 32 26 38z" fill="#2f9e87" />
-        <rect x="38" y="42" width="44" height="6" fill="#f3b45a" />
-        <path d="M60 24l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6-5-2.8-5 2.8 1.2-5.6-4.2-3.8 5.6-.6z" fill="#f3b45a" />
-      </>
-    ),
-  },
-  {
-    name: "Vex",
-    line: "Tests pass. CI is green. Ship it.",
-    delay: "1.2s",
-    art: (
-      <>
-        {/* legs */}
-        <rect x="44" y="116" width="14" height="32" rx="4" fill="#3a4350" />
-        <rect x="62" y="116" width="14" height="32" rx="4" fill="#3a4350" />
-        <rect x="41" y="141" width="20" height="9" rx="3" fill="#252b34" />
-        <rect x="59" y="141" width="20" height="9" rx="3" fill="#252b34" />
-        {/* torso armour */}
-        <path d="M36 88h48l4 32H32z" fill="#4a5564" />
-        <rect x="48" y="96" width="24" height="14" rx="3" fill="#252b34" />
-        <circle cx="60" cy="103" r="3" fill="#7ee0c0" />
-        {/* shoulder pads */}
-        <rect x="22" y="84" width="20" height="16" rx="6" fill="#f3b45a" />
-        <rect x="78" y="84" width="20" height="16" rx="6" fill="#f3b45a" />
-        {/* arms and blaster */}
-        <rect x="24" y="98" width="12" height="26" rx="5" fill="#4a5564" />
-        <rect x="84" y="98" width="12" height="22" rx="5" fill="#4a5564" />
-        <rect x="88" y="112" width="26" height="9" rx="3" fill="#252b34" />
-        <rect x="108" y="109" width="8" height="4" rx="1" fill="#7ee0c0" />
-        {/* helmet */}
-        <rect x="34" y="34" width="52" height="54" rx="22" fill="#4a5564" />
-        <rect x="42" y="52" width="36" height="20" rx="9" fill="#0e0d0b" />
+        {/* head, spiky silver hair and a glowing visor band */}
+        <circle cx="60" cy="64" r="25" fill="#f1c9a5" />
+        <path
+          d="M34 62L30 36l14 10 6-14 10 12 10-12 6 14 14-10-4 26c-6-12-14-16-26-16s-20 4-26 16z"
+          fill="#d9e3ee"
+        />
+        <rect x="35" y="56" width="50" height="14" rx="7" fill="#0e0d0b" />
         <g className="crew-visor">
-          <rect x="44" y="54" width="32" height="16" rx="7" fill="#1f4d44" />
-          <g className="crew-blink" style={{ transformOrigin: "60px 62px" }}>
+          <g className="crew-blink" style={{ transformOrigin: "60px 63px" }}>
             <g className="crew-pupil">
-              <ellipse cx="54" cy="62" rx="3.4" ry="4.6" fill="#7ee0c0" />
-              <ellipse cx="66" cy="62" rx="3.4" ry="4.6" fill="#7ee0c0" />
+              <rect x="42" y="61" width="14" height="4" rx="2" fill="#7ee0c0" />
+              <rect x="64" y="61" width="14" height="4" rx="2" fill="#7ee0c0" />
             </g>
           </g>
         </g>
-        <rect x="56" y="34" width="8" height="12" rx="3" fill="#f3b45a" />
+        <path
+          d="M52 78q8 5 16 0"
+          stroke="#17120f"
+          strokeWidth="2.4"
+          fill="none"
+          strokeLinecap="round"
+        />
       </>
     ),
   },
   {
-    name: "Bolt",
-    line: "Beep. Please email Yazan.",
+    name: "Z",
+    role: "tests",
+    line: "Tests pass. Hold the line.",
+    delay: "0.9s",
+    art: (
+      <>
+        <rect x="45" y="118" width="14" height="30" rx="5" fill="#e8e3da" />
+        <rect x="63" y="118" width="14" height="30" rx="5" fill="#e8e3da" />
+        <rect x="41" y="142" width="21" height="8" rx="3" fill="#ff6a3d" />
+        <rect x="60" y="142" width="21" height="8" rx="3" fill="#ff6a3d" />
+        {/* armour */}
+        <path d="M32 88h56l4 32H28z" fill="#ff6a3d" />
+        <path d="M60 94l9 10-9 10-9-10z" fill="#efe9df" />
+        <rect x="22" y="86" width="16" height="14" rx="6" fill="#efe9df" />
+        <rect x="82" y="86" width="16" height="14" rx="6" fill="#efe9df" />
+        <rect x="24" y="98" width="11" height="24" rx="5" fill="#e8e3da" />
+        <rect x="85" y="98" width="11" height="24" rx="5" fill="#e8e3da" />
+        {/* energy shield with a tick */}
+        <g className="crew-sway" style={{ transformOrigin: "100px 110px" }}>
+          <path
+            d="M92 84h22v24c0 12-6 20-11 24-5-4-11-12-11-24z"
+            fill="#7ee0c0"
+            opacity=".3"
+            stroke="#7ee0c0"
+            strokeWidth="2.5"
+          />
+          <path
+            d="M97 106l5 5 9-11"
+            stroke="#7ee0c0"
+            strokeWidth="3"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+        {/* helmet with a visor */}
+        <rect x="34" y="34" width="52" height="54" rx="22" fill="#efe9df" />
+        <rect x="34" y="34" width="52" height="14" rx="7" fill="#ff6a3d" />
+        <rect x="42" y="54" width="36" height="18" rx="8" fill="#0e0d0b" />
+        <g className="crew-visor">
+          <g className="crew-blink" style={{ transformOrigin: "60px 63px" }}>
+            <g className="crew-pupil">
+              <ellipse cx="52" cy="63" rx="3.6" ry="4.4" fill="#f3b45a" />
+              <ellipse cx="68" cy="63" rx="3.6" ry="4.4" fill="#f3b45a" />
+            </g>
+          </g>
+        </g>
+      </>
+    ),
+  },
+  {
+    name: "A",
+    role: "cleans data",
+    line: "Nulls, duplicates, odd dates. I tidy them all.",
+    delay: "1.35s",
+    art: (
+      <>
+        <rect x="47" y="118" width="12" height="30" rx="5" fill="#2a1f45" />
+        <rect x="63" y="118" width="12" height="30" rx="5" fill="#2a1f45" />
+        <rect x="43" y="142" width="19" height="8" rx="4" fill="#0e0d0b" />
+        <rect x="60" y="142" width="19" height="8" rx="4" fill="#0e0d0b" />
+        {/* hoodie */}
+        <path d="M30 90q30-12 60 0l6 32H24z" fill="#4c2a85" />
+        <rect x="22" y="92" width="11" height="28" rx="5" fill="#4c2a85" />
+        <rect x="87" y="92" width="11" height="28" rx="5" fill="#4c2a85" />
+        {/* floating table of rows */}
+        <g className="crew-sway" style={{ transformOrigin: "100px 90px" }}>
+          <rect
+            x="88"
+            y="70"
+            width="28"
+            height="22"
+            rx="3"
+            fill="#0e0d0b"
+            stroke="#c084fc"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M88 77h28M88 84h28M98 70v22"
+            stroke="#c084fc"
+            strokeWidth="1"
+          />
+          <circle cx="107" cy="88" r="2" fill="#7ee0c0" />
+        </g>
+        {/* hood, face, headphones and glasses */}
+        <path
+          d="M32 66c0-24 12-34 28-34s28 10 28 34c0 8-4 16-6 20H38c-2-4-6-12-6-20z"
+          fill="#4c2a85"
+        />
+        <circle cx="60" cy="66" r="19" fill="#f1c9a5" />
+        <path
+          d="M31 66a29 29 0 0 1 58 0"
+          fill="none"
+          stroke="#0e0d0b"
+          strokeWidth="5"
+        />
+        <rect x="27" y="62" width="9" height="16" rx="4" fill="#c084fc" />
+        <rect x="84" y="62" width="9" height="16" rx="4" fill="#c084fc" />
+        <rect
+          x="42"
+          y="59"
+          width="15"
+          height="12"
+          rx="4"
+          fill="#0e0d0b"
+          opacity=".55"
+          stroke="#0e0d0b"
+          strokeWidth="2"
+        />
+        <rect
+          x="63"
+          y="59"
+          width="15"
+          height="12"
+          rx="4"
+          fill="#0e0d0b"
+          opacity=".55"
+          stroke="#0e0d0b"
+          strokeWidth="2"
+        />
+        <Eye cx={49.5} cy={65} r={3.6} />
+        <Eye cx={70.5} cy={65} r={3.6} />
+        <path
+          d="M54 78q6 4 12 0"
+          stroke="#17120f"
+          strokeWidth="2.2"
+          fill="none"
+          strokeLinecap="round"
+        />
+      </>
+    ),
+  },
+  {
+    name: "N",
+    role: "says hi to recruiters",
+    line: "He is open to internships. Tell him I said hi.",
     delay: "1.8s",
     art: (
       <>
-        {/* antenna with a heart */}
-        <path d="M60 36V22" stroke="#9aa6b2" strokeWidth="3" strokeLinecap="round" />
-        <g className="crew-sway" style={{ transformOrigin: "60px 22px" }}>
-          <path d="M60 24c-9-8-14-14-8-19 4-3 8-1 8 3 0-4 4-6 8-3 6 5 1 11-8 19z" fill="#ff6a3d" />
+        <rect x="46" y="124" width="12" height="24" rx="5" fill="#f4a261" />
+        <rect x="64" y="124" width="12" height="24" rx="5" fill="#f4a261" />
+        <ellipse cx="52" cy="148" rx="10" ry="4" fill="#efe9df" />
+        <ellipse cx="70" cy="148" rx="10" ry="4" fill="#efe9df" />
+        {/* tail */}
+        <g className="crew-sway" style={{ transformOrigin: "88px 122px" }}>
+          <path
+            d="M84 126c22 2 28-16 16-26"
+            fill="none"
+            stroke="#f4a261"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
         </g>
-        {/* legs */}
-        <rect x="46" y="120" width="12" height="28" rx="3" fill="#9aa6b2" />
-        <rect x="62" y="120" width="12" height="28" rx="3" fill="#9aa6b2" />
-        <rect x="42" y="142" width="20" height="8" rx="3" fill="#6b7783" />
-        <rect x="58" y="142" width="20" height="8" rx="3" fill="#6b7783" />
-        {/* arms */}
-        <rect x="24" y="92" width="10" height="30" rx="5" fill="#9aa6b2" />
-        <rect x="86" y="92" width="10" height="30" rx="5" fill="#9aa6b2" />
-        <circle cx="29" cy="124" r="6" fill="#6b7783" />
-        <circle cx="91" cy="124" r="6" fill="#6b7783" />
-        {/* body */}
-        <rect x="34" y="88" width="52" height="36" rx="8" fill="#c9d2da" />
-        <rect x="44" y="96" width="32" height="20" rx="4" fill="#0e0d0b" />
-        <path d="M48 106h8l3-6 4 11 3-5h6" stroke="#7ee0c0" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {/* head */}
-        <rect x="30" y="36" width="60" height="48" rx="14" fill="#c9d2da" />
-        <rect x="38" y="46" width="44" height="28" rx="10" fill="#0e0d0b" />
-        <g>
-          <circle cx="50" cy="60" r="8" fill="#1f4d44" />
-          <circle cx="70" cy="60" r="8" fill="#1f4d44" />
-          <g className="crew-blink" style={{ transformOrigin: "60px 60px" }}>
-            <g className="crew-pupil">
-              <circle cx="50" cy="60" r="4.4" fill="#7ee0c0" />
-              <circle cx="70" cy="60" r="4.4" fill="#7ee0c0" />
-            </g>
-          </g>
+        {/* round little body */}
+        <ellipse cx="60" cy="108" rx="28" ry="24" fill="#f4a261" />
+        <ellipse cx="60" cy="114" rx="16" ry="14" fill="#fbe3c8" />
+        {/* a sign held up */}
+        <g className="crew-sway" style={{ transformOrigin: "36px 108px" }}>
+          <rect
+            x="6"
+            y="58"
+            width="42"
+            height="26"
+            rx="3"
+            fill="#efe9df"
+            stroke="#0e0d0b"
+            strokeWidth="2"
+          />
+          <text
+            x="27"
+            y="71"
+            textAnchor="middle"
+            fontSize="8"
+            fontWeight="700"
+            fill="#0e0d0b"
+            fontFamily="ui-sans-serif, system-ui"
+          >
+            OPEN
+          </text>
+          <text
+            x="27"
+            y="80"
+            textAnchor="middle"
+            fontSize="8"
+            fontWeight="700"
+            fill="#c8402e"
+            fontFamily="ui-sans-serif, system-ui"
+          >
+            TO WORK
+          </text>
+          <rect x="26" y="84" width="3" height="22" fill="#8a5a3c" />
+          <circle cx="28" cy="108" r="5" fill="#f4a261" />
         </g>
-        <rect x="24" y="54" width="6" height="14" rx="3" fill="#9aa6b2" />
-        <rect x="90" y="54" width="6" height="14" rx="3" fill="#9aa6b2" />
+        {/* head with cat ears */}
+        <path d="M34 50l2-24 16 14zM86 50l-2-24-16 14z" fill="#f4a261" />
+        <path d="M38 44l1-12 8 7zM82 44l-1-12-8 7z" fill="#ffb4a2" />
+        <circle cx="60" cy="62" r="27" fill="#f4a261" />
+        <Eye cx={50} cy={62} r={5.2} />
+        <Eye cx={70} cy={62} r={5.2} />
+        <path d="M57 72l3 3 3-3z" fill="#c8402e" />
+        <path
+          d="M52 78q8 6 16 0"
+          stroke="#17120f"
+          strokeWidth="2.2"
+          fill="none"
+          strokeLinecap="round"
+        />
+        <circle cx="42" cy="72" r="4" fill="#ff8f8f" opacity=".6" />
+        <circle cx="78" cy="72" r="4" fill="#ff8f8f" opacity=".6" />
       </>
     ),
   },
@@ -243,7 +429,9 @@ export default function Crew() {
   return (
     <div className="crew relative">
       <p className="sr-only" aria-live="polite">
-        {said !== null ? `${members[said].name} says: ${members[said].line}` : ""}
+        {said !== null
+          ? `${members[said].name} says: ${members[said].line}`
+          : ""}
       </p>
       <ul className="flex items-end justify-center gap-1 sm:gap-3">
         {members.map((m, i) => (
@@ -251,7 +439,9 @@ export default function Crew() {
             <div
               aria-hidden="true"
               data-open={said === i}
-              data-edge={i === 0 ? "start" : i === members.length - 1 ? "end" : undefined}
+              data-edge={
+                i === 0 ? "start" : i === members.length - 1 ? "end" : undefined
+              }
               className="crew-bubble pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 w-44 rounded-xl bg-foreground px-3 py-2 text-center text-xs font-medium text-background"
             >
               {m.line}
@@ -262,7 +452,7 @@ export default function Crew() {
                 refs.current[i] = el;
               }}
               onClick={() => click(i)}
-              aria-label={`${m.name}, a character drawn for this site. Press to hear what they say.`}
+              aria-label={`${m.name}, ${m.role}. Press to hear what they say.`}
               className="crew-btn group block"
             >
               <svg
@@ -273,11 +463,18 @@ export default function Crew() {
                 className={`crew-bob h-28 w-auto sm:h-44 ${hop === i ? "crew-hop" : ""}`}
                 style={{ animationDelay: m.delay }}
               >
-                <ellipse cx="60" cy="152" rx="30" ry="4" fill="#000" opacity=".35" />
+                <ellipse
+                  cx="60"
+                  cy="152"
+                  rx="30"
+                  ry="4"
+                  fill="#000"
+                  opacity=".35"
+                />
                 {m.art}
               </svg>
               <span className="mt-1 block text-center font-mono text-[11px] text-muted transition-colors group-hover:text-foreground">
-                {m.name}
+                {m.name} <span className="opacity-70">{m.role}</span>
               </span>
             </button>
           </li>

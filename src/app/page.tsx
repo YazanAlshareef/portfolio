@@ -6,10 +6,11 @@ import FieldCanvas from "@/components/FieldCanvas";
 import Gallery from "@/components/Gallery";
 import HackerBackdrop from "@/components/HackerBackdrop";
 import Motion from "@/components/Motion";
-import Outback from "@/components/Outback";
+import NetworkBg from "@/components/NetworkBg";
 import Nav from "@/components/Nav";
 import {
   about,
+  overviewIntro,
   experience,
   learning,
   next,
@@ -83,6 +84,7 @@ export default function Home() {
         ))}
       </div>
 
+      <NetworkBg />
       <Nav name={profile.name} items={nav} />
 
       <section
@@ -276,8 +278,11 @@ export default function Home() {
             data-words
             className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
           >
-            <Words text="What they add up to" />
+            <Words text="Case studies, not demos" />
           </h2>
+          <p data-words className="mt-6 max-w-3xl text-lg text-muted">
+            <Words text={overviewIntro} />
+          </p>
           <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {overview.map((o) => (
               <div
@@ -288,7 +293,8 @@ export default function Home() {
                 <dt className="text-xl font-semibold text-accent">
                   {o.ability}
                 </dt>
-                <dd className="mt-1 text-muted">{o.value}</dd>
+                <dd className="mt-1">{o.value}</dd>
+                <dd className="mt-1 font-mono text-xs text-muted">{o.proof}</dd>
               </div>
             ))}
           </dl>
@@ -405,19 +411,8 @@ export default function Home() {
         >
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_120%,rgb(255_106_61/0.22),transparent_60%)]" />
           <div className="mx-auto max-w-6xl">
-            <div className="mb-16 space-y-10">
-              <Outback />
-              <p className="text-center font-mono text-xs text-muted">
-                Original characters drawn for this site, not based on any game
-                or show. Click one.
-              </p>
-            </div>
             <div className="mb-16 flex flex-col items-center gap-3">
               <Crew />
-              <p className="text-center font-mono text-xs text-muted">
-                The crew: four original characters drawn for this site. Click
-                one.
-              </p>
             </div>
             <p className="font-mono text-xs tracking-widest text-muted uppercase">
               Get in touch

@@ -22,11 +22,38 @@ export const about: {
     "I also run Honey and Health, a retail business in Saudi Arabia. I deal with customers, manage stock and work the point-of-sale system. That is the same kind of data my Excel and SQL projects clean and analyse, so I know why a wrong number matters to the person relying on it.",
   ],
   facts: [
-    { label: "Studying", value: "B. Computer Science (AI and ML), Adelaide University" },
-    { label: "Based in", value: "Adelaide, Australia", value2: "Riyadh, Saudi Arabia" },
+    {
+      label: "Studying",
+      value: "B. Computer Science (AI and ML), Adelaide University",
+    },
+    {
+      label: "Based in",
+      value: "Adelaide, Australia",
+      value2: "Riyadh, Saudi Arabia",
+    },
     { label: "Interests", value: "AI, machine learning, finance, fintech" },
   ],
 };
+
+export type Theme =
+  | "school"
+  | "money"
+  | "pixels"
+  | "sun"
+  | "docs"
+  | "eval"
+  | "invoice"
+  | "shield"
+  | "numbers"
+  | "mosque"
+  | "adhkar"
+  | "bell"
+  | "csv"
+  | "score"
+  | "keys"
+  | "cells"
+  | "database"
+  | "prompt";
 
 export type Project = {
   title: string;
@@ -43,18 +70,39 @@ export type Project = {
   built?: string[];
   /** Libraries, services and systems used, shown as chips on the gallery slide. */
   tools?: string[];
-  /** Original illustration used when there is no real screenshot. Always labelled as an illustration. */
-  cover?: "web" | "ml" | "device" | "game";
-  /** Set when the code is university work and not public, so there is no repo link. */
-  privateCode?: boolean;
+  /** Page background theme while this project is on screen in the projects strip. */
+  theme?: Theme;
+  /** Small animation shown on the card under the summary. */
+  art?: "glare";
+  /** Shown instead of links when there is no public repo or demo. */
+  codeNote?: string;
 };
 
-export const projects: Project[] = [
+const projectList: Project[] = [
   {
     title: "BridgeKnowledge",
+    theme: "school",
+    tools: [
+      "Next.js",
+      "TypeScript",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Python",
+      "LLM APIs",
+    ],
+    codeNote: "Demo and code on request.",
     tagline: "School listings and applications, with an AI assistant",
-    built: ["Built from scratch for my uncle's business","School listings and comparison, application tracking and an admin area","AI assistant that falls back to a second model if the first fails"],
-    cover: "web",
+    built: [
+      "Built from scratch for my uncle's business",
+      "School listings and comparison, application tracking and an admin area",
+      "AI assistant that falls back to a second model if the first fails",
+    ],
+    image: {
+      src: "/work/bridgeknowledge.webp",
+      alt: "Bridge Knowledge home page: Study English abroad, without guessing your way through it, with a school search form over a photo of London at dusk.",
+      width: 1568,
+      height: 749,
+    },
     summary:
       "Full-stack web app I built from scratch for my uncle's business: school listings and comparison, application tracking, an admin area, and an AI assistant that falls back to a second model if the first fails.",
     stack: ["Next.js", "TypeScript", "Drizzle ORM", "Python", "LLM APIs"],
@@ -62,14 +110,29 @@ export const projects: Project[] = [
   },
   {
     title: "FinWise",
+    theme: "money",
     built: [
       "Takes income, expenses, debts and goals, plus an optional CSV, PDF or image statement, and returns a written financial plan",
       "Express API behind the page, so the Gemini key stays on the server; requests are rate-limited per IP and recent plans are cached",
       "English and Arabic (right-to-left) interface, with an investment simulator",
     ],
-    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Express", "Recharts", "Gemini API", "Vercel"],
+    tools: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Express",
+      "Recharts",
+      "Gemini API",
+      "Vercel",
+    ],
     tagline: "Budgeting tool built to be embedded by banks",
-    image: { src: "/work/finwise.webp", alt: "FinWise landing page in dark mode, with a currency switcher and the call to action to open the advisor portal.", width: 1440, height: 900 },
+    image: {
+      src: "/work/finwise.webp",
+      alt: "FinWise landing page in dark mode, with a currency switcher and the call to action to open the advisor portal.",
+      width: 1440,
+      height: 900,
+    },
     summary:
       "A smart budgeting tool that banks and finance platforms could embed for their own customers. It started as a hackathon idea and I'm developing it further.",
     stack: ["React", "TypeScript", "Express", "Gemini API"],
@@ -79,14 +142,29 @@ export const projects: Project[] = [
   },
   {
     title: "Quran Memorization Tracker",
+    theme: "mosque",
     built: [
       "Teacher and student dashboards: teachers grade each surah, students track all 114 on a colour-coded grid",
       "Built-in chat between teacher and student, dark mode and notifications",
       "Runs on a Node server, or fully in the browser with localStorage as a demo",
     ],
-    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express", "Node.js", "JSON storage", "Vercel"],
+    tools: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Express",
+      "Node.js",
+      "JSON storage",
+      "Vercel",
+    ],
     tagline: "Teachers grade, students track all 114 surahs",
-    image: { src: "/work/quran-tracker.webp", alt: "Student dashboard of the Quran tracker in Arabic, showing pages left to memorise and the teacher's notes on each surah.", width: 1440, height: 900 },
+    image: {
+      src: "/work/quran-tracker.webp",
+      alt: "Student dashboard of the Quran tracker in Arabic, showing pages left to memorise and the teacher's notes on each surah.",
+      width: 1440,
+      height: 900,
+    },
     summary:
       "A bilingual web app for Quran teachers and students: teachers grade each surah and chat with students; students track all 114 surahs on a colour-coded grid. Includes dark mode and notifications.",
     stack: ["TypeScript", "Vite", "Node server"],
@@ -96,14 +174,28 @@ export const projects: Project[] = [
   },
   {
     title: "Keys of Dunya",
+    theme: "adhkar",
     built: [
       "Categorised adhkar with an interactive counter on every card, and a full Quran browser",
       "Nine languages switchable without a reload, with right-to-left and left-to-right layouts",
       "Python scripts that fixed Arabic encoding and translation errors across the data",
     ],
-    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Python", "Vercel"],
+    tools: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Motion",
+      "Python",
+      "Vercel",
+    ],
     tagline: "Arabic texts with translations and notes",
-    image: { src: "/work/keys-of-dunya.webp", alt: "Keys of Dunya page in Arabic with category filters and cards of hadith text with explanations.", width: 1440, height: 900 },
+    image: {
+      src: "/work/keys-of-dunya.webp",
+      alt: "Keys of Dunya page in Arabic with category filters and cards of hadith text with explanations.",
+      width: 1440,
+      height: 900,
+    },
     summary:
       "A website of Arabic content with translations, tooltips and explanations. I wrote Python scripts to fix Arabic encoding and translations across the data.",
     stack: ["TypeScript", "Vite", "Python"],
@@ -113,15 +205,29 @@ export const projects: Project[] = [
   },
   {
     title: "Pokemon Game in C++",
+    theme: "pixels",
     tagline: "Object-oriented C++ game for a university course",
-    cover: "game",
-    summary: "A game I built for a university programming course, using object-oriented C++.",
+    image: {
+      src: "/work/pokemon-cpp.webp",
+      alt: "Welcome screen of the C++ battle game: seven original elemental characters in a row and a Continue button. Real screenshot, cropped.",
+      width: 1600,
+      height: 560,
+    },
+    built: [
+      "Turn-based battle game with 12 elemental types built as C++ classes, including type effectiveness",
+      "Trainer and nickname screens, creature selection and a battle screen, drawn with SFML",
+      "Unit tests for the game rules and a check that every asset path exists, run in CI",
+    ],
+    tools: ["C++", "SFML", "Object-oriented design", "Make", "GitHub Actions"],
+    summary:
+      "A game I built for a university programming course, using object-oriented C++.",
     stack: ["C++"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/CPP-pokimone-game",
   },
   {
     title: "Excel Sales Dashboard",
+    theme: "numbers",
     built: [
       "Cleaned a public retail dataset sample of 8,495 rows with nine logged rules, so each dashboard number traces back to raw rows",
       "One-page dashboard with dropdown filters feeding SUMIFS formulas and charts",
@@ -129,56 +235,95 @@ export const projects: Project[] = [
     ],
     tools: ["Excel", "Python", "pandas", "openpyxl", "SUMIFS", "pywin32"],
     tagline: "Messy sales data cleaned into a one-page dashboard",
-    image: { src: "/work/excel-dashboard.webp", alt: "One-page Excel sales dashboard with KPI tiles, monthly revenue bars, top products and orders by month.", width: 1600, height: 1236 },
+    image: {
+      src: "/work/excel-dashboard.webp",
+      alt: "One-page Excel sales dashboard with KPI tiles, monthly revenue bars, top products and orders by month.",
+      width: 1600,
+      height: 1236,
+    },
     summary:
       "A messy sales dataset cleaned step by step in a workbook with a cleaning log, summary tables and an interactive one-page dashboard. Built with an AI coding assistant and checked in Excel 365 only; not tested in LibreOffice or on Mac.",
-    stack: ["Excel","Python","openpyxl"],
+    stack: ["Excel", "Python", "openpyxl"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/excel-sales-dashboard",
   },
   {
     title: "SQL Bookstore Analytics",
+    theme: "database",
     tagline: "20 business questions answered in SQL",
-    built: ["Designed a relational schema for an independent bookstore","Answered 20 business questions with joins, CTEs and window functions, each with real output","Runs on synthetic data"],
-    tools: ["SQL","SQLite","Python","CTEs","Window functions"],
-    image: { src: "/work/sql-bookstore.webp", alt: "Terminal output of two bookstore queries run on synthetic data. Real command output, not a web page.", width: 1600, height: 1000 },
+    built: [
+      "Designed a relational schema for an independent bookstore",
+      "Answered 20 business questions with joins, CTEs and window functions, each with real output",
+      "Runs on synthetic data",
+    ],
+    tools: ["SQL", "SQLite", "Python", "CTEs", "Window functions"],
+    image: {
+      src: "/work/sql-bookstore.webp",
+      alt: "Terminal output of two bookstore queries run on synthetic data. Real command output, not a web page.",
+      width: 1600,
+      height: 1000,
+    },
     summary:
       "A relational schema for an independent bookstore plus 20 business questions answered with joins, CTEs and window functions, each with real output. Runs on synthetic data.",
-    stack: ["SQL","SQLite","Python"],
+    stack: ["SQL", "SQLite", "Python"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/sql-bookstore-analytics",
   },
   {
     title: "AI Invoice Extractor",
+    theme: "invoice",
     tagline: "LLM invoice fields, validated, doubtful rows flagged",
-    built: ["Extracts fields from synthetic invoices with an LLM, then checks totals and dates in code","Sends doubtful rows to a review file instead of trusting them","76 tests pass offline; not yet run with a live key"],
-    tools: ["Python","Gemini API","pytest","SQLite","CSV"],
-    image: { src: "/work/ai-invoice.webp", alt: "Terminal output of the invoice extractor dry run and its 76 passing tests. Real command output on synthetic invoices.", width: 1600, height: 1000 },
+    built: [
+      "Extracts fields from synthetic invoices with an LLM, then checks totals and dates in code",
+      "Sends doubtful rows to a review file instead of trusting them",
+      "76 tests pass offline; not yet run with a live key",
+    ],
+    tools: ["Python", "Gemini API", "pytest", "SQLite", "CSV"],
+    image: {
+      src: "/work/ai-invoice.webp",
+      alt: "Terminal output of the invoice extractor dry run and its 76 passing tests. Real command output on synthetic invoices.",
+      width: 1600,
+      height: 1000,
+    },
     summary:
       "Reads synthetic invoices, extracts fields with an LLM, validates totals and dates, and sends doubtful rows to a review file. Tests run offline; not yet run with a live key.",
-    stack: ["Python","Gemini API","pytest"],
+    stack: ["Python", "Gemini API", "pytest"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/ai-invoice-extractor",
   },
   {
     title: "Handbook RAG Chatbot",
+    theme: "docs",
     built: [
       "Answers questions about handbook pages and shows the exact passages it used",
-      "Refuses with \"I can't find that in the documents\" when the pages do not cover the question",
+      'Refuses with "I can\'t find that in the documents" when the pages do not cover the question',
       "Runs offline in demo mode; the Gemini path is written but not yet run with a live key",
     ],
-    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini API", "RAG", "Vercel"],
+    tools: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Gemini API",
+      "RAG",
+      "Vercel",
+    ],
     tagline: "Answers with citations, refuses when it cannot",
-    image: { src: "/work/handbook-rag.webp", alt: "Ask the Handbook page answering a password question with numbered citations to the handbook passages.", width: 900, height: 760 },
+    image: {
+      src: "/work/handbook-rag.webp",
+      alt: "Ask the Handbook page answering a password question with numbered citations to the handbook passages.",
+      width: 900,
+      height: 760,
+    },
     summary:
       "Answers questions over openly licensed handbook pages, cites the source for each answer, and refuses when the documents do not cover the question.",
-    stack: ["Next.js","TypeScript","Gemini API"],
+    stack: ["Next.js", "TypeScript", "Gemini API"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/handbook-rag-chatbot",
     demo: "https://handbook-rag-chatbot.vercel.app",
   },
   {
     title: "RAG Eval Harness",
+    theme: "eval",
     built: [
       "Scores the chatbot on 40 test questions: retrieval, answers, citations and refusals",
       "Compares two retrieval settings side by side and writes the table, the misses and the caveats",
@@ -186,51 +331,87 @@ export const projects: Project[] = [
     ],
     tools: ["TypeScript", "Node.js", "LLM evaluation", "Gemini API", "sharp"],
     tagline: "Scores a RAG chatbot across two configurations",
-    image: { src: "/work/rag-eval.webp", alt: "Bar chart comparing two retrieval settings on retrieval hit, rubric, citation and refusal accuracy, labelled as fixture data.", width: 900, height: 500 },
+    image: {
+      src: "/work/rag-eval.webp",
+      alt: "Bar chart comparing two retrieval settings on retrieval hit, rubric, citation and refusal accuracy, labelled as fixture data.",
+      width: 900,
+      height: 500,
+    },
     summary:
       "Scores the RAG chatbot on retrieval, answers, citations and refusals across two configurations. Offline replay works; results shown are fixtures, not a live run.",
-    stack: ["TypeScript","Node","LLM evaluation"],
+    stack: ["TypeScript", "Node", "LLM evaluation"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/rag-eval-harness",
   },
   {
     title: "SQL MCP Server",
+    theme: "shield",
     tagline: "Read-only database access for AI assistants",
-    built: ["MCP server that lets an AI assistant query the bookstore database, read-only","Security tests check that writes and injection attempts are rejected","102 tests pass; includes a client session"],
-    tools: ["Python","MCP","SQLite","pytest"],
-    image: { src: "/work/sql-mcp.webp", alt: "Terminal output of the SQL MCP server test run and a client session. Real command output.", width: 1600, height: 1000 },
+    built: [
+      "MCP server that lets an AI assistant query the bookstore database, read-only",
+      "Security tests check that writes and injection attempts are rejected",
+      "102 tests pass; includes a client session",
+    ],
+    tools: ["Python", "MCP", "SQLite", "pytest"],
+    image: {
+      src: "/work/sql-mcp.webp",
+      alt: "Terminal output of the SQL MCP server test run and a client session. Real command output.",
+      width: 1600,
+      height: 1000,
+    },
     summary:
       "A read-only MCP server over the bookstore database. Security tests check that writes and injection attempts are rejected.",
-    stack: ["Python","MCP","SQLite"],
+    stack: ["Python", "MCP", "SQLite"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/sql-mcp-server",
   },
   {
     title: "Job Alert Automation",
+    theme: "bell",
     tagline: "Daily job digest scored against my profile",
-    built: ["Fetches postings and scores fit against a saved profile with an LLM","Ships both an n8n workflow and a scheduled Python script","Dry run works on made-up postings; not run with a live key"],
-    tools: ["Python","n8n","Gemini API","GitHub Actions"],
-    image: { src: "/work/job-alert.webp", alt: "Terminal output of a dry run of the job alert digest on made-up postings. Real command output.", width: 1600, height: 1000 },
+    built: [
+      "Fetches postings and scores fit against a saved profile with an LLM",
+      "Ships both an n8n workflow and a scheduled Python script",
+      "Dry run works on made-up postings; not run with a live key",
+    ],
+    tools: ["Python", "n8n", "Gemini API", "GitHub Actions"],
+    image: {
+      src: "/work/job-alert.webp",
+      alt: "Terminal output of a dry run of the job alert digest on made-up postings. Real command output.",
+      width: 1600,
+      height: 1000,
+    },
     summary:
       "A daily job digest: fetches postings, scores fit against my profile with an LLM, and prints the best matches. Includes an n8n workflow and a scheduled script. Dry run works on made-up postings; not run with a live key.",
-    stack: ["Python","n8n","Gemini API"],
+    stack: ["Python", "n8n", "Gemini API"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/job-alert-automation",
   },
   {
     title: "csv-doctor",
+    theme: "csv",
     tagline: "Profile a messy CSV, save a cleaned copy",
-    built: ["Command-line tool that profiles a CSV and writes a report of what is wrong","Saves a cleaned copy and never touches the original file","Tested with pytest and type-checked in CI"],
-    tools: ["Python","pandas","pytest","mypy","GitHub Actions"],
-    image: { src: "/work/csv-doctor.webp", alt: "Terminal output of csv-doctor profiling a messy CSV. Real command output.", width: 1600, height: 1000 },
+    built: [
+      "Command-line tool that profiles a CSV and writes a report of what is wrong",
+      "Saves a cleaned copy and never touches the original file",
+      "Tested with pytest and type-checked in CI",
+    ],
+    tools: ["Python", "pandas", "pytest", "mypy", "GitHub Actions"],
+    image: {
+      src: "/work/csv-doctor.webp",
+      alt: "Terminal output of csv-doctor profiling a messy CSV. Real command output.",
+      width: 1600,
+      height: 1000,
+    },
     summary:
       "A command-line tool that profiles a messy CSV, writes a report and saves a cleaned copy without touching the original.",
-    stack: ["Python","pandas","pytest"],
+    stack: ["Python", "pandas", "pytest"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/csv-doctor",
   },
   {
     title: "Job Fit Extension",
+    theme: "score",
     built: [
       "Press Alt+Shift+F on a job page for a 0-10 fit score against a saved profile, with matched skills and gaps",
       "Chrome Manifest V3 extension with an options page; runs offline in mock mode",
@@ -238,56 +419,89 @@ export const projects: Project[] = [
     ],
     tools: ["JavaScript", "Chrome Manifest V3", "Gemini API", "GitHub Actions"],
     tagline: "Alt+Shift+F on a job page for a fit score",
-    image: { src: "/work/job-fit.webp", alt: "Chrome extension panel over a fictional job post, showing a 5 out of 10 fit score with matched skills and gaps.", width: 1084, height: 705 },
+    image: {
+      src: "/work/job-fit.webp",
+      alt: "Chrome extension panel over a fictional job post, showing a 5 out of 10 fit score with matched skills and gaps.",
+      width: 1084,
+      height: 705,
+    },
     summary:
       "A Chrome extension: press Alt+Shift+F on a job page to get a 0-10 fit score, matched skills and gaps. Tested in mock mode; the live Gemini call is untested.",
-    stack: ["JavaScript","Chrome extension","Gemini API"],
+    stack: ["JavaScript", "Chrome extension", "Gemini API"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/job-fit-extension",
   },
   {
     title: "Keyboard Cheatsheet",
+    theme: "keys",
     built: [
       "Searchable shortcuts for Windows 11, VS Code, Excel and Chrome, usable entirely from the keyboard",
-      "Every search word must match, so \"ctrl shift p\" finds the VS Code palette; Enter copies the shortcut",
+      'Every search word must match, so "ctrl shift p" finds the VS Code palette; Enter copies the shortcut',
       "Light and dark themes with a phone layout, and tests that run in CI",
     ],
     tools: ["JavaScript", "HTML", "CSS", "GitHub Actions", "Vercel"],
     tagline: "Searchable shortcuts, usable without a mouse",
-    image: { src: "/work/keyboard-cheatsheet.webp", alt: "Keyboard cheatsheet page with a search box, app filters and a list of shortcuts.", width: 1568, height: 749 },
+    image: {
+      src: "/work/keyboard-cheatsheet.webp",
+      alt: "Keyboard cheatsheet page with a search box, app filters and a list of shortcuts.",
+      width: 1568,
+      height: 749,
+    },
     summary:
       "A searchable page of Windows, VS Code, Excel and Chrome shortcuts you can use without a mouse.",
-    stack: ["JavaScript","HTML","CSS"],
+    stack: ["JavaScript", "HTML", "CSS"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/keyboard-cheatsheet",
     demo: "https://keyboard-cheatsheet.vercel.app",
   },
   {
     title: "Excel Automation Scripts",
+    theme: "cells",
     tagline: "Merge, de-duplicate and check workbooks by script",
-    built: ["Scripts to merge workbooks, remove duplicates, check required columns and flag anomalies","Pivot-style summaries built in code","Each script has sample files and tests; 40 tests pass"],
-    tools: ["Python","openpyxl","pandas","pytest"],
-    image: { src: "/work/excel-automation.webp", alt: "Terminal output of the workbook merge script and its passing tests. Real command output.", width: 1600, height: 1000 },
+    built: [
+      "Scripts to merge workbooks, remove duplicates, check required columns and flag anomalies",
+      "Pivot-style summaries built in code",
+      "Each script has sample files and tests; 40 tests pass",
+    ],
+    tools: ["Python", "openpyxl", "pandas", "pytest"],
+    image: {
+      src: "/work/excel-automation.webp",
+      alt: "Terminal output of the workbook merge script and its passing tests. Real command output.",
+      width: 1600,
+      height: 1000,
+    },
     summary:
       "Small scripts to merge workbooks, remove duplicates, check required columns, build pivot summaries and flag anomalies. Each has sample files and tests.",
-    stack: ["Python","openpyxl","pandas"],
+    stack: ["Python", "openpyxl", "pandas"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/excel-automation-scripts",
   },
   {
     title: "Prompt Library",
+    theme: "prompt",
     tagline: "Reusable prompts for data tasks",
-    built: ["Five prompt templates for tasks such as cleaning a column and writing SQL","A small script fills the templates; dry run prints the final prompt","30 tests pass; example outputs are marked as not run with a live key"],
-    tools: ["Python","Prompt engineering","Gemini API","pytest"],
-    image: { src: "/work/prompt-library.webp", alt: "Terminal output of the prompt library dry run and its passing tests. Real command output.", width: 1600, height: 1000 },
+    built: [
+      "Five prompt templates for tasks such as cleaning a column and writing SQL",
+      "A small script fills the templates; dry run prints the final prompt",
+      "30 tests pass; example outputs are marked as not run with a live key",
+    ],
+    tools: ["Python", "Prompt engineering", "Gemini API", "pytest"],
+    image: {
+      src: "/work/prompt-library.webp",
+      alt: "Terminal output of the prompt library dry run and its passing tests. Real command output.",
+      width: 1600,
+      height: 1000,
+    },
     summary:
       "Five prompt templates for data tasks such as cleaning a column and writing SQL, with a small script to fill them. Example outputs are marked as not run with a live key.",
-    stack: ["Prompt engineering","Python","Gemini API"],
+    stack: ["Prompt engineering", "Python", "Gemini API"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/prompt-library",
   },
   {
     title: "BlindSpot",
+    theme: "sun",
+    art: "glare",
     tagline: "Does solar glare make intersection crashes worse?",
     summary:
       "A university machine learning study of whether sun glare changes how severe an intersection crash is, using South Australian crash data. The honest result: glare added no meaningful predictive gain.",
@@ -297,55 +511,157 @@ export const projects: Project[] = [
       "Result: PR AUC change of +0.0003 (95% interval -0.0011 to +0.0019), so no meaningful gain; a crash-type claim was retracted after checking",
     ],
     tools: ["Python", "scikit-learn", "pandas", "pvlib", "Jupyter"],
-    image: { src: "/work/blindspot.webp", alt: "Bar chart of the share of crashes with a killed or seriously injured person by sun condition: 5.92% at night, 3.91% in high sun, 3.57% in low sun with misaligned heading and 4.66% in low sun with aligned heading.", width: 1280, height: 600 },
+    image: {
+      src: "/work/blindspot.webp",
+      alt: "Four charts from the BlindSpot study: crash severity by sun condition, a diagram of the glare score, odds ratios for real versus placebo glare, and precision of the model against simple rules.",
+      width: 1608,
+      height: 1008,
+    },
     stack: ["Python", "scikit-learn", "pandas"],
     status: "done",
-    privateCode: true,
-  },
-  {
-    title: "VentGuard",
-    tagline: "Hackathon device for heat stress in warehouses",
-    summary: "A hackathon smart ventilation device for warehouse workers facing heat stress in Saudi Arabia.",
-    stack: ["Hardware", "Hackathon"],
-    tools: ["Hackathon", "Hardware"],
-    status: "done",
-    cover: "device",
+    codeNote: "University work, code is not public.",
   },
 ];
+
+const RANK = [
+  "BridgeKnowledge",
+  "FinWise",
+  "Pokemon Game in C++",
+  "BlindSpot",
+  "Handbook RAG Chatbot",
+  "RAG Eval Harness",
+  "AI Invoice Extractor",
+  "SQL MCP Server",
+  "Excel Sales Dashboard",
+  "Quran Memorization Tracker",
+  "Keys of Dunya",
+  "Job Fit Extension",
+  "Job Alert Automation",
+  "SQL Bookstore Analytics",
+  "csv-doctor",
+  "Excel Automation Scripts",
+  "Prompt Library",
+  "Keyboard Cheatsheet",
+];
+
+/** Ordered by how complex and impressive each one is: BridgeKnowledge, FinWise and the C++ game first. */
+export const projects: Project[] = RANK.map((t) => {
+  const p = projectList.find((x) => x.title === t);
+  if (!p) throw new Error(`RANK names a project that does not exist: ${t}`);
+  return p;
+});
 
 export const next: Project[] = [
   {
     title: "Internship Tracker",
-    summary: "A full-stack app to track internship applications, with per-user data protection and an AI pitch tailoring button.",
+    summary:
+      "A full-stack app to track internship applications, with per-user data protection and an AI pitch tailoring button.",
     stack: ["Next.js", "Supabase", "Gemini API"],
     status: "planned",
   },
 ];
 
 export const skills: { name: string; used: string; enables: string }[] = [
-  { name: "Python and pandas", used: "csv-doctor, Excel Automation Scripts, AI Invoice Extractor", enables: "Clean, merge and check messy files with a script instead of by hand." },
-  { name: "SQL", used: "SQL Bookstore Analytics (20 questions with joins, CTEs, window functions), SQL MCP Server", enables: "Answer business questions straight from a database and show the output." },
-  { name: "Excel and openpyxl", used: "Excel Sales Dashboard: 8,495 cleaned rows, nine logged rules, filterable dashboard", enables: "Give a team a workbook they can filter, where every number traces to raw rows." },
-  { name: "LLM APIs and prompting", used: "AI Invoice Extractor, Prompt Library, FinWise (Gemini)", enables: "Turn unstructured text into structured fields, then validate it in code." },
-  { name: "RAG and LLM evaluation", used: "Handbook RAG Chatbot, RAG Eval Harness (40 test questions)", enables: "Build a chatbot that cites its sources, and measure whether it is any good." },
-  { name: "MCP", used: "SQL MCP Server with security tests for writes and injection", enables: "Give AI assistants safe, read-only access to company data." },
-  { name: "TypeScript, React and Next.js", used: "FinWise, Quran Memorization Tracker, Keys of Dunya, Handbook RAG Chatbot", enables: "Ship a working web front end and API, in English and Arabic." },
-  { name: "Testing and CI", used: "pytest and GitHub Actions across the Python and TypeScript repos", enables: "Merge changes with confidence because checks run on every pull request." },
-  { name: "scikit-learn", used: "BlindSpot, a machine learning study at university", enables: "Train and compare models on real-world data." },
+  {
+    name: "Python and pandas",
+    used: "csv-doctor, Excel Automation Scripts, AI Invoice Extractor",
+    enables:
+      "Clean, merge and check messy files with a script instead of by hand.",
+  },
+  {
+    name: "SQL",
+    used: "SQL Bookstore Analytics (20 questions with joins, CTEs, window functions), SQL MCP Server",
+    enables:
+      "Answer business questions straight from a database and show the output.",
+  },
+  {
+    name: "Excel and openpyxl",
+    used: "Excel Sales Dashboard: 8,495 cleaned rows, nine logged rules, filterable dashboard",
+    enables:
+      "Give a team a workbook they can filter, where every number traces to raw rows.",
+  },
+  {
+    name: "LLM APIs and prompting",
+    used: "AI Invoice Extractor, Prompt Library, FinWise (Gemini)",
+    enables:
+      "Turn unstructured text into structured fields, then validate it in code.",
+  },
+  {
+    name: "RAG and LLM evaluation",
+    used: "Handbook RAG Chatbot, RAG Eval Harness (40 test questions)",
+    enables:
+      "Build a chatbot that cites its sources, and measure whether it is any good.",
+  },
+  {
+    name: "MCP",
+    used: "SQL MCP Server with security tests for writes and injection",
+    enables: "Give AI assistants safe, read-only access to company data.",
+  },
+  {
+    name: "TypeScript, React and Next.js",
+    used: "FinWise, Quran Memorization Tracker, Keys of Dunya, Handbook RAG Chatbot",
+    enables: "Ship a working web front end and API, in English and Arabic.",
+  },
+  {
+    name: "Testing and CI",
+    used: "pytest and GitHub Actions across the Python and TypeScript repos",
+    enables:
+      "Merge changes with confidence because checks run on every pull request.",
+  },
+  {
+    name: "scikit-learn",
+    used: "BlindSpot, a machine learning study at university",
+    enables: "Train and compare models on real-world data.",
+  },
 ];
 
 /** In demand in AI, data and fintech roles, but not yet backed by a project. Shown separately and labelled as not claimed. */
-export const learning = ["Power BI or Tableau", "A cloud platform (AWS, Azure or GCP)", "Docker", "PyTorch", "Vector databases"];
-
-/** What the projects add up to, for someone deciding whether to hire. */
-export const overview: { ability: string; value: string }[] = [
-  { ability: "Messy data to clean data", value: "Less time lost to manual spreadsheet work, and numbers a team can trace and trust." },
-  { ability: "AI that cites and checks itself", value: "AI features that refuse when unsure, are scored on test questions, and send doubtful results to a person." },
-  { ability: "Working software, not slides", value: "Live demos, public code, tests and CI, so a reviewer can verify what I say." },
-  { ability: "Finance and fintech problems", value: "Budgeting, invoices and sales data are the kind of work banks and finance teams run on." },
+export const learning = [
+  "Power BI or Tableau",
+  "A cloud platform (AWS, Azure or GCP)",
+  "Docker",
+  "PyTorch",
+  "Vector databases",
 ];
 
-export type Job = { role: string; org: string; when: string; facts: string[]; photo?: { src: string; alt: string } };
+/** What the projects add up to, framed as case studies (problem, messy input, method, checked result, limits). */
+export const overviewIntro =
+  "Each project here is a small case study: a real problem, messy input, a method I can explain, a result I checked, and the limits stated up front. That is what a data or AI team needs from a junior: take messy input, build something that runs, and say honestly where it breaks.";
+
+export const overview: { ability: string; value: string; proof: string }[] = [
+  {
+    ability: "Clean it",
+    value:
+      "Less time lost to manual spreadsheet work, and numbers a team can trace back to raw rows.",
+    proof: "csv-doctor, Excel Sales Dashboard, SQL Bookstore Analytics",
+  },
+  {
+    ability: "Build it",
+    value:
+      "Working software that people can open, in two languages, from front end to API to database.",
+    proof: "BridgeKnowledge, FinWise, Quran Memorization Tracker",
+  },
+  {
+    ability: "Check it",
+    value:
+      "AI features that cite sources, refuse when unsure and are scored on test questions before anyone relies on them.",
+    proof: "Handbook RAG Chatbot, RAG Eval Harness, AI Invoice Extractor",
+  },
+  {
+    ability: "Say what failed",
+    value:
+      "A result reported as it came out, including the one where glare added nothing, so a manager can trust the rest.",
+    proof: "BlindSpot",
+  },
+];
+
+export type Job = {
+  role: string;
+  org: string;
+  when: string;
+  facts: string[];
+  photo?: { src: string; alt: string };
+};
 
 /** From the resume. Numbers marked "about" are my own estimates. Add `photo` once an approved, location-free photo exists. */
 export const experience: Job[] = [

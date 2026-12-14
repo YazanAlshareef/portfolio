@@ -19,7 +19,9 @@ import Lenis from "lenis";
  */
 export default function Motion() {
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reduced) return;
 
     gsap.registerPlugin(ScrollTrigger);
@@ -52,7 +54,12 @@ export default function Motion() {
           opacity: 0.15,
           stagger: 0.05,
           ease: "none",
-          scrollTrigger: { trigger: el, start: "top 88%", end: "bottom 55%", scrub: true },
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            end: "bottom 55%",
+            scrub: true,
+          },
         });
       });
 
@@ -60,7 +67,12 @@ export default function Motion() {
         gsap.from(el, {
           opacity: 0.15,
           ease: "none",
-          scrollTrigger: { trigger: el, start: "top 92%", end: "top 60%", scrub: true },
+          scrollTrigger: {
+            trigger: el,
+            start: "top 92%",
+            end: "top 60%",
+            scrub: true,
+          },
         });
       });
 
@@ -72,7 +84,12 @@ export default function Motion() {
           {
             yPercent: amount / 2,
             ease: "none",
-            scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+            scrollTrigger: {
+              trigger: el.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
           },
         );
       });
@@ -104,25 +121,33 @@ export default function Motion() {
 
     // Magnetic elements, fine pointers only.
     if (window.matchMedia("(pointer: fine)").matches) {
-      document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
-        const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
-        const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
-        const move = (e: PointerEvent) => {
-          const r = el.getBoundingClientRect();
-          xTo((e.clientX - (r.left + r.width / 2)) * 0.3);
-          yTo((e.clientY - (r.top + r.height / 2)) * 0.3);
-        };
-        const leave = () => {
-          xTo(0);
-          yTo(0);
-        };
-        el.addEventListener("pointermove", move);
-        el.addEventListener("pointerleave", leave);
-        cleanups.push(() => {
-          el.removeEventListener("pointermove", move);
-          el.removeEventListener("pointerleave", leave);
+      document
+        .querySelectorAll<HTMLElement>("[data-magnetic]")
+        .forEach((el) => {
+          const xTo = gsap.quickTo(el, "x", {
+            duration: 0.5,
+            ease: "power3.out",
+          });
+          const yTo = gsap.quickTo(el, "y", {
+            duration: 0.5,
+            ease: "power3.out",
+          });
+          const move = (e: PointerEvent) => {
+            const r = el.getBoundingClientRect();
+            xTo((e.clientX - (r.left + r.width / 2)) * 0.3);
+            yTo((e.clientY - (r.top + r.height / 2)) * 0.3);
+          };
+          const leave = () => {
+            xTo(0);
+            yTo(0);
+          };
+          el.addEventListener("pointermove", move);
+          el.addEventListener("pointerleave", leave);
+          cleanups.push(() => {
+            el.removeEventListener("pointermove", move);
+            el.removeEventListener("pointerleave", leave);
+          });
         });
-      });
     }
 
     // Fonts and images change layout after load: re-measure once.

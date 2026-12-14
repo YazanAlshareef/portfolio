@@ -31,7 +31,11 @@ npm run build
 | The page | `src/app/page.tsx` |
 | Fonts and metadata | `src/app/layout.tsx` (Bricolage Grotesque, Geist Mono via `next/font/google`) |
 | Hero background (pixel-art game characters that scatter from the cursor) | `src/components/FieldCanvas.tsx` |
-| Screenshot slideshow (own scroll box) | `src/components/Gallery.tsx` |
+| Projects strip (sideways, cut off at the "M" of My Projects) | `src/components/Gallery.tsx` |
+| Per-project full-page background and burst between projects | `src/components/ProjectScene.tsx` |
+| Mouse-reactive network background below the hero | `src/components/NetworkBg.tsx` |
+| BlindSpot car/sun/crash loop | `src/components/GlareLoop.tsx` |
+| Y-A-Z-A-N crew (original characters) | `src/components/Crew.tsx` |
 | Project list with hover previews | `src/components/ProjectIndex.tsx` |
 | Scroll animations, smooth scroll, magnetic buttons | `src/components/Motion.tsx` |
 | Top bar that hides while scrolling down | `src/components/Nav.tsx` |
@@ -46,7 +50,7 @@ To add or change a project, edit the `projects` list in `src/data/site.ts`. A `d
 The page is server-rendered and fully readable without JavaScript. All motion is added on top:
 
 - With "reduce motion" turned on in the OS, there is no intro, no smooth scroll and no scroll-linked fades. The characters in the hero are drawn once and do not move.
-- The slideshow is a sideways scroll box. The page always scrolls up and down; the mouse wheel moves the box only while the pointer is over it, and returns to the page at either end.
+- The projects strip glides sideways with the wheel only while the pointer is between the "M" of My Projects and the right edge of the arrow buttons, snaps to the nearest card, and hands the wheel back to the page at either end and everywhere outside that zone. Projects are ordered by complexity (see `RANK` in `src/data/site.ts`).
 - The hero canvas pauses when it is off screen or the tab is hidden.
 
 ## CI

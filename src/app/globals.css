@@ -34,7 +34,6 @@ html {
 
 body {
   overflow-x: clip;
-  background: var(--ink);
   color: var(--paper);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
@@ -210,15 +209,15 @@ body {
 
 /* ---------- Gallery ---------- */
 .gallery-track {
+  --edge: 1rem;
   display: flex;
   gap: clamp(0.75rem, 2vw, 1.5rem);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
   scrollbar-width: none;
-  --edge: max(1rem, calc((100vw - 72rem) / 2 + 1.5rem));
-  padding-inline: var(--edge);
-  scroll-padding-inline: var(--edge);
+  /* Starts at the left edge of the heading's "M": anything scrolled past it is cut off. */
+  margin-left: var(--edge);
+  padding-right: var(--edge);
 }
 .gallery-track::-webkit-scrollbar {
   display: none;
@@ -423,11 +422,6 @@ body {
     background-position: 0 64px;
   }
 }
-.about-detail {
-  background-image: radial-gradient(circle at 1px 1px, rgb(239 233 223 / 0.07) 1px, transparent 0);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
-}
 @media (prefers-reduced-motion: reduce) {
   .hacker-grid {
     animation: none;
@@ -438,45 +432,8 @@ body {
   background-size: 100% 1px;
 }
 
-/* ---------- Outback scenes ---------- */
-.outback-hop {
-  animation: outback-hop 1.6s ease-in-out infinite;
-}
-.outback-swim {
-  animation: outback-swim 3.4s ease-in-out infinite;
-}
-.outback-walk {
-  animation: outback-walk 2.2s ease-in-out infinite;
-}
-.outback-flap {
-  animation: outback-flap 1.2s ease-in-out infinite;
-}
-.outback-legs {
-  animation: outback-legs 0.9s ease-in-out infinite;
-  transform-origin: 124px 76px;
-}
-@keyframes outback-hop {
-  0%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-10px); }
-}
-@keyframes outback-swim {
-  0%, 100% { transform: translate(0, 0) rotate(-1deg); }
-  50% { transform: translate(6px, -6px) rotate(1.5deg); }
-}
-@keyframes outback-walk {
-  0%, 100% { transform: translateX(-3px) rotate(-0.6deg); }
-  50% { transform: translateX(3px) rotate(0.6deg); }
-}
-@keyframes outback-flap {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.55); }
-}
-@keyframes outback-legs {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.88); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .outback-hop, .outback-swim, .outback-walk, .outback-flap, .outback-legs {
-    animation: none;
-  }
+
+/* Only one full-page background at a time: the project scene replaces the network. */
+[data-scene="on"] .net {
+  opacity: 0 !important;
 }
