@@ -437,3 +437,46 @@ body {
 .site-nav a[data-active="true"] {
   background-size: 100% 1px;
 }
+
+/* ---------- Outback scenes ---------- */
+.outback-hop {
+  animation: outback-hop 1.6s ease-in-out infinite;
+}
+.outback-swim {
+  animation: outback-swim 3.4s ease-in-out infinite;
+}
+.outback-walk {
+  animation: outback-walk 2.2s ease-in-out infinite;
+}
+.outback-flap {
+  animation: outback-flap 1.2s ease-in-out infinite;
+}
+.outback-legs {
+  animation: outback-legs 0.9s ease-in-out infinite;
+  transform-origin: 124px 76px;
+}
+@keyframes outback-hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+}
+@keyframes outback-swim {
+  0%, 100% { transform: translate(0, 0) rotate(-1deg); }
+  50% { transform: translate(6px, -6px) rotate(1.5deg); }
+}
+@keyframes outback-walk {
+  0%, 100% { transform: translateX(-3px) rotate(-0.6deg); }
+  50% { transform: translateX(3px) rotate(0.6deg); }
+}
+@keyframes outback-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+@keyframes outback-legs {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.88); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outback-hop, .outback-swim, .outback-walk, .outback-flap, .outback-legs {
+    animation: none;
+  }
+}

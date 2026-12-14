@@ -6,15 +6,28 @@ import FieldCanvas from "@/components/FieldCanvas";
 import Gallery from "@/components/Gallery";
 import HackerBackdrop from "@/components/HackerBackdrop";
 import Motion from "@/components/Motion";
+import Outback from "@/components/Outback";
 import Nav from "@/components/Nav";
-import { about, learning, next, overview, profile, projects, skills } from "@/data/site";
+import {
+  about,
+  learning,
+  next,
+  overview,
+  profile,
+  projects,
+  skills,
+} from "@/data/site";
 
 /** Wraps each letter in a masked span so the CSS can rise them in one by one. */
 function Letters({ text, offset = 0 }: { text: string; offset?: number }) {
   return (
     <span aria-hidden="true" className="rise-mask">
       {[...text].map((ch, i) => (
-        <span key={i} className="rise" style={{ "--i": i + offset } as CSSProperties}>
+        <span
+          key={i}
+          className="rise"
+          style={{ "--i": i + offset } as CSSProperties}
+        >
           {ch === " " ? " " : ch}
         </span>
       ))}
@@ -35,7 +48,10 @@ export default function Home() {
   const [first, ...rest] = profile.name.split(" ");
   const last = rest.join(" ");
   // Projects with a real screenshot first, illustrated ones after.
-  const slides = [...projects.filter((p) => p.image), ...projects.filter((p) => !p.image)];
+  const slides = [
+    ...projects.filter((p) => p.image),
+    ...projects.filter((p) => !p.image),
+  ];
   const demos = projects.filter((p) => p.demo).length;
   const allSkills = skills.map((s) => s.name);
 
@@ -67,7 +83,11 @@ export default function Home() {
 
       <Nav name={profile.name} items={nav} />
 
-      <section id="top" aria-label="Introduction" className="relative isolate flex min-h-dvh flex-col overflow-hidden">
+      <section
+        id="top"
+        aria-label="Introduction"
+        className="relative isolate flex min-h-dvh flex-col overflow-hidden"
+      >
         <div className="absolute inset-0 -z-10">
           <HackerBackdrop />
           <FieldCanvas />
@@ -101,16 +121,33 @@ export default function Home() {
 
         <div className="mx-auto grid w-full max-w-6xl gap-8 border-t border-line px-4 py-8 sm:px-6 md:grid-cols-[1.2fr_1fr] md:items-end">
           <div className="fade-in" style={{ "--d": "1.1s" } as CSSProperties}>
-            <p className="text-xl font-medium text-balance sm:text-2xl">{profile.headline}</p>
-            <p className="mt-3 max-w-xl text-muted text-pretty">{profile.intro}</p>
+            <p className="text-xl font-medium text-balance sm:text-2xl">
+              {profile.headline}
+            </p>
+            <p className="mt-3 max-w-xl text-muted text-pretty">
+              {profile.intro}
+            </p>
           </div>
-          <div className="fade-in flex flex-wrap gap-3 md:justify-end" style={{ "--d": "1.25s" } as CSSProperties}>
+          <div
+            className="fade-in flex flex-wrap gap-3 md:justify-end"
+            style={{ "--d": "1.25s" } as CSSProperties}
+          >
             {profile.email && (
-              <a href={`mailto:${profile.email}`} data-magnetic className="btn btn-accent">
+              <a
+                href={`mailto:${profile.email}`}
+                data-magnetic
+                className="btn btn-accent"
+              >
                 Email me
               </a>
             )}
-            <a href={profile.github} data-magnetic className="btn" target="_blank" rel="noreferrer">
+            <a
+              href={profile.github}
+              data-magnetic
+              className="btn"
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub
             </a>
           </div>
@@ -118,12 +155,18 @@ export default function Home() {
       </section>
 
       <div className="overflow-hidden py-3" aria-hidden="true">
-        <div data-marquee className="-rotate-1 border-y border-line bg-accent py-4 text-background select-none">
+        <div
+          data-marquee
+          className="-rotate-1 border-y border-line bg-accent py-4 text-background select-none"
+        >
           <div className="marquee-track">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center">
                 {allSkills.map((s) => (
-                  <span key={s} className="flex items-center text-2xl font-semibold tracking-tight sm:text-3xl">
+                  <span
+                    key={s}
+                    className="flex items-center text-2xl font-semibold tracking-tight sm:text-3xl"
+                  >
                     <span className="px-6">{s}</span>
                     <span className="font-serif italic">✶</span>
                   </span>
@@ -136,82 +179,131 @@ export default function Home() {
 
       <main id="main">
         <div className="relative">
-        <div aria-hidden="true" className="about-detail pointer-events-none absolute inset-0" />
-        <section aria-labelledby="about" className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-24 sm:px-6">
-          <p id="about" className="font-mono text-xs tracking-widest text-muted uppercase">
-            About me
-          </p>
-          <p data-words className="mt-8 max-w-5xl text-3xl leading-[1.15] font-medium tracking-tight text-balance sm:text-5xl">
-            <Words text={about.summary[0]} />
-          </p>
+          <div
+            aria-hidden="true"
+            className="about-detail pointer-events-none absolute inset-0"
+          />
+          <section
+            aria-labelledby="about"
+            className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-24 sm:px-6"
+          >
+            <p
+              id="about"
+              className="font-mono text-xs tracking-widest text-muted uppercase"
+            >
+              About me
+            </p>
+            <p
+              data-words
+              className="mt-8 max-w-5xl text-3xl leading-[1.15] font-medium tracking-tight text-balance sm:text-5xl"
+            >
+              <Words text={about.summary[0]} />
+            </p>
 
-          <div className="mt-20 grid gap-12 md:grid-cols-[1fr_1.3fr]">
-            <dl className="grid grid-cols-3 gap-6 self-start">
-              <div>
-                <dt data-words className="text-sm text-muted">
-                  <Words text="Projects" />
-                </dt>
-                <dd data-count className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl">
-                  {projects.length}
-                </dd>
-              </div>
-              <div>
-                <dt data-words className="text-sm text-muted">
-                  <Words text="Live demos" />
-                </dt>
-                <dd data-count className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl">
-                  {demos}
-                </dd>
-              </div>
-              <div>
-                <dt data-words className="text-sm text-muted">
-                  <Words text="Graduating" />
-                </dt>
-                <dd data-fade className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl">
-                  2027
-                </dd>
-              </div>
-            </dl>
-            <div className="space-y-6 text-lg leading-relaxed text-pretty">
-              {about.summary.slice(1).map((p) => (
-                <p key={p} data-words>
-                  <Words text={p} />
-                </p>
-              ))}
-              <dl className="grid gap-5 pt-4 sm:grid-cols-3">
-                {about.facts.map((f) => (
-                  <div key={f.label} data-fade className="border-t border-line pt-3">
-                    <dt className="text-sm text-muted">{f.label}</dt>
-                    <dd className="mt-1 text-base">{f.value}</dd>
-                    {f.value2 && <dd className="text-base">{f.value2}</dd>}
-                  </div>
-                ))}
+            <div className="mt-20 grid gap-12 md:grid-cols-[1fr_1.3fr]">
+              <dl className="grid grid-cols-3 gap-6 self-start">
+                <div>
+                  <dt data-words className="text-sm text-muted">
+                    <Words text="Projects" />
+                  </dt>
+                  <dd
+                    data-count
+                    className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl"
+                  >
+                    {projects.length}
+                  </dd>
+                </div>
+                <div>
+                  <dt data-words className="text-sm text-muted">
+                    <Words text="Live demos" />
+                  </dt>
+                  <dd
+                    data-count
+                    className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl"
+                  >
+                    {demos}
+                  </dd>
+                </div>
+                <div>
+                  <dt data-words className="text-sm text-muted">
+                    <Words text="Graduating" />
+                  </dt>
+                  <dd
+                    data-fade
+                    className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl"
+                  >
+                    2027
+                  </dd>
+                </div>
               </dl>
+              <div className="space-y-6 text-lg leading-relaxed text-pretty">
+                {about.summary.slice(1).map((p) => (
+                  <p key={p} data-words>
+                    <Words text={p} />
+                  </p>
+                ))}
+                <dl className="grid gap-5 pt-4 sm:grid-cols-3">
+                  {about.facts.map((f) => (
+                    <div
+                      key={f.label}
+                      data-fade
+                      className="border-t border-line pt-3"
+                    >
+                      <dt className="text-sm text-muted">{f.label}</dt>
+                      <dd className="mt-1 text-base">{f.value}</dd>
+                      {f.value2 && <dd className="text-base">{f.value2}</dd>}
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
         </div>
 
         <Gallery slides={slides} />
 
-        <section aria-labelledby="overview" className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6">
-          <p className="font-mono text-xs tracking-widest text-muted uppercase">All projects together</p>
-          <h2 id="overview" data-words className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+        <section
+          aria-labelledby="overview"
+          className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
+        >
+          <p className="font-mono text-xs tracking-widest text-muted uppercase">
+            All projects together
+          </p>
+          <h2
+            id="overview"
+            data-words
+            className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          >
             <Words text="What they add up to" />
           </h2>
           <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {overview.map((o) => (
-              <div key={o.ability} data-fade className="border-t border-line pt-4">
-                <dt className="text-xl font-semibold text-accent">{o.ability}</dt>
+              <div
+                key={o.ability}
+                data-fade
+                className="border-t border-line pt-4"
+              >
+                <dt className="text-xl font-semibold text-accent">
+                  {o.ability}
+                </dt>
                 <dd className="mt-1 text-muted">{o.value}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section aria-labelledby="skills" className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6">
-          <p className="font-mono text-xs tracking-widest text-muted uppercase">Skills</p>
-          <h2 id="skills" data-words className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+        <section
+          aria-labelledby="skills"
+          className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
+        >
+          <p className="font-mono text-xs tracking-widest text-muted uppercase">
+            Skills
+          </p>
+          <h2
+            id="skills"
+            data-words
+            className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          >
             <Words text="Skills I can show, and what they let me do" />
           </h2>
           <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
@@ -223,24 +315,42 @@ export default function Home() {
               </div>
             ))}
           </dl>
-          <div data-fade className="mt-12 rounded-xl border border-dashed border-line p-5">
-            <p className="font-mono text-xs tracking-widest text-muted uppercase">Next on my list, not claimed yet</p>
+          <div
+            data-fade
+            className="mt-12 rounded-xl border border-dashed border-line p-5"
+          >
+            <p className="font-mono text-xs tracking-widest text-muted uppercase">
+              Next on my list, not claimed yet
+            </p>
             <p className="mt-2 text-muted">
-              Job ads for AI, data and fintech roles often ask for these, and I have not built a project with them yet:{" "}
-              {learning.join(", ")}.
+              Job ads for AI, data and fintech roles often ask for these, and I
+              have not built a project with them yet: {learning.join(", ")}.
             </p>
           </div>
         </section>
 
-        <section aria-labelledby="next" className="mx-auto w-full max-w-6xl px-4 pb-32 sm:px-6">
-          <h2 id="next" data-words className="font-mono text-xs tracking-widest text-muted uppercase">
+        <section
+          aria-labelledby="next"
+          className="mx-auto w-full max-w-6xl px-4 pb-32 sm:px-6"
+        >
+          <h2
+            id="next"
+            data-words
+            className="font-mono text-xs tracking-widest text-muted uppercase"
+          >
             <Words text="Building next" />
           </h2>
           {next.map((p) => (
-            <div key={p.title} data-fade className="mt-6 max-w-xl rounded-xl border border-dashed border-line p-5">
+            <div
+              key={p.title}
+              data-fade
+              className="mt-6 max-w-xl rounded-xl border border-dashed border-line p-5"
+            >
               <h3 className="text-xl font-semibold">{p.title}</h3>
               <p className="mt-2 text-muted">{p.summary}</p>
-              <p className="mt-3 font-mono text-xs text-muted">{p.stack.join(" · ")}</p>
+              <p className="mt-3 font-mono text-xs text-muted">
+                {p.stack.join(" · ")}
+              </p>
             </div>
           ))}
         </section>
@@ -251,20 +361,33 @@ export default function Home() {
         >
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_120%,rgb(255_106_61/0.22),transparent_60%)]" />
           <div className="mx-auto max-w-6xl">
+            <div className="mb-16 space-y-10">
+              <Outback />
+              <p className="text-center font-mono text-xs text-muted">
+                Original characters drawn for this site, not based on any game
+                or show. Click one.
+              </p>
+            </div>
             <div className="mb-16 flex flex-col items-center gap-3">
               <Crew />
               <p className="text-center font-mono text-xs text-muted">
-                The crew: four original characters drawn for this site. Click one.
+                The crew: four original characters drawn for this site. Click
+                one.
               </p>
             </div>
-            <p className="font-mono text-xs tracking-widest text-muted uppercase">Get in touch</p>
+            <p className="font-mono text-xs tracking-widest text-muted uppercase">
+              Get in touch
+            </p>
             <h2
               id="contact"
               data-words
               className="mt-6 font-semibold leading-[0.95] tracking-[-0.04em] text-[clamp(3rem,10vw,8.5rem)]"
             >
               <Words text="Open to" />
-              <Words text="internships," className="font-serif font-normal italic text-accent" />
+              <Words
+                text="internships,"
+                className="font-serif font-normal italic text-accent"
+              />
               <br />
               <Words text="entry-level roles and jobs." />
             </h2>
@@ -282,7 +405,13 @@ export default function Home() {
                 </>
               )}
               {links.map((l) => (
-                <a key={l.label} href={l.href} className="btn text-sm" target="_blank" rel="noreferrer">
+                <a
+                  key={l.label}
+                  href={l.href}
+                  className="btn text-sm"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {l.label}
                 </a>
               ))}
