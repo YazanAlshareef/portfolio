@@ -35,7 +35,10 @@ npm run build
 | Per-project full-page background and burst between projects | `src/components/ProjectScene.tsx` |
 | Mouse-reactive network background below the hero | `src/components/NetworkBg.tsx` |
 | BlindSpot car/sun/crash loop | `src/components/GlareLoop.tsx` |
-| Y-A-Z-A-N crew (original characters) | `src/components/Crew.tsx` |
+| Y-A-Z-A-N crew | `src/components/Crew.tsx` |
+| About background (flowing ribbons) | `src/components/FlowBg.tsx` |
+| Crew and footer background (flying between worlds) | `src/components/WorldBg.tsx` |
+| Per-project colours | `src/data/palette.ts` |
 | Project list with hover previews | `src/components/ProjectIndex.tsx` |
 | Scroll animations, smooth scroll, magnetic buttons | `src/components/Motion.tsx` |
 | Top bar that hides while scrolling down | `src/components/Nav.tsx` |

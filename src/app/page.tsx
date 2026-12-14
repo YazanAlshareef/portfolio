@@ -6,7 +6,9 @@ import FieldCanvas from "@/components/FieldCanvas";
 import Gallery from "@/components/Gallery";
 import HackerBackdrop from "@/components/HackerBackdrop";
 import Motion from "@/components/Motion";
+import FlowBg from "@/components/FlowBg";
 import NetworkBg from "@/components/NetworkBg";
+import WorldBg from "@/components/WorldBg";
 import Nav from "@/components/Nav";
 import {
   about,
@@ -84,7 +86,9 @@ export default function Home() {
         ))}
       </div>
 
+      <FlowBg />
       <NetworkBg />
+      <WorldBg />
       <Nav name={profile.name} items={nav} />
 
       <section
@@ -189,6 +193,7 @@ export default function Home() {
           />
           <section
             aria-labelledby="about"
+            data-zone="about"
             className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-24 sm:px-6"
           >
             <p
@@ -268,6 +273,7 @@ export default function Home() {
 
         <section
           aria-labelledby="overview"
+          data-zone="net"
           className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
         >
           <p className="font-mono text-xs tracking-widest text-muted uppercase">
@@ -302,6 +308,7 @@ export default function Home() {
 
         <section
           aria-labelledby="skills"
+          data-zone="net"
           className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
         >
           <p className="font-mono text-xs tracking-widest text-muted uppercase">
@@ -339,6 +346,7 @@ export default function Home() {
 
         <section
           aria-labelledby="experience"
+          data-zone="net"
           className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
         >
           <p className="font-mono text-xs tracking-widest text-muted uppercase">
@@ -383,6 +391,7 @@ export default function Home() {
 
         <section
           aria-labelledby="next"
+          data-zone="net"
           className="mx-auto w-full max-w-6xl px-4 pb-32 sm:px-6"
         >
           <h2
@@ -409,11 +418,15 @@ export default function Home() {
 
         <section
           aria-labelledby="contact"
+          data-zone="world"
           className="relative overflow-hidden border-t border-line px-4 py-32 sm:px-6"
         >
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_120%,rgb(255_106_61/0.22),transparent_60%)]" />
           <div className="mx-auto max-w-6xl">
             <div className="mb-16 flex flex-col items-center gap-3">
+              <p className="font-mono text-xs tracking-widest text-muted uppercase">
+                These are my characters
+              </p>
               <Crew />
             </div>
             <p className="font-mono text-xs tracking-widest text-muted uppercase">

@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * Four original characters drawn for this page: two anime-style (Mika, Nori)
- * and two gaming-style (Vex, Bolt). They are not based on any existing
- * character, game or show. Their eyes follow the pointer, they bob and blink
- * on their own, and clicking one makes it hop and say a line.
+ * Five characters drawn for this page, in anime and shooter-game styles. Their
+ * eyes follow the pointer, they bob and blink on their own, and clicking one
+ * makes it hop and say a line.
  */
 
 const INK = "#0e0d0b";
@@ -85,9 +84,10 @@ const members: Member[] = [
         {/* wide straw hat */}
         <ellipse cx="60" cy="46" rx="46" ry="10" fill="#e9c46a" />
         <path d="M36 46c0-26 48-26 48 0z" fill="#f0d27f" />
-        <rect x="36" y="38" width="48" height="6" fill="#1f7a6d" />
+        <rect x="36" y="38" width="48" height="6" fill="#c8402e" />
         <Eye cx={52} cy={66} r={4.6} />
         <Eye cx={68} cy={66} r={4.6} />
+        <path d="M66 72l6 5M67 76l5 2" stroke="#a5503c" strokeWidth="1.8" strokeLinecap="round" />
         <path
           d="M48 78q12 12 24 0z"
           fill="#fff"
@@ -139,16 +139,12 @@ const members: Member[] = [
         <circle cx="60" cy="64" r="25" fill="#f1c9a5" />
         <path
           d="M34 62L30 36l14 10 6-14 10 12 10-12 6 14 14-10-4 26c-6-12-14-16-26-16s-20 4-26 16z"
-          fill="#d9e3ee"
+          fill="#f5f8ff"
         />
-        <rect x="35" y="56" width="50" height="14" rx="7" fill="#0e0d0b" />
+        <rect x="33" y="54" width="54" height="17" rx="8" fill="#0b0b12" />
         <g className="crew-visor">
-          <g className="crew-blink" style={{ transformOrigin: "60px 63px" }}>
-            <g className="crew-pupil">
-              <rect x="42" y="61" width="14" height="4" rx="2" fill="#7ee0c0" />
-              <rect x="64" y="61" width="14" height="4" rx="2" fill="#7ee0c0" />
-            </g>
-          </g>
+          <path d="M38 69h44" stroke="#7ec8ff" strokeWidth="1.6" opacity=".8" />
+          <circle cx="60" cy="62" r="2" fill="#7ec8ff" opacity=".7" />
         </g>
         <path
           d="M52 78q8 5 16 0"
@@ -167,47 +163,48 @@ const members: Member[] = [
     delay: "0.9s",
     art: (
       <>
-        <rect x="45" y="118" width="14" height="30" rx="5" fill="#e8e3da" />
-        <rect x="63" y="118" width="14" height="30" rx="5" fill="#e8e3da" />
-        <rect x="41" y="142" width="21" height="8" rx="3" fill="#ff6a3d" />
-        <rect x="60" y="142" width="21" height="8" rx="3" fill="#ff6a3d" />
-        {/* armour */}
-        <path d="M32 88h56l4 32H28z" fill="#ff6a3d" />
-        <path d="M60 94l9 10-9 10-9-10z" fill="#efe9df" />
-        <rect x="22" y="86" width="16" height="14" rx="6" fill="#efe9df" />
-        <rect x="82" y="86" width="16" height="14" rx="6" fill="#efe9df" />
-        <rect x="24" y="98" width="11" height="24" rx="5" fill="#e8e3da" />
-        <rect x="85" y="98" width="11" height="24" rx="5" fill="#e8e3da" />
-        {/* energy shield with a tick */}
+        <rect x="45" y="118" width="14" height="30" rx="5" fill="#2b3340" />
+        <rect x="63" y="118" width="14" height="30" rx="5" fill="#2b3340" />
+        <rect x="41" y="142" width="21" height="8" rx="3" fill="#0e0d0b" />
+        <rect x="60" y="142" width="21" height="8" rx="3" fill="#0e0d0b" />
+        {/* dark tactical armour with cyan trim */}
+        <path d="M32 88h56l4 32H28z" fill="#3a4658" />
+        <path d="M44 92h32v8H44z" fill="#2b3340" />
+        <path d="M60 98l7 8-7 8-7-8z" fill="#46d6ff" />
+        <rect x="22" y="86" width="16" height="14" rx="6" fill="#2b3340" />
+        <rect x="82" y="86" width="16" height="14" rx="6" fill="#2b3340" />
+        <rect x="24" y="98" width="11" height="24" rx="5" fill="#3a4658" />
+        {/* glowing cybernetic arm holding a shield with a tick */}
+        <rect x="85" y="98" width="11" height="24" rx="5" fill="#46d6ff" />
+        <path d="M88 102v16M93 104v14" stroke="#0e0d0b" strokeWidth="1.4" />
         <g className="crew-sway" style={{ transformOrigin: "100px 110px" }}>
           <path
             d="M92 84h22v24c0 12-6 20-11 24-5-4-11-12-11-24z"
-            fill="#7ee0c0"
-            opacity=".3"
-            stroke="#7ee0c0"
+            fill="#46d6ff"
+            opacity=".28"
+            stroke="#46d6ff"
             strokeWidth="2.5"
           />
           <path
             d="M97 106l5 5 9-11"
-            stroke="#7ee0c0"
+            stroke="#46d6ff"
             strokeWidth="3"
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         </g>
-        {/* helmet with a visor */}
-        <rect x="34" y="34" width="52" height="54" rx="22" fill="#efe9df" />
-        <rect x="34" y="34" width="52" height="14" rx="7" fill="#ff6a3d" />
-        <rect x="42" y="54" width="36" height="18" rx="8" fill="#0e0d0b" />
-        <g className="crew-visor">
-          <g className="crew-blink" style={{ transformOrigin: "60px 63px" }}>
-            <g className="crew-pupil">
-              <ellipse cx="52" cy="63" rx="3.6" ry="4.4" fill="#f3b45a" />
-              <ellipse cx="68" cy="63" rx="3.6" ry="4.4" fill="#f3b45a" />
-            </g>
-          </g>
+        {/* head: short dark hair, beard, glowing eye */}
+        <circle cx="60" cy="62" r="24" fill="#e7bb94" />
+        <path d="M36 58c0-18 10-26 24-26s24 8 24 26c-6-7-12-10-24-10s-18 3-24 10z" fill="#1b1612" />
+        <path d="M38 66c2 16 10 24 22 24s20-8 22-24c-4 6-10 8-22 8s-18-2-22-8z" fill="#1b1612" />
+        <path d="M52 76q8 4 16 0" stroke="#e7bb94" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <Eye cx={51} cy={62} r={4} />
+        <g>
+          <circle cx="70" cy="62" r="5.4" fill="#0e0d0b" />
+          <circle cx="70" cy="62" r="3" fill="#46d6ff" />
         </g>
+        <path d="M34 54h52" stroke="#46d6ff" strokeWidth="3" strokeLinecap="round" />
       </>
     ),
   },
@@ -295,81 +292,42 @@ const members: Member[] = [
   },
   {
     name: "N",
-    role: "says hi to recruiters",
-    line: "He is open to internships. Tell him I said hi.",
+    role: "ships quietly",
+    line: "Open to internships. Say hi, I will not bite.",
     delay: "1.8s",
     art: (
       <>
-        <rect x="46" y="124" width="12" height="24" rx="5" fill="#f4a261" />
-        <rect x="64" y="124" width="12" height="24" rx="5" fill="#f4a261" />
-        <ellipse cx="52" cy="148" rx="10" ry="4" fill="#efe9df" />
-        <ellipse cx="70" cy="148" rx="10" ry="4" fill="#efe9df" />
-        {/* tail */}
-        <g className="crew-sway" style={{ transformOrigin: "88px 122px" }}>
-          <path
-            d="M84 126c22 2 28-16 16-26"
-            fill="none"
-            stroke="#f4a261"
-            strokeWidth="8"
-            strokeLinecap="round"
-          />
-        </g>
-        {/* round little body */}
-        <ellipse cx="60" cy="108" rx="28" ry="24" fill="#f4a261" />
-        <ellipse cx="60" cy="114" rx="16" ry="14" fill="#fbe3c8" />
+        <rect x="46" y="118" width="12" height="30" rx="5" fill="#16181d" />
+        <rect x="64" y="118" width="12" height="30" rx="5" fill="#16181d" />
+        <rect x="42" y="142" width="20" height="8" rx="3" fill="#0b0b0e" />
+        <rect x="60" y="142" width="20" height="8" rx="3" fill="#0b0b0e" />
+        {/* hoodie and a tactical vest */}
+        <path d="M30 90q30-12 60 0l6 32H24z" fill="#23262d" />
+        <path d="M42 92h36l2 26H40z" fill="#16181d" />
+        <rect x="50" y="100" width="20" height="5" fill="#3a3f49" />
+        <rect x="22" y="92" width="11" height="28" rx="5" fill="#23262d" />
+        <rect x="87" y="92" width="11" height="28" rx="5" fill="#23262d" />
         {/* a sign held up */}
-        <g className="crew-sway" style={{ transformOrigin: "36px 108px" }}>
-          <rect
-            x="6"
-            y="58"
-            width="42"
-            height="26"
-            rx="3"
-            fill="#efe9df"
-            stroke="#0e0d0b"
-            strokeWidth="2"
-          />
-          <text
-            x="27"
-            y="71"
-            textAnchor="middle"
-            fontSize="8"
-            fontWeight="700"
-            fill="#0e0d0b"
-            fontFamily="ui-sans-serif, system-ui"
-          >
-            OPEN
-          </text>
-          <text
-            x="27"
-            y="80"
-            textAnchor="middle"
-            fontSize="8"
-            fontWeight="700"
-            fill="#c8402e"
-            fontFamily="ui-sans-serif, system-ui"
-          >
-            TO WORK
-          </text>
-          <rect x="26" y="84" width="3" height="22" fill="#8a5a3c" />
-          <circle cx="28" cy="108" r="5" fill="#f4a261" />
+        <g className="crew-sway" style={{ transformOrigin: "20px 108px" }}>
+          <rect x="1" y="62" width="36" height="24" rx="3" fill="#efe9df" stroke="#0e0d0b" strokeWidth="2" />
+          <text x="19" y="73" textAnchor="middle" fontSize="7" fontWeight="700" fill="#0e0d0b" fontFamily="ui-sans-serif, system-ui">OPEN</text>
+          <text x="19" y="82" textAnchor="middle" fontSize="6.4" fontWeight="700" fill="#c8402e" fontFamily="ui-sans-serif, system-ui">TO WORK</text>
+          <rect x="18" y="86" width="3" height="22" fill="#8a5a3c" />
+          <circle cx="19.5" cy="108" r="5" fill="#23262d" />
         </g>
-        {/* head with cat ears */}
-        <path d="M34 50l2-24 16 14zM86 50l-2-24-16 14z" fill="#f4a261" />
-        <path d="M38 44l1-12 8 7zM82 44l-1-12-8 7z" fill="#ffb4a2" />
-        <circle cx="60" cy="62" r="27" fill="#f4a261" />
-        <Eye cx={50} cy={62} r={5.2} />
-        <Eye cx={70} cy={62} r={5.2} />
-        <path d="M57 72l3 3 3-3z" fill="#c8402e" />
-        <path
-          d="M52 78q8 6 16 0"
-          stroke="#17120f"
-          strokeWidth="2.2"
-          fill="none"
-          strokeLinecap="round"
-        />
-        <circle cx="42" cy="72" r="4" fill="#ff8f8f" opacity=".6" />
-        <circle cx="78" cy="72" r="4" fill="#ff8f8f" opacity=".6" />
+        {/* hood, bone-white skull mask, dark eye band */}
+        <path d="M32 66c0-24 12-36 28-36s28 12 28 36c0 8-4 18-6 22H38c-2-4-6-14-6-22z" fill="#16181d" />
+        <rect x="38" y="52" width="44" height="16" rx="7" fill="#0b0b0e" />
+        <path d="M40 68h40l-2 14q-18 10-36 0z" fill="#ecebe4" />
+        <path d="M44 74h32M50 70v10M60 70v12M70 70v10" stroke="#16181d" strokeWidth="2" />
+        <g className="crew-visor">
+          <g className="crew-blink" style={{ transformOrigin: "60px 60px" }}>
+            <g className="crew-pupil">
+              <ellipse cx="51" cy="60" rx="4" ry="3" fill="#efe9df" />
+              <ellipse cx="69" cy="60" rx="4" ry="3" fill="#efe9df" />
+            </g>
+          </g>
+        </g>
       </>
     ),
   },

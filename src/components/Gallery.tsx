@@ -1,8 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import GlareLoop from "@/components/GlareLoop";
+import { ACCENT } from "@/data/palette";
 import ProjectScene from "@/components/ProjectScene";
 import type { Project } from "@/data/site";
 
@@ -67,10 +74,14 @@ export default function Gallery({ slides }: { slides: Project[] }) {
       raf.current = requestAnimationFrame(() => glideRef.current());
   }, []);
 
+  // scrollLeft that puts each card in the middle of the strip.
   const cardStarts = () => {
-    const kids = Array.from(track.current?.children ?? []) as HTMLElement[];
-    const zero = kids[0]?.offsetLeft ?? 0;
-    return kids.map((c) => c.offsetLeft - zero);
+    const el = track.current;
+    if (!el) return [];
+    const kids = Array.from(el.querySelectorAll<HTMLElement>("[data-slide]"));
+    return kids.map((c) =>
+      Math.round(c.offsetLeft + c.offsetWidth / 2 - el.clientWidth / 2),
+    );
   };
 
   // Keep the left cut-off lined up with the heading's "M".
@@ -166,11 +177,33 @@ export default function Gallery({ slides }: { slides: Project[] }) {
   useEffect(() => {
     const s = section.current;
     if (!s) return;
+    // Starts once the top of the section is a quarter of the way up the screen.
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
-      threshold: 0.25,
+      rootMargin: "0px 0px -25% 0px",
+      threshold: 0,
     });
     io.observe(s);
     return () => io.disconnect();
+  }, []);
+
+  // Where the colour burst starts: the middle of the centred project picture.
+  const getOrigin = useCallback(() => {
+    const el = track.current;
+    if (!el) return null;
+    const box = el.getBoundingClientRect();
+    const cx = box.left + box.width / 2;
+    let best: HTMLElement | null = null;
+    let bd = Infinity;
+    el.querySelectorAll<HTMLElement>("[data-slide] .shot").forEach((n) => {
+      const r = n.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - cx);
+      if (d < bd) {
+        bd = d;
+        best = n;
+      }
+    });
+    const r = (best as HTMLElement | null)?.getBoundingClientRect();
+    return { x: cx, y: r ? r.top + r.height / 2 : window.innerHeight * 0.45 };
   }, []);
 
   const go = (dir: number) => {
@@ -208,21 +241,32 @@ export default function Gallery({ slides }: { slides: Project[] }) {
   };
 
   return (
-    <section ref={section} aria-labelledby="work" className="w-full py-28">
-      <ProjectScene theme={slides[active]?.theme} on={inView} />
+    <section
+      ref={section}
+      aria-labelledby="work"
+      className="w-full pt-20 pb-10 lg:pt-16"
+      style={
+        { "--pc": ACCENT[slides[active]?.theme ?? "pixels"] } as CSSProperties
+      }
+    >
+      <ProjectScene
+        theme={slides[active]?.theme}
+        on={inView}
+        origin={getOrigin}
+      />
       <div
         ref={head}
-        className="mx-auto mb-10 flex w-full max-w-6xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6"
+        className="mx-auto mb-4 flex w-full max-w-6xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6"
       >
         <div>
-          <p className="font-mono text-xs tracking-widest text-muted uppercase">
+          <p className="pc-label font-mono text-xs tracking-widest uppercase">
             Work
           </p>
           <h2
             id="work"
             ref={title}
             data-words
-            className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl"
+            className="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl"
           >
             <span className="w">My </span>
             <span className="w font-serif font-normal italic text-accent">
@@ -271,15 +315,17 @@ export default function Gallery({ slides }: { slides: Project[] }) {
         aria-label="Projects. Use the left and right arrow keys to move between projects."
         className="gallery-track"
       >
+        <div className="gallery-spacer" aria-hidden="true" />
         {slides.map((p, i) => (
           <article
             key={p.title}
             data-slide
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${slides.length}: ${p.title}`}
-            className="group flex w-[88vw] shrink-0 flex-col gap-6 sm:w-[min(58rem,80vw)]"
+            style={{ "--pc": ACCENT[p.theme ?? "pixels"] } as CSSProperties}
+            className="gallery-card pc-card group flex min-w-0 flex-col gap-4 overflow-hidden rounded-3xl border p-4 transition-colors duration-700 sm:p-5"
           >
-            <div className="relative aspect-16/10 overflow-hidden rounded-2xl border border-line bg-surface">
+            <div className="shot relative aspect-16/10 min-h-0 overflow-hidden rounded-2xl border border-line bg-black/30 lg:aspect-auto lg:flex-1">
               {p.image && (
                 <Image
                   src={p.image.src}
@@ -287,40 +333,47 @@ export default function Gallery({ slides }: { slides: Project[] }) {
                   width={p.image.width}
                   height={p.image.height}
                   quality={90}
-                  sizes="(min-width: 640px) 58rem, 88vw"
-                  className="absolute inset-0 size-full object-contain p-3 transition-transform duration-700 group-hover:scale-[1.02] sm:p-5"
+                  sizes="(min-width: 768px) 46rem, 88vw"
+                  className={`absolute inset-0 size-full object-contain p-2 transition-transform duration-700 group-hover:scale-[1.02] ${p.art === "glare" ? "!w-[62%]" : ""}`}
                 />
+              )}
+              {p.art === "glare" && (
+                <div className="absolute top-0 right-0 bottom-0 flex w-[38%] items-center p-3">
+                  <GlareLoop />
+                </div>
               )}
               <div className="slats" aria-hidden="true">
                 {Array.from({ length: 6 }, (_, k) => (
                   <span key={k} style={{ animationDelay: `${k * 70}ms` }} />
                 ))}
               </div>
-              <span className="absolute top-4 left-4 rounded-full bg-background/85 px-3 py-1 font-mono text-xs backdrop-blur">
+              <span className="pc-btn absolute top-3 left-3 rounded-full px-3 py-0.5 font-mono text-xs">
                 {String(i + 1).padStart(2, "0")}
               </span>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
-              <div className="space-y-5">
-                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            <div className="grid shrink-0 gap-4 md:grid-cols-2">
+              <div className="space-y-3">
+                <h3 className="text-2xl font-semibold tracking-tight">
                   {p.title}
                 </h3>
-                <p className="text-muted text-pretty">{p.summary}</p>
-                {p.art === "glare" && <GlareLoop />}
+                <p className="text-sm leading-relaxed text-foreground/80 text-pretty">
+                  {p.summary}
+                </p>
+                {p.art !== "glare" && actionsOf(p)}
               </div>
-              <div className="space-y-5">
+              <div className="space-y-3">
                 {p.built && (
                   <div>
-                    <p className="font-mono text-xs tracking-widest text-muted uppercase">
+                    <p className="pc-label font-mono text-[11px] tracking-widest uppercase">
                       What I built
                     </p>
-                    <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+                    <ul className="mt-1.5 space-y-1.5 text-[13px] leading-snug">
                       {p.built.map((b) => (
                         <li key={b} className="flex gap-2">
                           <span
                             aria-hidden="true"
-                            className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                            className="pc-dot mt-1.5 size-1.5 shrink-0 rounded-full"
                           />
                           <span>{b}</span>
                         </li>
@@ -332,48 +385,53 @@ export default function Gallery({ slides }: { slides: Project[] }) {
                   {(p.tools ?? p.stack).map((t) => (
                     <li
                       key={t}
-                      className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px]"
+                      className="pc-chip rounded-full px-2.5 py-0.5 font-mono text-[11px]"
                     >
                       {t}
                     </li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap items-center gap-2">
-                  {p.demo && (
-                    <a
-                      href={p.demo}
-                      className="btn btn-accent text-sm"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Live demo <Arrow className="-rotate-45" />
-                    </a>
-                  )}
-                  {p.repo && (
-                    <a
-                      href={p.repo}
-                      className="btn text-sm"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      View code on GitHub
-                    </a>
-                  )}
-                  {p.codeNote && !p.repo && (
-                    <span className="font-mono text-xs text-muted">
-                      {p.codeNote}
-                    </span>
-                  )}
-                </div>
+                {p.art === "glare" && actionsOf(p)}
               </div>
             </div>
           </article>
         ))}
+        <div className="gallery-spacer" aria-hidden="true" />
       </div>
-      <div className="mx-auto mt-8 h-px max-w-6xl bg-line" aria-hidden="true">
-        <div ref={bar} className="h-px origin-left scale-x-0 bg-accent" />
+      <div className="mx-auto mt-4 h-px max-w-6xl bg-line" aria-hidden="true">
+        <div ref={bar} className="pc-bar h-px origin-left scale-x-0" />
       </div>
     </section>
+  );
+}
+
+function actionsOf(p: Project) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {p.demo && (
+        <a
+          href={p.demo}
+          className="btn pc-btn !px-4 !py-2 text-sm"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Live demo <Arrow className="-rotate-45" />
+        </a>
+      )}
+      {p.repo && (
+        <a
+          href={p.repo}
+          className="btn pc-btn-ghost !px-4 !py-2 text-sm"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View code on GitHub
+        </a>
+      )}
+      {p.codeNote && !p.repo && (
+        <span className="font-mono text-xs text-muted">{p.codeNote}</span>
+      )}
+    </div>
   );
 }
 

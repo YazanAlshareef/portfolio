@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Theme } from "@/data/site";
+import { ACCENT } from "@/data/palette";
 
 /**
  * Full-page background for the projects strip. Each project has its own
@@ -511,25 +512,39 @@ function backdrop(
   ctx.restore();
 }
 
+(Object.keys(THEMES) as Theme[]).forEach((k) => {
+  THEMES[k].tint = ACCENT[k];
+});
+
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 export default function ProjectScene({
   theme,
   on,
+  origin,
 }: {
   theme?: Theme;
   on: boolean;
+  /** Where the burst starts: the centre of the project picture. */
+  origin?: () => { x: number; y: number } | null;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const state = useRef({
     theme: undefined as Theme | undefined,
     parts: [] as P[],
     ring: 0,
+    ox: 0,
+    oy: 0,
     on: false,
     reduced: false,
   });
 
   // Keeps the page's other background out of the way while a project scene is showing.
+  const originRef = useRef(origin);
+  useEffect(() => {
+    originRef.current = origin;
+  }, [origin]);
+
   useEffect(() => {
     document.documentElement.dataset.scene = on ? "on" : "";
     state.current.on = on;
@@ -562,10 +577,10 @@ export default function ProjectScene({
     const spawn = (cfg: Cfg, burst: boolean): P => {
       const s = rnd(cfg.size[0], cfg.size[1]);
       const ang = rnd(0, 6.283),
-        sp = burst ? rnd(9, 26) : 0;
+        sp = burst ? rnd(14, 40) : 0;
       return {
-        x: burst ? w * 0.5 : rnd(0, w),
-        y: burst ? h * 0.42 : rnd(0, h),
+        x: burst ? S.ox : rnd(0, w),
+        y: burst ? S.oy : rnd(0, h),
         bx: Math.cos(ang) * sp,
         by: Math.sin(ang) * sp,
         rot: rnd(-0.5, 0.5),
@@ -584,9 +599,14 @@ export default function ProjectScene({
     const swap = (next: Theme, burst: boolean) => {
       const cfg = THEMES[next];
       S.parts.forEach((p) => (p.dying = true));
-      const n = mobile ? 40 : 78;
+      if (burst) {
+        const o = originRef.current?.();
+        S.ox = o?.x ?? w * 0.5;
+        S.oy = o?.y ?? h * 0.42;
+        S.ring = performance.now();
+      }
+      const n = mobile ? 52 : 110;
       for (let i = 0; i < n; i++) S.parts.push(spawn(cfg, burst));
-      if (burst) S.ring = performance.now();
       S.theme = next;
     };
 
@@ -602,8 +622,8 @@ export default function ProjectScene({
         h * 0.45,
         Math.max(w, h) * 0.7,
       );
-      wash.addColorStop(0, `rgba(${cfg.tint},0.16)`);
-      wash.addColorStop(1, `rgba(${cfg.tint},0)`);
+      wash.addColorStop(0, `rgba(${cfg.tint},0.34)`);
+      wash.addColorStop(1, `rgba(${cfg.tint},0.14)`);
       ctx.fillStyle = wash;
       ctx.fillRect(0, 0, w, h);
       backdrop(ctx, cfg.backdrop, w, h, cfg.tint, now);
@@ -614,16 +634,9 @@ export default function ProjectScene({
         ctx.strokeStyle = `rgba(${cfg.tint},${0.6 * (1 - k)})`;
         ctx.lineWidth = 6 * (1 - k) + 1;
         ctx.beginPath();
-        ctx.arc(w * 0.5, h * 0.42, k * Math.max(w, h) * 0.8, 0, 6.3);
+        ctx.arc(S.ox, S.oy, k * Math.max(w, h) * 0.9, 0, 6.3);
         ctx.stroke();
-        const f = ctx.createRadialGradient(
-          w * 0.5,
-          h * 0.42,
-          0,
-          w * 0.5,
-          h * 0.42,
-          260,
-        );
+        const f = ctx.createRadialGradient(S.ox, S.oy, 0, S.ox, S.oy, 300);
         f.addColorStop(0, `rgba(${cfg.tint},${0.5 * (1 - k)})`);
         f.addColorStop(1, `rgba(${cfg.tint},0)`);
         ctx.fillStyle = f;
@@ -635,7 +648,7 @@ export default function ProjectScene({
         const pc = THEMES[S.theme!];
         p.a = p.dying ? p.a - 0.05 * dt : Math.min(p.max, p.a + 0.04 * dt);
         if (p.a <= 0 && p.dying) continue;
-        const decay = Math.pow(0.93, dt);
+        const decay = Math.pow(0.968, dt);
         p.bx *= decay;
         p.by *= decay;
         const drift =
@@ -652,7 +665,7 @@ export default function ProjectScene({
             (pc.motion === "float" ? Math.sin(p.ph * 0.6) * 0.4 : 0)) *
           dt;
         p.rot += p.vr * dt;
-        if (!p.dying) {
+        if (!p.dying && Math.abs(p.bx) + Math.abs(p.by) < 2) {
           if (p.y > h + 60) p.y = -60;
           else if (p.y < -60) p.y = h + 60;
           if (p.x > w + 60) p.x = -60;

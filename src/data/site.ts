@@ -19,7 +19,7 @@ export const about: {
   summary: [
     "I'm a Computer Science student at Adelaide University, majoring in Artificial Intelligence and Machine Learning, on a scholarship. I write Python, SQL and TypeScript myself, and I use AI tools to review, test, merge and ship faster.",
     "Hand me a messy spreadsheet and I hand back a cleaned workbook with every change logged. Hand me a pile of documents and I hand back a chatbot that cites its sources, refuses when the pages do not cover the question, and is scored on 40 test questions. Hand me a repetitive task and I hand back a script or scheduled workflow that does it for you.",
-    "I have also worked in retail, with customers, stock and point-of-sale systems. That is the same kind of data my Excel and SQL projects clean and analyse, so I know why a wrong number matters to the person relying on it.",
+    "Honey and Health is my family's retail business, and I have done a bit of everything there: customers, stock, packing and the point-of-sale system. That is the same kind of data my Excel and SQL projects clean and analyse, so I know why a wrong number matters to the person relying on it.",
   ],
   facts: [
     {
@@ -90,7 +90,7 @@ const projectList: Project[] = [
       "Python",
       "LLM APIs",
     ],
-    codeNote: "Demo and code on request.",
+    repo: "https://github.com/YazanAlshareef/bridgeknowledge",
     tagline: "School listings and applications, with an AI assistant",
     built: [
       "Full-stack web app, built from scratch",
@@ -695,11 +695,11 @@ export const experience: Job[] = [
     ],
   },
   {
-    role: "Sales Assistant",
+    role: "Family business",
     org: "Honey and Health, Saudi Arabia",
     facts: [
-      "Retail work with customers, stock, packing and point-of-sale",
-      "Helped with customer records and daily cash reconciliation",
+      "Did a bit of everything: customers, stock, packing and point-of-sale",
+      "Kept customer records and reconciled cash",
     ],
   },
   {

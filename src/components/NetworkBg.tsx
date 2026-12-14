@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { watchZone } from "./zone";
 
 /**
- * Living network behind About and everything below the skills stripe. Nodes
+ * Living network behind the case studies, skills and experience. Nodes
  * drift on their own and join to their neighbours with thin lines. Move the
  * pointer and nearby nodes are pulled toward it and wired to it, so it looks
  * like you are plugging into the data. A click sends a pulse along the links.
@@ -143,16 +144,11 @@ export default function NetworkBg() {
       pulses.push({ x: e.clientX, y: e.clientY, t: performance.now() });
     };
 
-    // Shown only below the hero, which has its own backdrop.
-    const hero = document.getElementById("top");
-    const io = new IntersectionObserver(
-      ([e]) => {
-        visible = !e.isIntersecting || e.intersectionRatio < 0.35;
-        canvas.style.opacity = visible ? "1" : "0";
-      },
-      { threshold: [0, 0.35, 1] },
-    );
-    if (hero) io.observe(hero);
+    // Shown only in the "net" zone: case studies, skills, experience.
+    const stop = watchZone((z) => {
+      visible = z === "net";
+      canvas.style.opacity = visible ? "1" : "0";
+    });
 
     resize();
     window.addEventListener("resize", resize);
@@ -162,13 +158,11 @@ export default function NetworkBg() {
       window.addEventListener("pointerdown", onDown, { passive: true });
     }
     if (reduced) {
-      visible = true;
-      canvas.style.opacity = "1";
       draw(0, 0);
     } else raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
-      io.disconnect();
+      stop();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);
