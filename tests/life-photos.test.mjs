@@ -5,7 +5,11 @@ import {
   agencyPhotos,
   cafePhotos,
   hobbies,
+  drawingViews,
+  finalStills,
+  modelTop,
   mouseStages,
+  sketchViews,
   volunteering,
 } from "../src/data/life.ts";
 
@@ -15,6 +19,10 @@ const photos = [
   ...hobbies.map((h) => h.photo),
   ...volunteering.flatMap((v) => (v.photo ? [v.photo] : [])),
   ...mouseStages.flatMap((s) => s.photos),
+  ...sketchViews,
+  ...drawingViews,
+  ...finalStills,
+  modelTop,
 ];
 
 test("every photo exists, has alt text and a caption", () => {

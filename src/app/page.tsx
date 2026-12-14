@@ -423,19 +423,22 @@ export default function Home() {
           className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
         >
           <p className="font-mono text-xs tracking-widest text-muted uppercase">
-            University design project
+            University product design project
           </p>
           <h2
             id="design"
             data-words
             className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
           >
-            <Words text="A mouse with a button for every finger" />
+            <Words text="Designing a full-hand mouse" />
           </h2>
           <p className="mt-4 max-w-prose text-muted">
-            For a university course I designed a new tech product: an ergonomic
-            mouse shaped around the hand, with a button for each finger. These
-            are the stages, from my sketches to the finished model.
+            For a university course I designed a new tech product: a mouse built
+            around the whole hand, shaped like a game controller grip. Each
+            finger rests in its own channel with buttons at the fingertip, the
+            thumb has a stick like the ones on a PlayStation controller, and the
+            pinky has a scroll wheel. Here is how it went from sketches to a
+            clay model to the painted final model.
           </p>
           <div className="mt-8" data-fade>
             <MouseStages />
