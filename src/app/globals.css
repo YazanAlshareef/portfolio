@@ -23,7 +23,7 @@
   --color-clean: var(--clean);
   --color-dirty: var(--dirty);
   --font-sans: var(--font-display);
-  --font-serif: var(--font-serif);
+  --font-serif: var(--font-instrument);
   --font-mono: var(--font-geist-mono);
 }
 

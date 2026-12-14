@@ -10,7 +10,7 @@ const display = Bricolage_Grotesque({
 });
 
 const serif = Instrument_Serif({
-  variable: "--font-serif",
+  variable: "--font-instrument",
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],

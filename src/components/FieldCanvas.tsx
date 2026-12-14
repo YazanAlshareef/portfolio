@@ -122,14 +122,14 @@ export default function FieldCanvas() {
     start();
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
+    document.documentElement.addEventListener("mouseleave", onLeave);
     document.addEventListener("visibilitychange", onVis);
     return () => {
       stop();
       io.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);
     };
   }, []);

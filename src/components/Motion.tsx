@@ -152,9 +152,24 @@ export default function Motion() {
         // The gallery's own buttons send this event while the section is pinned.
         const onGo = (e: Event) => go((e as CustomEvent<number>).detail);
         section.addEventListener("gallery-go", onGo);
+        // Tabbing to a link on an off-screen slide scrolls the page to that slide.
+        const onFocusIn = (e: FocusEvent) => {
+          const st = tween.scrollTrigger;
+          const slide = (e.target as HTMLElement).closest("[data-slide]");
+          if (!st || !slide) return;
+          // The browser may have scrolled the clipped section sideways to reach the link.
+          section.scrollLeft = 0;
+          track.scrollLeft = 0;
+          const n = track.children.length - 1;
+          const idx = Array.from(track.children).indexOf(slide);
+          if (idx < 0 || n === 0) return;
+          lenis.scrollTo(st.start + (st.end - st.start) * (idx / n), { duration: 0.8 });
+        };
+        section.addEventListener("focusin", onFocusIn);
         return () => {
           section.classList.remove("is-pinned");
           section.removeEventListener("gallery-go", onGo);
+          section.removeEventListener("focusin", onFocusIn);
         };
       });
       cleanups.push(() => mm.revert());
