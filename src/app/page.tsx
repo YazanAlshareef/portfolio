@@ -361,7 +361,9 @@ export default function Home() {
                 <div>
                   <h3 className="text-xl font-semibold">{j.role}</h3>
                   <p className="text-muted">{j.org}</p>
-                  <p className="mt-1 font-mono text-xs text-muted">{j.when}</p>
+                  {j.when && (
+                    <p className="mt-1 font-mono text-xs text-muted">{j.when}</p>
+                  )}
                 </div>
                 <ul className="space-y-2">
                   {j.facts.map((f) => (

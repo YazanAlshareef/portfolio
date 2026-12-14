@@ -19,7 +19,7 @@ export const about: {
   summary: [
     "I'm a Computer Science student at Adelaide University, majoring in Artificial Intelligence and Machine Learning, on a scholarship. I write Python, SQL and TypeScript myself, and I use AI tools to review, test, merge and ship faster.",
     "Hand me a messy spreadsheet and I hand back a cleaned workbook with every change logged. Hand me a pile of documents and I hand back a chatbot that cites its sources, refuses when the pages do not cover the question, and is scored on 40 test questions. Hand me a repetitive task and I hand back a script or scheduled workflow that does it for you.",
-    "I also run Honey and Health, a retail business in Saudi Arabia. I deal with customers, manage stock and work the point-of-sale system. That is the same kind of data my Excel and SQL projects clean and analyse, so I know why a wrong number matters to the person relying on it.",
+    "I have also worked in retail, with customers, stock and point-of-sale systems. That is the same kind of data my Excel and SQL projects clean and analyse, so I know why a wrong number matters to the person relying on it.",
   ],
   facts: [
     {
@@ -93,7 +93,7 @@ const projectList: Project[] = [
     codeNote: "Demo and code on request.",
     tagline: "School listings and applications, with an AI assistant",
     built: [
-      "Built from scratch for my uncle's business",
+      "Full-stack web app, built from scratch",
       "School listings and comparison, application tracking and an admin area",
       "AI assistant that falls back to a second model if the first fails",
     ],
@@ -104,7 +104,7 @@ const projectList: Project[] = [
       height: 749,
     },
     summary:
-      "Full-stack web app I built from scratch for my uncle's business: school listings and comparison, application tracking, an admin area, and an AI assistant that falls back to a second model if the first fails.",
+      "Full-stack web app I built from scratch: school listings and comparison, application tracking, an admin area, and an AI assistant that falls back to a second model if the first fails.",
     stack: ["Next.js", "TypeScript", "Drizzle ORM", "Python", "LLM APIs"],
     status: "building",
   },
@@ -658,7 +658,8 @@ export const overview: { ability: string; value: string; proof: string }[] = [
 export type Job = {
   role: string;
   org: string;
-  when: string;
+  /** Leave out until confirmed. */
+  when?: string;
   facts: string[];
   photo?: { src: string; alt: string };
 };
@@ -695,12 +696,10 @@ export const experience: Job[] = [
   },
   {
     role: "Sales Assistant",
-    org: "Honey and Health (family business), Saudi Arabia",
-    when: "Jan 2019 to Jan 2022",
+    org: "Honey and Health, Saudi Arabia",
     facts: [
-      "Cut packing time by 20% with new packing and cleaning routines",
-      "Designed a low-cost box for tasting 12 honeys, which lifted sales by 20%",
-      "Helped train 20+ new staff; kept customer records and reconciled cash daily, with a 92% customer return rate",
+      "Retail work with customers, stock, packing and point-of-sale",
+      "Helped with customer records and daily cash reconciliation",
     ],
   },
   {

@@ -659,7 +659,7 @@ export default function ProjectScene({
           else if (p.x < -60) p.x = w + 60;
         }
         ctx.save();
-        ctx.globalAlpha = Math.max(0, p.a);
+        ctx.globalAlpha = Math.max(0, p.a) * (w < 640 ? 0.55 : 1);
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
         ctx.fillStyle = p.color;

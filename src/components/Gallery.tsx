@@ -118,10 +118,20 @@ export default function Gallery({ slides }: { slides: Project[] }) {
       snapTimer.current = setTimeout(() => {
         const starts = cardStarts();
         const here = target.current;
-        const nearest = starts.reduce(
+        let nearest = starts.reduce(
           (a, b) => (Math.abs(b - here) < Math.abs(a - here) ? b : a),
           starts[0] ?? 0,
         );
+        // A short flick still moves one card in the direction of travel.
+        const g = gesture.current;
+        if (g && Math.abs(g.moved) > 30 && starts[g.idx] === nearest) {
+          const next = Math.max(
+            0,
+            Math.min(starts.length - 1, g.idx + (g.moved > 0 ? 1 : -1)),
+          );
+          nearest = starts[next];
+        }
+        gesture.current = null;
         moveTo(nearest);
       }, 180);
     };
