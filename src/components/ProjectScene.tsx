@@ -589,7 +589,7 @@ export default function ProjectScene({
         item: cfg.items[Math.floor(rnd(0, cfg.items.length))],
         color: cfg.colors[Math.floor(rnd(0, cfg.colors.length))],
         a: 0,
-        max: rnd(0.16, 0.4),
+        max: rnd(0.28, 0.6),
         dying: false,
         sway: rnd(0.4, 1.4),
         ph: rnd(0, 6.28),
@@ -622,8 +622,8 @@ export default function ProjectScene({
         h * 0.45,
         Math.max(w, h) * 0.7,
       );
-      wash.addColorStop(0, `rgba(${cfg.tint},0.34)`);
-      wash.addColorStop(1, `rgba(${cfg.tint},0.14)`);
+      wash.addColorStop(0, `rgba(${cfg.tint},0.55)`);
+      wash.addColorStop(1, `rgba(${cfg.tint},0.3)`);
       ctx.fillStyle = wash;
       ctx.fillRect(0, 0, w, h);
       backdrop(ctx, cfg.backdrop, w, h, cfg.tint, now);
@@ -755,7 +755,7 @@ export default function ProjectScene({
       ref={ref}
       data-theme={theme}
       aria-hidden="true"
-      className="scene-canvas pointer-events-none fixed inset-0 -z-10 size-full transition-opacity duration-700"
+      className="scene-canvas pointer-events-none fixed inset-0 -z-10 size-full transition-opacity duration-300"
       style={{ opacity: on ? 1 : 0 }}
     />
   );

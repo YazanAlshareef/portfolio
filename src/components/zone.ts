@@ -18,7 +18,7 @@ export function watchZone(cb: (zone: string) => void): () => void {
       }
       report();
     },
-    { rootMargin: "-46% 0px -46% 0px" },
+    { rootMargin: "-35% 0px -35% 0px" },
   );
   els.forEach((e) => io.observe(e));
   return () => io.disconnect();

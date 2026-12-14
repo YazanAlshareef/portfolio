@@ -52,6 +52,22 @@ export default function NetworkBg() {
 
     const draw = (now: number, dt: number) => {
       ctx.clearRect(0, 0, w, h);
+      // Soft coloured light drifting behind the network, so it is not just dark.
+      const blobs: [string, number, number, number][] = [
+        ["70,200,230", 0.2, 0.3, 0.0],
+        ["170,110,255", 0.8, 0.45, 2.1],
+        ["255,140,90", 0.5, 0.85, 4.2],
+      ];
+      for (const [rgb, bx, by, ph] of blobs) {
+        const cx = w * (bx + Math.sin(now / 5200 + ph) * 0.12);
+        const cy = h * (by + Math.cos(now / 6100 + ph) * 0.12);
+        const r = Math.max(w, h) * 0.5;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, `rgba(${rgb},0.2)`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
       for (const n of nodes) {
         if (mouse.on) {
           const dx = mouse.x - n.x,
@@ -78,7 +94,7 @@ export default function NetworkBg() {
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < LINK) {
-            ctx.strokeStyle = `rgba(239,233,223,${(1 - d / LINK) * 0.12})`;
+            ctx.strokeStyle = `rgba(190,215,255,${(1 - d / LINK) * 0.22})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -95,7 +111,7 @@ export default function NetworkBg() {
             ctx.stroke();
           }
         }
-        ctx.fillStyle = "rgba(239,233,223,0.35)";
+        ctx.fillStyle = "rgba(200,225,255,0.6)";
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, 6.3);
         ctx.fill();

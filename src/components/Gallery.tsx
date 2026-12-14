@@ -173,17 +173,31 @@ export default function Gallery({ slides }: { slides: Project[] }) {
     return () => io.disconnect();
   }, []);
 
-  // The page background belongs to the project that is on screen.
+  // The page background belongs to the project on screen. It starts once the
+  // top of the section is a quarter of the way up the screen, and ends the
+  // moment the last line under the cards leaves the top of the screen.
   useEffect(() => {
-    const s = section.current;
-    if (!s) return;
-    // Starts once the top of the section is a quarter of the way up the screen.
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
-      rootMargin: "0px 0px -25% 0px",
-      threshold: 0,
-    });
-    io.observe(s);
-    return () => io.disconnect();
+    let tick = 0;
+    const check = () => {
+      tick = 0;
+      const s = section.current;
+      const line = bar.current?.parentElement;
+      if (!s || !line) return;
+      const top = s.getBoundingClientRect().top;
+      const end = line.getBoundingClientRect().bottom;
+      setInView(top < window.innerHeight * 0.75 && end > 0);
+    };
+    const onScroll = () => {
+      if (!tick) tick = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(tick);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Where the colour burst starts: the middle of the centred project picture.
@@ -360,6 +374,11 @@ export default function Gallery({ slides }: { slides: Project[] }) {
                 <p className="text-sm leading-relaxed text-foreground/80 text-pretty">
                   {p.summary}
                 </p>
+                {p.proof && (
+                  <p className="pc-label text-[13px] leading-snug font-medium">
+                    {p.proof}
+                  </p>
+                )}
                 {p.art !== "glare" && actionsOf(p)}
               </div>
               <div className="space-y-3">

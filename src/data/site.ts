@@ -72,6 +72,8 @@ export type Project = {
   tools?: string[];
   /** Page background theme while this project is on screen in the projects strip. */
   theme?: Theme;
+  /** One line on what this shows an employer. No numbers unless they are real. */
+  proof?: string;
   /** Small animation shown on the card under the summary. */
   art?: "glare";
   /** Shown instead of links when there is no public repo or demo. */
@@ -523,6 +525,46 @@ const projectList: Project[] = [
   },
 ];
 
+/** One line per project on what it shows an employer. */
+const PROOF: Record<string, string> = {
+  BridgeKnowledge:
+    "Shows I can build and ship a full-stack app with a database and an AI fallback.",
+  FinWise:
+    "Shows I can turn an idea into a working product: an API, a server-side key and a two-language interface.",
+  "Pokemon Game in C++":
+    "Shows object-oriented C++ design, backed by unit tests and CI.",
+  BlindSpot:
+    "Shows careful ML work: I checked my own result and reported that glare did not help.",
+  "Handbook RAG Chatbot":
+    "Shows I can ground an AI answer in source pages, cite them, and refuse when they do not cover the question.",
+  "RAG Eval Harness":
+    "Shows I measure an AI app instead of trusting it.",
+  "AI Invoice Extractor":
+    "Shows I check AI output with rules and send doubtful results to a person.",
+  "SQL MCP Server":
+    "Shows I can give an AI tool database access safely: read-only, with layered checks.",
+  "Excel Sales Dashboard":
+    "Shows I can turn messy sales data into a logged, cleaned workbook and a dashboard.",
+  "Quran Memorization Tracker":
+    "Shows I can build a two-role app, teacher and student, with an Arabic interface.",
+  "Keys of Dunya":
+    "Shows I can clean and structure Arabic text data and build a multilingual reader.",
+  "Job Fit Extension":
+    "Shows I can build a browser extension and test its logic.",
+  "Job Alert Automation":
+    "Shows I can automate a daily workflow with a scheduled job.",
+  "SQL Bookstore Analytics":
+    "Shows I can write joins, CTEs and window queries and check what they return.",
+  "csv-doctor":
+    "Shows I can clean messy data with a repeatable tool that keeps the original untouched.",
+  "Excel Automation Scripts":
+    "Shows I can automate repetitive spreadsheet work with scripts and tests.",
+  "Prompt Library":
+    "Shows I can manage prompts as reusable templates for data tasks.",
+  "Keyboard Cheatsheet":
+    "Shows I can build a small, keyboard-first web tool.",
+};
+
 const RANK = [
   "BridgeKnowledge",
   "FinWise",
@@ -548,7 +590,7 @@ const RANK = [
 export const projects: Project[] = RANK.map((t) => {
   const p = projectList.find((x) => x.title === t);
   if (!p) throw new Error(`RANK names a project that does not exist: ${t}`);
-  return p;
+  return { ...p, proof: PROOF[t] };
 });
 
 export const next: Project[] = [

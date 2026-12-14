@@ -256,11 +256,10 @@ body {
 /* Each project paints its own colour into the card, tags, dots and buttons. */
 .pc-card {
   border-color: rgba(var(--pc), 0.55);
-  background: linear-gradient(
-    160deg,
-    rgba(var(--pc), 0.22),
-    rgba(var(--pc), 0.06) 60%
-  );
+  background:
+    linear-gradient(160deg, rgba(var(--pc), 0.24), rgba(var(--pc), 0.06) 60%),
+    rgba(14, 13, 11, 0.62);
+  backdrop-filter: blur(6px);
   box-shadow: 0 30px 80px -30px rgba(var(--pc), 0.55);
 }
 .pc-dot {

@@ -67,3 +67,11 @@ test("the ranking lists every project exactly once", async () => {
   assert.equal(new Set(ranked.map((p) => p.title)).size, ranked.length);
   assert.deepEqual(ranked.slice(0, 3).map((p) => p.title), ["BridgeKnowledge", "FinWise", "Pokemon Game in C++"]);
 });
+
+test("every project has one employer line with no invented numbers", async () => {
+  const { projects: all } = await import("../src/data/site.ts");
+  for (const p of all) {
+    assert.ok(p.proof && p.proof.length > 20, `no proof line: ${p.title}`);
+    assert.ok(!/\d/.test(p.proof), `proof line has a number: ${p.title}`);
+  }
+});
