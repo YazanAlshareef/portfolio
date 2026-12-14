@@ -433,3 +433,7 @@ body {
     animation: none;
   }
 }
+
+.site-nav a[data-active="true"] {
+  background-size: 100% 1px;
+}
