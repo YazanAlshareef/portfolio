@@ -258,10 +258,10 @@ const projectList: Project[] = [
     ],
     tools: ["SQL", "SQLite", "Python", "CTEs", "Window functions"],
     image: {
-      src: "/work/sql-bookstore.webp",
-      alt: "Terminal output of two bookstore queries run on synthetic data. Real command output, not a web page.",
+      src: "/work/sql-bookstore-v2.webp",
+      alt: "The 10 books that earn the most, from query 02 on the synthetic bookstore database. Random data that shows the query works.",
       width: 1600,
-      height: 1000,
+      height: 840,
     },
     summary:
       "A relational schema for an independent bookstore plus 20 business questions answered with joins, CTEs and window functions, each with real output. Runs on synthetic data.",
@@ -280,10 +280,10 @@ const projectList: Project[] = [
     ],
     tools: ["Python", "Gemini API", "pytest", "SQLite", "CSV"],
     image: {
-      src: "/work/ai-invoice.webp",
-      alt: "Terminal output of the invoice extractor dry run and its 76 passing tests. Real command output on synthetic invoices.",
+      src: "/work/ai-invoice-v2.webp",
+      alt: "Twelve synthetic invoices from a dry run: 6 written and 6 sent to review, with the reasons. Fixture answers, not Gemini.",
       width: 1600,
-      height: 1000,
+      height: 840,
     },
     summary:
       "Reads synthetic invoices, extracts fields with an LLM, validates totals and dates, and sends doubtful rows to a review file. Tests run offline; not yet run with a live key.",
@@ -332,10 +332,10 @@ const projectList: Project[] = [
     tools: ["TypeScript", "Node.js", "LLM evaluation", "Gemini API", "sharp"],
     tagline: "Scores a RAG chatbot across two configurations",
     image: {
-      src: "/work/rag-eval.webp",
-      alt: "Bar chart comparing two retrieval settings on retrieval hit, rubric, citation and refusal accuracy, labelled as fixture data.",
-      width: 900,
-      height: 500,
+      src: "/work/rag-eval-v2.webp",
+      alt: "Diagram of a RAG evaluation run: 40 questions, one runner, cached answers, scoring and reports. The live Gemini path is written but has never been run.",
+      width: 1600,
+      height: 840,
     },
     summary:
       "Scores the RAG chatbot on retrieval, answers, citations and refusals across two configurations. Offline replay works; results shown are fixtures, not a live run.",
@@ -354,10 +354,10 @@ const projectList: Project[] = [
     ],
     tools: ["Python", "MCP", "SQLite", "pytest"],
     image: {
-      src: "/work/sql-mcp.webp",
-      alt: "Terminal output of the SQL MCP server test run and a client session. Real command output.",
+      src: "/work/sql-mcp-v2.webp",
+      alt: "Diagram of how a call stays read-only in the SQL MCP server: three checks, and a DROP TABLE request being refused. Diagram from the README.",
       width: 1600,
-      height: 1000,
+      height: 840,
     },
     summary:
       "A read-only MCP server over the bookstore database. Security tests check that writes and injection attempts are rejected.",
@@ -376,10 +376,10 @@ const projectList: Project[] = [
     ],
     tools: ["Python", "n8n", "Gemini API", "GitHub Actions"],
     image: {
-      src: "/work/job-alert.webp",
-      alt: "Terminal output of a dry run of the job alert digest on made-up postings. Real command output.",
+      src: "/work/job-alert-v2.webp",
+      alt: "A job digest from a dry run: four made-up postings with hand-written scores. Synthetic postings, not from Gemini.",
       width: 1600,
-      height: 1000,
+      height: 840,
     },
     summary:
       "A daily job digest: fetches postings, scores fit against my profile with an LLM, and prints the best matches. Includes an n8n workflow and a scheduled script. Dry run works on made-up postings; not run with a live key.",
@@ -398,10 +398,10 @@ const projectList: Project[] = [
     ],
     tools: ["Python", "pandas", "pytest", "mypy", "GitHub Actions"],
     image: {
-      src: "/work/csv-doctor.webp",
-      alt: "Terminal output of csv-doctor profiling a messy CSV. Real command output.",
+      src: "/work/csv-doctor-v2.webp",
+      alt: "Before and after counts and 37 changes by step from csv-doctor on the synthetic messy sample. Numbers from the committed README run.",
       width: 1600,
-      height: 1000,
+      height: 840,
     },
     summary:
       "A command-line tool that profiles a messy CSV, writes a report and saves a cleaned copy without touching the original.",
@@ -465,10 +465,10 @@ const projectList: Project[] = [
     ],
     tools: ["Python", "openpyxl", "pandas", "pytest"],
     image: {
-      src: "/work/excel-automation.webp",
-      alt: "Terminal output of the workbook merge script and its passing tests. Real command output.",
+      src: "/work/excel-automation-v2.webp",
+      alt: "The highlighted workbook and the pivot table from the sample outputs of the Excel scripts. Synthetic data.",
       width: 1600,
-      height: 1000,
+      height: 840,
     },
     summary:
       "Small scripts to merge workbooks, remove duplicates, check required columns, build pivot summaries and flag anomalies. Each has sample files and tests.",
@@ -487,10 +487,10 @@ const projectList: Project[] = [
     ],
     tools: ["Python", "Prompt engineering", "Gemini API", "pytest"],
     image: {
-      src: "/work/prompt-library.webp",
-      alt: "Terminal output of the prompt library dry run and its passing tests. Real command output.",
+      src: "/work/prompt-library-v2.webp",
+      alt: "A prompt template with placeholders and the filled prompt that a dry run prints. Real dry-run output, not a model reply.",
       width: 1600,
-      height: 1000,
+      height: 840,
     },
     summary:
       "Five prompt templates for data tasks such as cleaning a column and writing SQL, with a small script to fill them. Example outputs are marked as not run with a live key.",
