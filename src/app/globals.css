@@ -216,7 +216,9 @@ body {
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
-  border-radius: 1rem;
+  --edge: max(1rem, calc((100vw - 72rem) / 2 + 1.5rem));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
 }
 .gallery-track::-webkit-scrollbar {
   display: none;
@@ -398,5 +400,36 @@ body {
   }
   .index-row:hover {
     padding-left: 0;
+  }
+}
+
+/* ---------- Purple hacker backdrop (hero) and About detail ---------- */
+.hacker-scan {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 4px);
+  mix-blend-mode: multiply;
+}
+.hacker-grid {
+  background-image:
+    linear-gradient(to right, rgb(168 85 247 / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(168 85 247 / 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(500px) rotateX(62deg) translateY(-12%);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, black 10%, transparent 75%);
+  animation: grid-drift 3.2s linear infinite;
+}
+@keyframes grid-drift {
+  to {
+    background-position: 0 64px;
+  }
+}
+.about-detail {
+  background-image: radial-gradient(circle at 1px 1px, rgb(239 233 223 / 0.07) 1px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hacker-grid {
+    animation: none;
   }
 }

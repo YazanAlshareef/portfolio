@@ -30,7 +30,6 @@ npm run build
 | All site content (profile, about, projects, skills) | `src/data/site.ts` |
 | The page | `src/app/page.tsx` |
 | Fonts and metadata | `src/app/layout.tsx` (Bricolage Grotesque, Geist Mono via `next/font/google`) |
-| Animated table | `src/components/CleanTable.tsx` |
 | Hero background (pixel-art game characters that scatter from the cursor) | `src/components/FieldCanvas.tsx` |
 | Screenshot slideshow (own scroll box) | `src/components/Gallery.tsx` |
 | Project list with hover previews | `src/components/ProjectIndex.tsx` |

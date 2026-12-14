@@ -50,3 +50,14 @@ test("every slideshow project says what was built and which tools were used", ()
     assert.ok(p.demo || p.repo, `needs a demo or repo link: ${p.title}`);
   }
 });
+
+test("every project shows a real image or an illustrated cover", () => {
+  for (const p of projects) assert.ok(p.image || p.cover, `no visual: ${p.title}`);
+});
+
+test("every skill says what it enables and where it was used", async () => {
+  const { skills } = await import("../src/data/site.ts");
+  for (const s of skills) {
+    assert.ok(s.enables.length > 20 && s.used.length > 5, s.name);
+  }
+});

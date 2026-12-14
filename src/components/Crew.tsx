@@ -27,7 +27,7 @@ const Eye = ({ cx, cy, r = 6 }: { cx: number; cy: number; r?: number }) => (
 const members: Member[] = [
   {
     name: "Mika",
-    line: "Yazan's projects are in the box above. Scroll it sideways.",
+    line: "My Projects are above. Scroll them sideways.",
     delay: "0s",
     art: (
       <>

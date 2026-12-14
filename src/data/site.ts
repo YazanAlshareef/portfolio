@@ -2,9 +2,9 @@
 
 export const profile = {
   name: "Yazan Alshareef",
-  headline: "AI-native builder: data, automation, and AI apps",
+  headline: "I build AI apps, data tools and automations that ship with tests.",
   intro:
-    "I turn messy data and manual work into clean, automated systems. I code by hand and with AI tools, and I can explain every line either way.",
+    "Computer Science student (AI and ML) at Adelaide University. My projects are public on GitHub, and several have live demos you can open.",
   location: "Adelaide, Australia",
   github: "https://github.com/YazanAlshareef",
   linkedin: "https://www.linkedin.com/in/yazanalshareef",
@@ -18,13 +18,13 @@ export const about: {
 } = {
   summary: [
     "I'm a Computer Science student at Adelaide University, majoring in Artificial Intelligence and Machine Learning, on a scholarship. I write Python, SQL and TypeScript myself, and I use AI tools to review, test, merge and ship faster.",
-    "I can do the whole job by hand: write the code, debug it, run the tests, open the pull request. I can also do it through AI, and then I read the result, run the same checks and fix what it got wrong. Either way, nothing reaches main until the tests and CI pass.",
-    "I also run Honey and Health, a retail business in Saudi Arabia. Dealing with customers, stock and a point-of-sale system every day taught me what software has to get right when real people depend on it.",
+    "Hand me a messy spreadsheet and I hand back a cleaned workbook with every change logged. Hand me a pile of documents and I hand back a chatbot that cites its sources, refuses when the pages do not cover the question, and is scored on 40 test questions. Hand me a repetitive task and I hand back a script or scheduled workflow that does it for you.",
+    "I also run Honey and Health, a retail business in Saudi Arabia. I deal with customers, manage stock and work the point-of-sale system. That is the same kind of data my Excel and SQL projects clean and analyse, so I know why a wrong number matters to the person relying on it.",
   ],
   facts: [
     { label: "Studying", value: "B. Computer Science (AI and ML), Adelaide University" },
     { label: "Based in", value: "Adelaide, Australia", value2: "Riyadh, Saudi Arabia" },
-    { label: "Hackathons", value: "FinWise and VentGuard, built around real problems" },
+    { label: "Interests", value: "AI, machine learning, finance, fintech" },
   ],
 };
 
@@ -43,11 +43,16 @@ export type Project = {
   built?: string[];
   /** Libraries, services and systems used, shown as chips on the gallery slide. */
   tools?: string[];
+  /** Original illustration used when there is no real screenshot. Always labelled as an illustration. */
+  cover?: "web" | "ml" | "device" | "game";
 };
 
 export const projects: Project[] = [
   {
     title: "BridgeKnowledge",
+    tagline: "School listings and applications, with an AI assistant",
+    built: ["Built from scratch for my uncle's business","School listings and comparison, application tracking and an admin area","AI assistant that falls back to a second model if the first fails"],
+    cover: "web",
     summary:
       "Full-stack web app I built from scratch for my uncle's business: school listings and comparison, application tracking, an admin area, and an AI assistant that falls back to a second model if the first fails.",
     stack: ["Next.js", "TypeScript", "Drizzle ORM", "Python", "LLM APIs"],
@@ -106,6 +111,8 @@ export const projects: Project[] = [
   },
   {
     title: "Pokemon Game in C++",
+    tagline: "Object-oriented C++ game for a university course",
+    cover: "game",
     summary: "A game I built for a university programming course, using object-oriented C++.",
     stack: ["C++"],
     status: "done",
@@ -129,6 +136,10 @@ export const projects: Project[] = [
   },
   {
     title: "SQL Bookstore Analytics",
+    tagline: "20 business questions answered in SQL",
+    built: ["Designed a relational schema for an independent bookstore","Answered 20 business questions with joins, CTEs and window functions, each with real output","Runs on synthetic data"],
+    tools: ["SQL","SQLite","Python","CTEs","Window functions"],
+    image: { src: "/work/sql-bookstore.webp", alt: "Terminal output of two bookstore queries run on synthetic data. Real command output, not a web page.", width: 1600, height: 1000 },
     summary:
       "A relational schema for an independent bookstore plus 20 business questions answered with joins, CTEs and window functions, each with real output. Runs on synthetic data.",
     stack: ["SQL","SQLite","Python"],
@@ -137,6 +148,10 @@ export const projects: Project[] = [
   },
   {
     title: "AI Invoice Extractor",
+    tagline: "LLM invoice fields, validated, doubtful rows flagged",
+    built: ["Extracts fields from synthetic invoices with an LLM, then checks totals and dates in code","Sends doubtful rows to a review file instead of trusting them","76 tests pass offline; not yet run with a live key"],
+    tools: ["Python","Gemini API","pytest","SQLite","CSV"],
+    image: { src: "/work/ai-invoice.webp", alt: "Terminal output of the invoice extractor dry run and its 76 passing tests. Real command output on synthetic invoices.", width: 1600, height: 1000 },
     summary:
       "Reads synthetic invoices, extracts fields with an LLM, validates totals and dates, and sends doubtful rows to a review file. Tests run offline; not yet run with a live key.",
     stack: ["Python","Gemini API","pytest"],
@@ -178,6 +193,10 @@ export const projects: Project[] = [
   },
   {
     title: "SQL MCP Server",
+    tagline: "Read-only database access for AI assistants",
+    built: ["MCP server that lets an AI assistant query the bookstore database, read-only","Security tests check that writes and injection attempts are rejected","102 tests pass; includes a client session"],
+    tools: ["Python","MCP","SQLite","pytest"],
+    image: { src: "/work/sql-mcp.webp", alt: "Terminal output of the SQL MCP server test run and a client session. Real command output.", width: 1600, height: 1000 },
     summary:
       "A read-only MCP server over the bookstore database. Security tests check that writes and injection attempts are rejected.",
     stack: ["Python","MCP","SQLite"],
@@ -186,6 +205,10 @@ export const projects: Project[] = [
   },
   {
     title: "Job Alert Automation",
+    tagline: "Daily job digest scored against my profile",
+    built: ["Fetches postings and scores fit against a saved profile with an LLM","Ships both an n8n workflow and a scheduled Python script","Dry run works on made-up postings; not run with a live key"],
+    tools: ["Python","n8n","Gemini API","GitHub Actions"],
+    image: { src: "/work/job-alert.webp", alt: "Terminal output of a dry run of the job alert digest on made-up postings. Real command output.", width: 1600, height: 1000 },
     summary:
       "A daily job digest: fetches postings, scores fit against my profile with an LLM, and prints the best matches. Includes an n8n workflow and a scheduled script. Dry run works on made-up postings; not run with a live key.",
     stack: ["Python","n8n","Gemini API"],
@@ -194,6 +217,10 @@ export const projects: Project[] = [
   },
   {
     title: "csv-doctor",
+    tagline: "Profile a messy CSV, save a cleaned copy",
+    built: ["Command-line tool that profiles a CSV and writes a report of what is wrong","Saves a cleaned copy and never touches the original file","Tested with pytest and type-checked in CI"],
+    tools: ["Python","pandas","pytest","mypy","GitHub Actions"],
+    image: { src: "/work/csv-doctor.webp", alt: "Terminal output of csv-doctor profiling a messy CSV. Real command output.", width: 1600, height: 1000 },
     summary:
       "A command-line tool that profiles a messy CSV, writes a report and saves a cleaned copy without touching the original.",
     stack: ["Python","pandas","pytest"],
@@ -235,6 +262,10 @@ export const projects: Project[] = [
   },
   {
     title: "Excel Automation Scripts",
+    tagline: "Merge, de-duplicate and check workbooks by script",
+    built: ["Scripts to merge workbooks, remove duplicates, check required columns and flag anomalies","Pivot-style summaries built in code","Each script has sample files and tests; 40 tests pass"],
+    tools: ["Python","openpyxl","pandas","pytest"],
+    image: { src: "/work/excel-automation.webp", alt: "Terminal output of the workbook merge script and its passing tests. Real command output.", width: 1600, height: 1000 },
     summary:
       "Small scripts to merge workbooks, remove duplicates, check required columns, build pivot summaries and flag anomalies. Each has sample files and tests.",
     stack: ["Python","openpyxl","pandas"],
@@ -243,17 +274,34 @@ export const projects: Project[] = [
   },
   {
     title: "Prompt Library",
+    tagline: "Reusable prompts for data tasks",
+    built: ["Five prompt templates for tasks such as cleaning a column and writing SQL","A small script fills the templates; dry run prints the final prompt","30 tests pass; example outputs are marked as not run with a live key"],
+    tools: ["Python","Prompt engineering","Gemini API","pytest"],
+    image: { src: "/work/prompt-library.webp", alt: "Terminal output of the prompt library dry run and its passing tests. Real command output.", width: 1600, height: 1000 },
     summary:
       "Five prompt templates for data tasks such as cleaning a column and writing SQL, with a small script to fill them. Example outputs are marked as not run with a live key.",
     stack: ["Prompt engineering","Python","Gemini API"],
     status: "done",
     repo: "https://github.com/YazanAlshareef/prompt-library",
   },
-];
-
-export const alsoBuilt = [
-  { title: "BlindSpot", note: "Machine learning study of solar glare and intersection crash severity (uni ML project)." },
-  { title: "VentGuard", note: "Hackathon smart ventilation device for warehouse workers facing heat stress in Saudi Arabia." },
+  {
+    title: "BlindSpot",
+    tagline: "Does solar glare make intersection crashes worse?",
+    summary: "A machine learning study of solar glare and intersection crash severity, built for a university ML course.",
+    stack: ["scikit-learn", "Machine learning"],
+    tools: ["scikit-learn", "Machine learning"],
+    status: "done",
+    cover: "ml",
+  },
+  {
+    title: "VentGuard",
+    tagline: "Hackathon device for heat stress in warehouses",
+    summary: "A hackathon smart ventilation device for warehouse workers facing heat stress in Saudi Arabia.",
+    stack: ["Hardware", "Hackathon"],
+    tools: ["Hackathon", "Hardware"],
+    status: "done",
+    cover: "device",
+  },
 ];
 
 export const next: Project[] = [
@@ -265,8 +313,25 @@ export const next: Project[] = [
   },
 ];
 
-export const skills: { group: string; items: string[] }[] = [
-  { group: "AI", items: ["AI coding tools", "Prompt engineering", "RAG", "MCP", "LLM evaluation", "scikit-learn"] },
-  { group: "Data", items: ["Python", "pandas", "SQL", "Excel", "Data cleaning", "Jupyter"] },
-  { group: "Web", items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Git and GitHub", "C++"] },
+export const skills: { name: string; used: string; enables: string }[] = [
+  { name: "Python and pandas", used: "csv-doctor, Excel Automation Scripts, AI Invoice Extractor", enables: "Clean, merge and check messy files with a script instead of by hand." },
+  { name: "SQL", used: "SQL Bookstore Analytics (20 questions with joins, CTEs, window functions), SQL MCP Server", enables: "Answer business questions straight from a database and show the output." },
+  { name: "Excel and openpyxl", used: "Excel Sales Dashboard: 8,495 cleaned rows, nine logged rules, filterable dashboard", enables: "Give a team a workbook they can filter, where every number traces to raw rows." },
+  { name: "LLM APIs and prompting", used: "AI Invoice Extractor, Prompt Library, FinWise (Gemini)", enables: "Turn unstructured text into structured fields, then validate it in code." },
+  { name: "RAG and LLM evaluation", used: "Handbook RAG Chatbot, RAG Eval Harness (40 test questions)", enables: "Build a chatbot that cites its sources, and measure whether it is any good." },
+  { name: "MCP", used: "SQL MCP Server with security tests for writes and injection", enables: "Give AI assistants safe, read-only access to company data." },
+  { name: "TypeScript, React and Next.js", used: "FinWise, Quran Memorization Tracker, Keys of Dunya, Handbook RAG Chatbot", enables: "Ship a working web front end and API, in English and Arabic." },
+  { name: "Testing and CI", used: "pytest and GitHub Actions across the Python and TypeScript repos", enables: "Merge changes with confidence because checks run on every pull request." },
+  { name: "scikit-learn", used: "BlindSpot, a machine learning study at university", enables: "Train and compare models on real-world data." },
+];
+
+/** In demand in AI, data and fintech roles, but not yet backed by a project. Shown separately and labelled as not claimed. */
+export const learning = ["Power BI or Tableau", "A cloud platform (AWS, Azure or GCP)", "Docker", "PyTorch", "Vector databases"];
+
+/** What the projects add up to, for someone deciding whether to hire. */
+export const overview: { ability: string; value: string }[] = [
+  { ability: "Messy data to clean data", value: "Less time lost to manual spreadsheet work, and numbers a team can trace and trust." },
+  { ability: "AI that cites and checks itself", value: "AI features that refuse when unsure, are scored on test questions, and send doubtful results to a person." },
+  { ability: "Working software, not slides", value: "Live demos, public code, tests and CI, so a reviewer can verify what I say." },
+  { ability: "Finance and fintech problems", value: "Budgeting, invoices and sales data are the kind of work banks and finance teams run on." },
 ];

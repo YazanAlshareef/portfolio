@@ -1,14 +1,13 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import CleanTable from "@/components/CleanTable";
 import CopyEmail from "@/components/CopyEmail";
 import Crew from "@/components/Crew";
 import FieldCanvas from "@/components/FieldCanvas";
 import Gallery from "@/components/Gallery";
+import HackerBackdrop from "@/components/HackerBackdrop";
 import Motion from "@/components/Motion";
 import Nav from "@/components/Nav";
-import ProjectIndex from "@/components/ProjectIndex";
-import { about, alsoBuilt, next, profile, projects, skills } from "@/data/site";
+import { about, learning, next, overview, profile, projects, skills } from "@/data/site";
 
 /** Wraps each letter in a masked span so the CSS can rise them in one by one. */
 function Letters({ text, offset = 0 }: { text: string; offset?: number }) {
@@ -35,9 +34,10 @@ function Words({ text, className = "" }: { text: string; className?: string }) {
 export default function Home() {
   const [first, ...rest] = profile.name.split(" ");
   const last = rest.join(" ");
-  const slides = projects.filter((p): p is typeof p & { image: NonNullable<typeof p.image> } => Boolean(p.image));
+  // Projects with a real screenshot first, illustrated ones after.
+  const slides = [...projects.filter((p) => p.image), ...projects.filter((p) => !p.image)];
   const demos = projects.filter((p) => p.demo).length;
-  const allSkills = skills.flatMap((s) => s.items);
+  const allSkills = skills.map((s) => s.name);
 
   const links = [
     { label: "GitHub", href: profile.github },
@@ -47,8 +47,8 @@ export default function Home() {
 
   const nav = [
     { label: "About", href: "#about" },
-    { label: "Work", href: "#work" },
-    { label: "Projects", href: "#index" },
+    { label: "My Projects", href: "#work" },
+    { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -69,6 +69,7 @@ export default function Home() {
 
       <section id="top" aria-label="Introduction" className="relative isolate flex min-h-dvh flex-col overflow-hidden">
         <div className="absolute inset-0 -z-10">
+          <HackerBackdrop />
           <FieldCanvas />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgb(255_106_61/0.14),transparent_55%)]" />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent" />
@@ -134,7 +135,9 @@ export default function Home() {
       </div>
 
       <main id="main">
-        <section aria-labelledby="about" className="mx-auto w-full max-w-6xl px-4 pt-32 pb-24 sm:px-6">
+        <div className="relative">
+        <div aria-hidden="true" className="about-detail pointer-events-none absolute inset-0" />
+        <section aria-labelledby="about" className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-24 sm:px-6">
           <p id="about" className="font-mono text-xs tracking-widest text-muted uppercase">
             About me
           </p>
@@ -187,90 +190,59 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <section
-          aria-labelledby="demo"
-          className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.1fr]"
-        >
-          <div>
-            <p className="font-mono text-xs tracking-widest text-muted uppercase">Data cleaning</p>
-            <h2 id="demo" data-words className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-              <Words text="I clean data until you can" />
-              <Words text="trust it." className="font-serif font-normal italic text-clean" />
-            </h2>
-            <p data-words className="mt-6 max-w-md text-lg text-muted">
-              <Words text="Real data arrives with duplicate rows, mixed formats and blank cells. I write the checks that catch them and log every change. The table on the right is that process running on made-up rows." />
-            </p>
-            <ul className="mt-8 max-w-md space-y-4">
-              {[
-                ["Profile first", "Find the nulls, duplicates and odd formats before changing anything."],
-                ["Log every change", "Each rule is recorded, so any number traces back to the raw rows."],
-                ["Keep the original", "The cleaned copy is saved separately and the source file is never touched."],
-              ].map(([t, d]) => (
-                <li key={t} data-fade className="border-t border-line pt-3">
-                  <p className="font-semibold">{t}</p>
-                  <p className="text-sm text-muted">{d}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div data-reveal>
-            <CleanTable />
-          </div>
-        </section>
+        </div>
 
         <Gallery slides={slides} />
 
-        <section aria-labelledby="index" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="index" data-words className="text-4xl font-semibold tracking-tight sm:text-6xl">
-              <Words text="Every" />
-              <Words text="project" className="font-serif font-normal italic text-accent" />
-            </h2>
-            <p data-words className="max-w-sm text-muted">
-              <Words text={`All ${projects.length}, with what each one does and what is still untested.`} />
-            </p>
-          </div>
-          <ProjectIndex projects={projects} />
+        <section aria-labelledby="overview" className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6">
+          <p className="font-mono text-xs tracking-widest text-muted uppercase">All projects together</p>
+          <h2 id="overview" data-words className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+            <Words text="What they add up to" />
+          </h2>
+          <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {overview.map((o) => (
+              <div key={o.ability} data-fade className="border-t border-line pt-4">
+                <dt className="text-xl font-semibold text-accent">{o.ability}</dt>
+                <dd className="mt-1 text-muted">{o.value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <section aria-label="Also built, next, and skills" className="mx-auto grid w-full max-w-6xl gap-16 px-4 pb-32 sm:px-6 lg:grid-cols-3">
-          <div>
-            <h2 data-words className="font-mono text-xs tracking-widest text-muted uppercase">
-              <Words text="Also built" />
-            </h2>
-            {alsoBuilt.map((a) => (
-              <div key={a.title} data-fade className="mt-6 border-t border-line pt-4">
-                <h3 className="text-xl font-semibold">{a.title}</h3>
-                <p className="mt-1 text-muted">{a.note}</p>
+        <section aria-labelledby="skills" className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6">
+          <p className="font-mono text-xs tracking-widest text-muted uppercase">Skills</p>
+          <h2 id="skills" data-words className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+            <Words text="Skills I can show, and what they let me do" />
+          </h2>
+          <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+            {skills.map((s) => (
+              <div key={s.name} data-fade className="border-t border-line pt-4">
+                <dt className="text-xl font-semibold">{s.name}</dt>
+                <dd className="mt-1">{s.enables}</dd>
+                <dd className="mt-1 text-sm text-muted">Used in: {s.used}</dd>
               </div>
             ))}
+          </dl>
+          <div data-fade className="mt-12 rounded-xl border border-dashed border-line p-5">
+            <p className="font-mono text-xs tracking-widest text-muted uppercase">Next on my list, not claimed yet</p>
+            <p className="mt-2 text-muted">
+              Job ads for AI, data and fintech roles often ask for these, and I have not built a project with them yet:{" "}
+              {learning.join(", ")}.
+            </p>
           </div>
-          <div>
-            <h2 data-words className="font-mono text-xs tracking-widest text-muted uppercase">
-              <Words text="Building next" />
-            </h2>
-            {next.map((p) => (
-              <div key={p.title} data-fade className="mt-6 rounded-xl border border-dashed border-line p-5">
-                <h3 className="text-xl font-semibold">{p.title}</h3>
-                <p className="mt-2 text-muted">{p.summary}</p>
-                <p className="mt-3 font-mono text-xs text-muted">{p.stack.join(" · ")}</p>
-              </div>
-            ))}
-          </div>
-          <div>
-            <h2 data-words className="font-mono text-xs tracking-widest text-muted uppercase">
-              <Words text="Skills" />
-            </h2>
-            <dl>
-              {skills.map((s) => (
-                <div key={s.group} data-fade className="mt-6 border-t border-line pt-4">
-                  <dt className="text-xl font-semibold text-accent">{s.group}</dt>
-                  <dd className="mt-1 text-muted">{s.items.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        </section>
+
+        <section aria-labelledby="next" className="mx-auto w-full max-w-6xl px-4 pb-32 sm:px-6">
+          <h2 id="next" data-words className="font-mono text-xs tracking-widest text-muted uppercase">
+            <Words text="Building next" />
+          </h2>
+          {next.map((p) => (
+            <div key={p.title} data-fade className="mt-6 max-w-xl rounded-xl border border-dashed border-line p-5">
+              <h3 className="text-xl font-semibold">{p.title}</h3>
+              <p className="mt-2 text-muted">{p.summary}</p>
+              <p className="mt-3 font-mono text-xs text-muted">{p.stack.join(" · ")}</p>
+            </div>
+          ))}
         </section>
 
         <section
@@ -291,10 +263,10 @@ export default function Home() {
               data-words
               className="mt-6 font-semibold leading-[0.95] tracking-[-0.04em] text-[clamp(3rem,10vw,8.5rem)]"
             >
-              <Words text="Looking for an" />
+              <Words text="Open to" />
+              <Words text="internships," className="font-serif font-normal italic text-accent" />
               <br />
-              <Words text="AI or data" className="font-serif font-normal italic text-accent" />
-              <Words text="internship." />
+              <Words text="entry-level roles and jobs." />
             </h2>
             <div className="mt-12 flex flex-wrap items-center gap-4">
               {profile.email && (
@@ -315,7 +287,6 @@ export default function Home() {
                 </a>
               ))}
             </div>
-            {profile.email && <p className="mt-6 text-muted">Email me and I will reply.</p>}
           </div>
         </section>
       </main>
