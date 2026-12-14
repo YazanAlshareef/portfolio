@@ -31,3 +31,9 @@ test("published photo copies carry no EXIF or XMP metadata", () => {
     assert.ok(!b.includes("EXIF") && !b.includes("XMP "), `metadata in ${p.src}`);
   }
 });
+
+test("the resume link points to a file that exists", async () => {
+  const { profile } = await import("../src/data/site.ts");
+  assert.ok(profile.resume.endsWith(".pdf"));
+  assert.ok(existsSync(`public${profile.resume}`), "resume file missing");
+});

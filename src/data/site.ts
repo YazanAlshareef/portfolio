@@ -10,7 +10,7 @@ export const profile = {
   github: "https://github.com/YazanAlshareef",
   linkedin: "https://www.linkedin.com/in/yazanalshareef",
   email: "yaznaustralia@gmail.com",
-  resume: "", // not published on purpose
+  resume: "/Yazan-Alshareef-Resume.pdf", // trimmed copy: no phone, address, visa, checks or referees
 };
 
 export const about: {
