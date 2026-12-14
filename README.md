@@ -36,6 +36,7 @@ npm run build
 | Project list with hover previews | `src/components/ProjectIndex.tsx` |
 | Scroll animations, smooth scroll, magnetic buttons | `src/components/Motion.tsx` |
 | Top bar that hides while scrolling down | `src/components/Nav.tsx` |
+| Four original animated SVG characters (contact section) | `src/components/Crew.tsx` |
 | Project screenshots | `public/work/` |
 | Styles, intro shutter, marquee | `src/app/globals.css` |
 

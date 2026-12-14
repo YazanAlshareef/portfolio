@@ -276,7 +276,111 @@ body {
   color: var(--accent);
 }
 
+/* ---------- Crew: four original SVG characters ---------- */
+.crew-btn {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+}
+.crew-pupil {
+  transform: translate(calc(var(--ex, 0) * 2.4px), calc(var(--ey, 0) * 2.4px));
+  transition: transform 0.12s linear;
+}
+.crew-bob {
+  animation: crew-bob 3.2s ease-in-out infinite;
+  transform-origin: 50% 95%;
+}
+.crew-btn:hover .crew-bob {
+  animation-duration: 1.2s;
+}
+.crew-hop {
+  animation: crew-hop 0.6s var(--ease-out) 1, crew-bob 3.2s ease-in-out 0.6s infinite;
+}
+.crew-blink {
+  animation: crew-blink 5s infinite;
+}
+.crew-sway {
+  animation: crew-sway 2.8s ease-in-out infinite;
+}
+.crew-float {
+  animation: crew-float 3s ease-in-out infinite;
+}
+@keyframes crew-bob {
+  50% {
+    transform: translateY(-4px) scaleY(1.015);
+  }
+}
+@keyframes crew-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(-26px) scale(0.96, 1.05);
+  }
+  60% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+@keyframes crew-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes crew-sway {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes crew-float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.crew-bubble {
+  --bx: -50%;
+  opacity: 0;
+  transform: translate(var(--bx), 6px) scale(0.9);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+.crew-bubble[data-open="true"] {
+  opacity: 1;
+  transform: translate(var(--bx), 0) scale(1);
+}
+/* The outer two bubbles stay inside the screen on narrow phones. */
+@media (max-width: 40rem) {
+  .crew-bubble[data-edge="start"] {
+    --bx: 0%;
+    left: 0;
+  }
+  .crew-bubble[data-edge="end"] {
+    --bx: 0%;
+    left: auto;
+    right: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .crew-bob,
+  .crew-hop,
+  .crew-blink,
+  .crew-sway,
+  .crew-float,
+  .crew-pupil,
+  .crew-bubble {
+    animation: none;
+    transition: none;
+  }
   .shutter {
     display: none;
   }

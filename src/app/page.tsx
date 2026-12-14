@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import CleanTable from "@/components/CleanTable";
 import CopyEmail from "@/components/CopyEmail";
+import Crew from "@/components/Crew";
 import FieldCanvas from "@/components/FieldCanvas";
 import Gallery from "@/components/Gallery";
 import Motion from "@/components/Motion";
@@ -278,6 +279,12 @@ export default function Home() {
         >
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_120%,rgb(255_106_61/0.22),transparent_60%)]" />
           <div className="mx-auto max-w-6xl">
+            <div className="mb-16 flex flex-col items-center gap-3">
+              <Crew />
+              <p className="text-center font-mono text-xs text-muted">
+                The crew: four original characters drawn for this site. Click one.
+              </p>
+            </div>
             <p className="font-mono text-xs tracking-widest text-muted uppercase">Get in touch</p>
             <h2
               id="contact"
