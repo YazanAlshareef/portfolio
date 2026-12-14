@@ -42,6 +42,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
         {projects.map((p, i) => (
           <li
             key={p.title}
+            data-fade
             onPointerEnter={() => setActive(p.image ?? null)}
             className="index-row grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-2 border-b border-line py-6 md:grid-cols-[3rem_1.1fr_1.4fr_auto] md:items-baseline"
           >

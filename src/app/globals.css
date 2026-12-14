@@ -29,9 +29,11 @@
 
 html {
   background: var(--ink);
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--font-sans), system-ui, sans-serif;
@@ -101,8 +103,9 @@ body {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  /* room for the italic serif's overhang, so the last letter is not clipped */
+  padding: 0.12em 0.16em 0.3em 0.04em;
+  margin: -0.12em -0.16em -0.3em -0.04em;
 }
 .rise {
   display: inline-block;
@@ -208,25 +211,26 @@ body {
 /* ---------- Gallery ---------- */
 .gallery-track {
   display: flex;
-  gap: clamp(1rem, 3vw, 2.5rem);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
-  padding-inline: max(1rem, calc((100vw - 72rem) / 2));
+  border-radius: 1rem;
 }
 .gallery-track::-webkit-scrollbar {
   display: none;
 }
 .gallery-track > * {
-  scroll-snap-align: center;
+  scroll-snap-align: start;
 }
-/* When GSAP pins the section, the track is moved by transform instead. */
-.is-pinned .gallery-track {
-  overflow: visible;
-  scroll-snap-type: none;
+@media (pointer: coarse) {
+  .gallery-track {
+    scroll-snap-type: x mandatory;
+  }
 }
 
-/* Shutter slats over each slide image. */
+/* Shutter slats over each slide image. They open once, when the slide first shows. */
 .slats {
   position: absolute;
   inset: 0;
@@ -235,9 +239,28 @@ body {
   pointer-events: none;
 }
 .slats span {
-  background: var(--ink);
+  background: var(--ink-2);
   transform-origin: right;
   transform: scaleX(0);
+}
+[data-in] .slats span {
+  animation: slat-open 0.8s var(--ease-out) both;
+}
+@keyframes slat-open {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- Nav hides while scrolling down, returns on scroll up ---------- */
+.site-nav {
+  transition: transform 0.45s var(--ease-out);
+}
+.site-nav[data-hidden="true"] {
+  transform: translateY(-110%);
 }
 
 /* ---------- Project index rows ---------- */
@@ -265,7 +288,8 @@ body {
   }
   .btn::before,
   .index-row,
-  .draw {
+  .draw,
+  .site-nav {
     transition: none;
   }
   .index-row:hover {

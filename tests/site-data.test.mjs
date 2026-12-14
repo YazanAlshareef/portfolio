@@ -41,3 +41,12 @@ test("every project screenshot exists in public/ and has alt text", async () => 
     assert.ok(p.image.alt.trim().length > 20, `short alt: ${p.title}`);
   }
 });
+
+test("every slideshow project says what was built and which tools were used", () => {
+  for (const p of all) {
+    if (!p.image) continue;
+    assert.ok(p.built && p.built.length >= 2, `needs built points: ${p.title}`);
+    assert.ok(p.tools && p.tools.length >= 3, `needs tools: ${p.title}`);
+    assert.ok(p.demo || p.repo, `needs a demo or repo link: ${p.title}`);
+  }
+});

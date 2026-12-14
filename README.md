@@ -31,21 +31,22 @@ npm run build
 | The page | `src/app/page.tsx` |
 | Fonts and metadata | `src/app/layout.tsx` (Bricolage Grotesque, Geist Mono via `next/font/google`) |
 | Animated table | `src/components/CleanTable.tsx` |
-| Hero background (interactive dot field) | `src/components/FieldCanvas.tsx` |
-| Screenshot slideshow | `src/components/Gallery.tsx` |
+| Hero background (pixel-art game characters that scatter from the cursor) | `src/components/FieldCanvas.tsx` |
+| Screenshot slideshow (own scroll box) | `src/components/Gallery.tsx` |
 | Project list with hover previews | `src/components/ProjectIndex.tsx` |
 | Scroll animations, smooth scroll, magnetic buttons | `src/components/Motion.tsx` |
+| Top bar that hides while scrolling down | `src/components/Nav.tsx` |
 | Project screenshots | `public/work/` |
 | Styles, intro shutter, marquee | `src/app/globals.css` |
 
-To add or change a project, edit the `projects` list in `src/data/site.ts`. A `demo` link only shows when it is set. A project with an `image` (a screenshot in `public/work/`) also gets a slide in the gallery.
+To add or change a project, edit the `projects` list in `src/data/site.ts`. A `demo` link only shows when it is set. A project with an `image` (a screenshot in `public/work/`) also gets a slide in the gallery; its `built` and `tools` lists are shown on that slide.
 
 ## Motion
 
 The page is server-rendered and fully readable without JavaScript. All motion is added on top:
 
-- With "reduce motion" turned on in the OS, there is no intro, no smooth scroll and no pinning. The gallery becomes a swipe carousel.
-- On screens narrower than 768px the gallery is a swipe carousel too.
+- With "reduce motion" turned on in the OS, there is no intro, no smooth scroll and no scroll-linked fades. The characters in the hero are drawn once and do not move.
+- The slideshow is a sideways scroll box. The page always scrolls up and down; the mouse wheel moves the box only while the pointer is over it, and returns to the page at either end.
 - The hero canvas pauses when it is off screen or the tab is hidden.
 
 ## CI

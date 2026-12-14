@@ -4,7 +4,7 @@ export const profile = {
   name: "Yazan Alshareef",
   headline: "AI-native builder: data, automation, and AI apps",
   intro:
-    "I turn messy data and manual work into clean, automated systems, and I make sure I can explain every line the AI helps me write.",
+    "I turn messy data and manual work into clean, automated systems. I code by hand and with AI tools, and I can explain every line either way.",
   location: "Adelaide, Australia",
   github: "https://github.com/YazanAlshareef",
   linkedin: "https://www.linkedin.com/in/yazanalshareef",
@@ -12,16 +12,19 @@ export const profile = {
   resume: "", // not published on purpose
 };
 
-export const about = {
+export const about: {
+  summary: string[];
+  facts: { label: string; value: string; value2?: string }[];
+} = {
   summary: [
-    "I'm a Computer Science student at Adelaide University, majoring in Artificial Intelligence and Machine Learning, on a scholarship. I graduate in December 2027.",
-    "I build with AI as a co-pilot: it writes the first draft, I read it, test it, and fix it. If I can't explain a file, the project isn't done.",
-    "Outside uni I run Honey and Health, a retail business in Saudi Arabia, so I've handled real customers, stock, and a point of sale system, not just code.",
+    "I'm a Computer Science student at Adelaide University, majoring in Artificial Intelligence and Machine Learning, on a scholarship. I write Python, SQL and TypeScript myself, and I use AI tools to review, test, merge and ship faster.",
+    "I can do the whole job by hand: write the code, debug it, run the tests, open the pull request. I can also do it through AI, and then I read the result, run the same checks and fix what it got wrong. Either way, nothing reaches main until the tests and CI pass.",
+    "I also run Honey and Health, a retail business in Saudi Arabia. Dealing with customers, stock and a point-of-sale system every day taught me what software has to get right when real people depend on it.",
   ],
   facts: [
     { label: "Studying", value: "B. Computer Science (AI and ML), Adelaide University" },
-    { label: "Based in", value: "Adelaide, Australia" },
-    { label: "Also", value: "Robotics competition winner, English tutor in Indonesia" },
+    { label: "Based in", value: "Adelaide, Australia", value2: "Riyadh, Saudi Arabia" },
+    { label: "Hackathons", value: "FinWise and VentGuard, built around real problems" },
   ],
 };
 
@@ -36,6 +39,10 @@ export type Project = {
   image?: { src: string; alt: string; width: number; height: number };
   /** One short line for the gallery slide. */
   tagline?: string;
+  /** What I built, as short factual points, shown on the gallery slide. */
+  built?: string[];
+  /** Libraries, services and systems used, shown as chips on the gallery slide. */
+  tools?: string[];
 };
 
 export const projects: Project[] = [
@@ -48,15 +55,29 @@ export const projects: Project[] = [
   },
   {
     title: "FinWise",
+    built: [
+      "Takes income, expenses, debts and goals, plus an optional CSV, PDF or image statement, and returns a written financial plan",
+      "Express API behind the page, so the Gemini key stays on the server; requests are rate-limited per IP and recent plans are cached",
+      "English and Arabic (right-to-left) interface, with an investment simulator",
+    ],
+    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Express", "Recharts", "Gemini API", "Vercel"],
     tagline: "Budgeting tool built to be embedded by banks",
     image: { src: "/work/finwise.webp", alt: "FinWise landing page in dark mode, with a currency switcher and the call to action to open the advisor portal.", width: 1440, height: 900 },
     summary:
       "A smart budgeting tool that banks and finance platforms could embed for their own customers. It started as a hackathon idea and I'm developing it further.",
-    stack: ["Budgeting tool", "Embeddable widget"],
+    stack: ["React", "TypeScript", "Express", "Gemini API"],
     status: "building",
+    repo: "https://github.com/YazanAlshareef/FinWise",
+    demo: "https://fin-wise-2q8c.vercel.app",
   },
   {
     title: "Quran Memorization Tracker",
+    built: [
+      "Teacher and student dashboards: teachers grade each surah, students track all 114 on a colour-coded grid",
+      "Built-in chat between teacher and student, dark mode and notifications",
+      "Runs on a Node server, or fully in the browser with localStorage as a demo",
+    ],
+    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express", "Node.js", "JSON storage", "Vercel"],
     tagline: "Teachers grade, students track all 114 surahs",
     image: { src: "/work/quran-tracker.webp", alt: "Student dashboard of the Quran tracker in Arabic, showing pages left to memorise and the teacher's notes on each surah.", width: 1440, height: 900 },
     summary:
@@ -64,9 +85,16 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Vite", "Node server"],
     status: "done",
     demo: "https://quran-henna-psi.vercel.app",
+    repo: "https://github.com/YazanAlshareef/Hafiz_alquran",
   },
   {
     title: "Keys of Dunya",
+    built: [
+      "Categorised adhkar with an interactive counter on every card, and a full Quran browser",
+      "Nine languages switchable without a reload, with right-to-left and left-to-right layouts",
+      "Python scripts that fixed Arabic encoding and translation errors across the data",
+    ],
+    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Python", "Vercel"],
     tagline: "Arabic texts with translations and notes",
     image: { src: "/work/keys-of-dunya.webp", alt: "Keys of Dunya page in Arabic with category filters and cards of hadith text with explanations.", width: 1440, height: 900 },
     summary:
@@ -74,6 +102,7 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Vite", "Python"],
     status: "done",
     demo: "https://keys-of-dunya.vercel.app",
+    repo: "https://github.com/YazanAlshareef/keys-of-dunya",
   },
   {
     title: "Pokemon Game in C++",
@@ -84,6 +113,12 @@ export const projects: Project[] = [
   },
   {
     title: "Excel Sales Dashboard",
+    built: [
+      "Cleaned a public retail dataset sample of 8,495 rows with nine logged rules, so each dashboard number traces back to raw rows",
+      "One-page dashboard with dropdown filters feeding SUMIFS formulas and charts",
+      "Python builds the workbook, then desktop Excel is driven to finish the dynamic formulas",
+    ],
+    tools: ["Excel", "Python", "pandas", "openpyxl", "SUMIFS", "pywin32"],
     tagline: "Messy sales data cleaned into a one-page dashboard",
     image: { src: "/work/excel-dashboard.webp", alt: "One-page Excel sales dashboard with KPI tiles, monthly revenue bars, top products and orders by month.", width: 1600, height: 1236 },
     summary:
@@ -110,6 +145,12 @@ export const projects: Project[] = [
   },
   {
     title: "Handbook RAG Chatbot",
+    built: [
+      "Answers questions about handbook pages and shows the exact passages it used",
+      "Refuses with \"I can't find that in the documents\" when the pages do not cover the question",
+      "Runs offline in demo mode; the Gemini path is written but not yet run with a live key",
+    ],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini API", "RAG", "Vercel"],
     tagline: "Answers with citations, refuses when it cannot",
     image: { src: "/work/handbook-rag.webp", alt: "Ask the Handbook page answering a password question with numbered citations to the handbook passages.", width: 900, height: 760 },
     summary:
@@ -121,6 +162,12 @@ export const projects: Project[] = [
   },
   {
     title: "RAG Eval Harness",
+    built: [
+      "Scores the chatbot on 40 test questions: retrieval, answers, citations and refusals",
+      "Compares two retrieval settings side by side and writes the table, the misses and the caveats",
+      "Offline replay works and 11 tests cover the scoring and retry code; results shown are fixtures, not a live run",
+    ],
+    tools: ["TypeScript", "Node.js", "LLM evaluation", "Gemini API", "sharp"],
     tagline: "Scores a RAG chatbot across two configurations",
     image: { src: "/work/rag-eval.webp", alt: "Bar chart comparing two retrieval settings on retrieval hit, rubric, citation and refusal accuracy, labelled as fixture data.", width: 900, height: 500 },
     summary:
@@ -155,6 +202,12 @@ export const projects: Project[] = [
   },
   {
     title: "Job Fit Extension",
+    built: [
+      "Press Alt+Shift+F on a job page for a 0-10 fit score against a saved profile, with matched skills and gaps",
+      "Chrome Manifest V3 extension with an options page; runs offline in mock mode",
+      "Tested offline in CI; the live Gemini call is untested",
+    ],
+    tools: ["JavaScript", "Chrome Manifest V3", "Gemini API", "GitHub Actions"],
     tagline: "Alt+Shift+F on a job page for a fit score",
     image: { src: "/work/job-fit.webp", alt: "Chrome extension panel over a fictional job post, showing a 5 out of 10 fit score with matched skills and gaps.", width: 1084, height: 705 },
     summary:
@@ -165,6 +218,12 @@ export const projects: Project[] = [
   },
   {
     title: "Keyboard Cheatsheet",
+    built: [
+      "Searchable shortcuts for Windows 11, VS Code, Excel and Chrome, usable entirely from the keyboard",
+      "Every search word must match, so \"ctrl shift p\" finds the VS Code palette; Enter copies the shortcut",
+      "Light and dark themes with a phone layout, and tests that run in CI",
+    ],
+    tools: ["JavaScript", "HTML", "CSS", "GitHub Actions", "Vercel"],
     tagline: "Searchable shortcuts, usable without a mouse",
     image: { src: "/work/keyboard-cheatsheet.webp", alt: "Keyboard cheatsheet page with a search box, app filters and a list of shortcuts.", width: 1568, height: 749 },
     summary:

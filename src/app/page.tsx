@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import CleanTable from "@/components/CleanTable";
-import Clock from "@/components/Clock";
 import CopyEmail from "@/components/CopyEmail";
 import FieldCanvas from "@/components/FieldCanvas";
 import Gallery from "@/components/Gallery";
 import Motion from "@/components/Motion";
+import Nav from "@/components/Nav";
 import ProjectIndex from "@/components/ProjectIndex";
 import { about, alsoBuilt, next, profile, projects, skills } from "@/data/site";
 
@@ -22,10 +22,10 @@ function Letters({ text, offset = 0 }: { text: string; offset?: number }) {
   );
 }
 
-/** Splits a sentence into words that Motion.tsx brightens as you scroll. */
-function Words({ text }: { text: string }) {
+/** Splits text into words that Motion.tsx brightens one by one as you scroll. */
+function Words({ text, className = "" }: { text: string; className?: string }) {
   return text.split(" ").map((w, i) => (
-    <span key={i} className="w">
+    <span key={i} className={`w ${className}`}>
       {w}{" "}
     </span>
   ));
@@ -45,9 +45,9 @@ export default function Home() {
   ].filter((l) => l.href);
 
   const nav = [
-    { label: "Work", href: "#work" },
     { label: "About", href: "#about" },
-    { label: "Index", href: "#index" },
+    { label: "Work", href: "#work" },
+    { label: "Projects", href: "#index" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -64,29 +64,7 @@ export default function Home() {
         ))}
       </div>
 
-      <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
-        <nav
-          aria-label="Main"
-          className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 text-sm text-white sm:px-6"
-        >
-          <a href="#top" className="font-semibold tracking-tight" aria-label={`${profile.name}, back to top`}>
-            {first.toLowerCase()}
-            <span className="font-serif text-lg italic">.</span>
-          </a>
-          <ul className="flex items-center gap-5 sm:gap-8">
-            {nav.map((n) => (
-              <li key={n.href} className="hidden sm:block">
-                <a href={n.href} className="draw">
-                  {n.label}
-                </a>
-              </li>
-            ))}
-            <li className="font-mono text-xs opacity-80">
-              ADL <Clock />
-            </li>
-          </ul>
-        </nav>
-      </header>
+      <Nav name={profile.name} items={nav} />
 
       <section id="top" aria-label="Introduction" className="relative isolate flex min-h-dvh flex-col overflow-hidden">
         <div className="absolute inset-0 -z-10">
@@ -96,31 +74,26 @@ export default function Home() {
         </div>
 
         <div className="mx-auto grid w-full max-w-6xl flex-1 items-end gap-10 px-4 pt-28 pb-12 sm:px-6 lg:grid-cols-[1fr_auto]">
-          <div>
-            <p className="fade-in font-mono text-xs tracking-widest text-muted uppercase" style={{ "--d": "0.5s" } as CSSProperties}>
-              {profile.location} · Portfolio
-            </p>
-            <h1 className="mt-6 font-semibold leading-[0.86] tracking-[-0.045em] text-[clamp(3.6rem,13vw,11.5rem)]">
-              <span className="sr-only">{profile.name}</span>
-              <Letters text={first} />
-              <br />
-              <span className="font-serif font-normal italic tracking-[-0.02em] text-accent">
-                <Letters text={last} offset={first.length} />
-              </span>
-            </h1>
-          </div>
+          <h1 className="font-semibold leading-[0.86] tracking-[-0.045em] text-[clamp(3.6rem,12vw,10.5rem)]">
+            <span className="sr-only">{profile.name}</span>
+            <Letters text={first} />
+            <br />
+            <span className="font-serif font-normal italic tracking-[-0.02em] text-accent">
+              <Letters text={last} offset={first.length} />
+            </span>
+          </h1>
 
-          <div className="portrait-reveal relative order-first aspect-3/4 w-36 overflow-hidden rounded-[1.25rem] sm:w-48 lg:order-none lg:w-64 xl:w-72">
-            <div data-parallax="14" className="absolute -inset-y-[10%] inset-x-0">
-              <Image
-                src="/yazan.jpg"
-                alt={`Portrait of ${profile.name}`}
-                fill
-                preload
-                sizes="18rem"
-                className="object-cover object-[50%_30%]"
-              />
-            </div>
+          {/* The photo at its original 3:2 shape and full resolution, not cropped or resized. */}
+          <div className="portrait-reveal relative aspect-3/2 w-full max-w-md overflow-hidden rounded-[1.25rem] border border-line lg:w-[26rem] xl:w-[30rem]">
+            <Image
+              src="/yazan.jpg"
+              alt={`Portrait of ${profile.name}`}
+              fill
+              unoptimized
+              preload
+              sizes="30rem"
+              className="object-cover"
+            />
           </div>
         </div>
 
@@ -130,34 +103,32 @@ export default function Home() {
             <p className="mt-3 max-w-xl text-muted text-pretty">{profile.intro}</p>
           </div>
           <div className="fade-in flex flex-wrap gap-3 md:justify-end" style={{ "--d": "1.25s" } as CSSProperties}>
-            <a href="#work" data-magnetic className="btn btn-accent">
-              See my work
-            </a>
             {profile.email && (
-              <a href={`mailto:${profile.email}`} data-magnetic className="btn">
+              <a href={`mailto:${profile.email}`} data-magnetic className="btn btn-accent">
                 Email me
               </a>
             )}
+            <a href={profile.github} data-magnetic className="btn" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
           </div>
         </div>
       </section>
 
-      <div
-        data-marquee
-        aria-hidden="true"
-        className="-rotate-1 border-y border-line bg-accent py-4 text-background select-none"
-      >
-        <div className="marquee-track">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center">
-              {allSkills.map((s) => (
-                <span key={s} className="flex items-center text-2xl font-semibold tracking-tight sm:text-3xl">
-                  <span className="px-6">{s}</span>
-                  <span className="font-serif italic">✶</span>
-                </span>
-              ))}
-            </div>
-          ))}
+      <div className="overflow-hidden py-3" aria-hidden="true">
+        <div data-marquee className="-rotate-1 border-y border-line bg-accent py-4 text-background select-none">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center">
+                {allSkills.map((s) => (
+                  <span key={s} className="flex items-center text-2xl font-semibold tracking-tight sm:text-3xl">
+                    <span className="px-6">{s}</span>
+                    <span className="font-serif italic">✶</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -171,35 +142,44 @@ export default function Home() {
           </p>
 
           <div className="mt-20 grid gap-12 md:grid-cols-[1fr_1.3fr]">
-            <dl data-reveal="children" className="grid grid-cols-3 gap-6 self-start">
+            <dl className="grid grid-cols-3 gap-6 self-start">
               <div>
-                <dt className="text-sm text-muted">Projects</dt>
+                <dt data-words className="text-sm text-muted">
+                  <Words text="Projects" />
+                </dt>
                 <dd data-count className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl">
                   {projects.length}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-muted">Live demos</dt>
+                <dt data-words className="text-sm text-muted">
+                  <Words text="Live demos" />
+                </dt>
                 <dd data-count className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl">
                   {demos}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-muted">Graduating</dt>
-                <dd className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl">
+                <dt data-words className="text-sm text-muted">
+                  <Words text="Graduating" />
+                </dt>
+                <dd data-fade className="mt-1 text-5xl font-semibold tabular-nums sm:text-6xl">
                   2027
                 </dd>
               </div>
             </dl>
-            <div data-reveal="children" className="space-y-5 text-lg leading-relaxed text-muted text-pretty">
+            <div className="space-y-6 text-lg leading-relaxed text-pretty">
               {about.summary.slice(1).map((p) => (
-                <p key={p}>{p}</p>
+                <p key={p} data-words>
+                  <Words text={p} />
+                </p>
               ))}
-              <dl className="grid gap-4 pt-4 sm:grid-cols-3">
+              <dl className="grid gap-5 pt-4 sm:grid-cols-3">
                 {about.facts.map((f) => (
-                  <div key={f.label} className="border-t border-line pt-3">
-                    <dt className="text-sm">{f.label}</dt>
-                    <dd className="mt-1 text-foreground">{f.value}</dd>
+                  <div key={f.label} data-fade className="border-t border-line pt-3">
+                    <dt className="text-sm text-muted">{f.label}</dt>
+                    <dd className="mt-1 text-base">{f.value}</dd>
+                    {f.value2 && <dd className="text-base">{f.value2}</dd>}
                   </div>
                 ))}
               </dl>
@@ -211,15 +191,27 @@ export default function Home() {
           aria-labelledby="demo"
           className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.1fr]"
         >
-          <div data-reveal="children">
-            <p className="font-mono text-xs tracking-widest text-muted uppercase">What I like doing</p>
-            <h2 id="demo" className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
-              Messy in, <span className="font-serif font-normal italic text-clean">clean</span> out.
+          <div>
+            <p className="font-mono text-xs tracking-widest text-muted uppercase">Data cleaning</p>
+            <h2 id="demo" data-words className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+              <Words text="I clean data until you can" />
+              <Words text="trust it." className="font-serif font-normal italic text-clean" />
             </h2>
-            <p className="mt-6 max-w-md text-lg text-muted">
-              Trimming, fixing typos, turning &ldquo;950 AUD&rdquo; into 950.00. Data cleaning is the work I like
-              most, so here it is running live.
+            <p data-words className="mt-6 max-w-md text-lg text-muted">
+              <Words text="Real data arrives with duplicate rows, mixed formats and blank cells. I write the checks that catch them and log every change. The table on the right is that process running on made-up rows." />
             </p>
+            <ul className="mt-8 max-w-md space-y-4">
+              {[
+                ["Profile first", "Find the nulls, duplicates and odd formats before changing anything."],
+                ["Log every change", "Each rule is recorded, so any number traces back to the raw rows."],
+                ["Keep the original", "The cleaned copy is saved separately and the source file is never touched."],
+              ].map(([t, d]) => (
+                <li key={t} data-fade className="border-t border-line pt-3">
+                  <p className="font-semibold">{t}</p>
+                  <p className="text-sm text-muted">{d}</p>
+                </li>
+              ))}
+            </ul>
           </div>
           <div data-reveal>
             <CleanTable />
@@ -228,43 +220,50 @@ export default function Home() {
 
         <Gallery slides={slides} />
 
-        <section aria-labelledby="index" className="mx-auto w-full max-w-6xl px-4 py-32 sm:px-6">
-          <div data-reveal className="mb-12 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="index" className="text-4xl font-semibold tracking-tight sm:text-6xl">
-              Every <span className="font-serif font-normal italic text-accent">project</span>
+        <section aria-labelledby="index" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="index" data-words className="text-4xl font-semibold tracking-tight sm:text-6xl">
+              <Words text="Every" />
+              <Words text="project" className="font-serif font-normal italic text-accent" />
             </h2>
-            <p className="max-w-sm text-muted">
-              All {projects.length}, with what each one does and what is still untested.
+            <p data-words className="max-w-sm text-muted">
+              <Words text={`All ${projects.length}, with what each one does and what is still untested.`} />
             </p>
           </div>
           <ProjectIndex projects={projects} />
         </section>
 
         <section aria-label="Also built, next, and skills" className="mx-auto grid w-full max-w-6xl gap-16 px-4 pb-32 sm:px-6 lg:grid-cols-3">
-          <div data-reveal="children">
-            <h2 className="font-mono text-xs tracking-widest text-muted uppercase">Also built</h2>
+          <div>
+            <h2 data-words className="font-mono text-xs tracking-widest text-muted uppercase">
+              <Words text="Also built" />
+            </h2>
             {alsoBuilt.map((a) => (
-              <div key={a.title} className="mt-6 border-t border-line pt-4">
+              <div key={a.title} data-fade className="mt-6 border-t border-line pt-4">
                 <h3 className="text-xl font-semibold">{a.title}</h3>
                 <p className="mt-1 text-muted">{a.note}</p>
               </div>
             ))}
           </div>
-          <div data-reveal="children">
-            <h2 className="font-mono text-xs tracking-widest text-muted uppercase">Building next</h2>
+          <div>
+            <h2 data-words className="font-mono text-xs tracking-widest text-muted uppercase">
+              <Words text="Building next" />
+            </h2>
             {next.map((p) => (
-              <div key={p.title} className="mt-6 rounded-xl border border-dashed border-line p-5">
+              <div key={p.title} data-fade className="mt-6 rounded-xl border border-dashed border-line p-5">
                 <h3 className="text-xl font-semibold">{p.title}</h3>
                 <p className="mt-2 text-muted">{p.summary}</p>
                 <p className="mt-3 font-mono text-xs text-muted">{p.stack.join(" · ")}</p>
               </div>
             ))}
           </div>
-          <div data-reveal="children">
-            <h2 className="font-mono text-xs tracking-widest text-muted uppercase">Skills</h2>
+          <div>
+            <h2 data-words className="font-mono text-xs tracking-widest text-muted uppercase">
+              <Words text="Skills" />
+            </h2>
             <dl>
               {skills.map((s) => (
-                <div key={s.group} className="mt-6 border-t border-line pt-4">
+                <div key={s.group} data-fade className="mt-6 border-t border-line pt-4">
                   <dt className="text-xl font-semibold text-accent">{s.group}</dt>
                   <dd className="mt-1 text-muted">{s.items.join(", ")}</dd>
                 </div>
@@ -282,12 +281,13 @@ export default function Home() {
             <p className="font-mono text-xs tracking-widest text-muted uppercase">Get in touch</p>
             <h2
               id="contact"
-              data-reveal
-              className="mt-6 font-semibold leading-[0.9] tracking-[-0.04em] text-[clamp(3rem,10vw,8.5rem)]"
+              data-words
+              className="mt-6 font-semibold leading-[0.95] tracking-[-0.04em] text-[clamp(3rem,10vw,8.5rem)]"
             >
-              Looking for an
+              <Words text="Looking for an" />
               <br />
-              <span className="font-serif font-normal italic text-accent">AI or data</span> internship.
+              <Words text="AI or data" className="font-serif font-normal italic text-accent" />
+              <Words text="internship." />
             </h2>
             <div className="mt-12 flex flex-wrap items-center gap-4">
               {profile.email && (
