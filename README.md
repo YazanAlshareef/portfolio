@@ -38,6 +38,9 @@ npm run build
 | Y-A-Z-A-N crew | `src/components/Crew.tsx` |
 | About background (flowing ribbons) | `src/components/FlowBg.tsx` |
 | Crew and footer background (flying between worlds) | `src/components/WorldBg.tsx` |
+| University mouse project (4 stages, SVG art) | `src/components/MouseStages.tsx`, `MouseArt.tsx` |
+| Football strip in Hobbies | `src/components/FootballAnim.tsx` |
+| Photos and captions (location data removed) | `src/data/life.ts`, `public/life`, `public/mouse` |
 | Per-project colours | `src/data/palette.ts` |
 | Project list with hover previews | `src/components/ProjectIndex.tsx` |
 | Scroll animations, smooth scroll, magnetic buttons | `src/components/Motion.tsx` |

@@ -5,6 +5,8 @@ import Crew from "@/components/Crew";
 import FieldCanvas from "@/components/FieldCanvas";
 import Gallery from "@/components/Gallery";
 import HackerBackdrop from "@/components/HackerBackdrop";
+import MouseStages from "@/components/MouseStages";
+import FootballAnim from "@/components/FootballAnim";
 import Motion from "@/components/Motion";
 import FlowBg from "@/components/FlowBg";
 import NetworkBg from "@/components/NetworkBg";
@@ -21,6 +23,7 @@ import {
   projects,
   skills,
 } from "@/data/site";
+import { award, hobbies, volunteering } from "@/data/life";
 
 /** Wraps each letter in a masked span so the CSS can rise them in one by one. */
 function Letters({ text, offset = 0 }: { text: string; offset?: number }) {
@@ -70,6 +73,8 @@ export default function Home() {
     { label: "My Projects", href: "#work" },
     { label: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
+    { label: "Design", href: "#design" },
+    { label: "Life", href: "#life" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -373,20 +378,156 @@ export default function Home() {
                     <p className="mt-1 font-mono text-xs text-muted">{j.when}</p>
                   )}
                 </div>
-                <ul className="space-y-2">
-                  {j.facts.map((f) => (
-                    <li key={f} className="flex gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"
-                      />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <ul className="space-y-2">
+                    {j.facts.map((f) => (
+                      <li key={f} className="flex gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"
+                        />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {j.photos && (
+                    <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                      {j.photos.map((p) => (
+                        <li key={p.src}>
+                          <figure>
+                            <Image
+                              src={p.src}
+                              alt={p.alt}
+                              width={p.w}
+                              height={p.h}
+                              sizes="(min-width:1024px) 14vw, 45vw"
+                              className="aspect-[4/5] w-full rounded-lg object-cover"
+                            />
+                            <figcaption className="mt-1 text-xs text-muted">
+                              {p.caption}
+                            </figcaption>
+                          </figure>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </li>
             ))}
           </ol>
+        </section>
+
+        <section
+          aria-labelledby="design"
+          data-zone="net"
+          className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
+        >
+          <p className="font-mono text-xs tracking-widest text-muted uppercase">
+            University design project
+          </p>
+          <h2
+            id="design"
+            data-words
+            className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          >
+            <Words text="A mouse with a button for every finger" />
+          </h2>
+          <p className="mt-4 max-w-prose text-muted">
+            For a university course I designed a new tech product: an ergonomic
+            mouse shaped around the hand, with a button for each finger. These
+            are the stages, from my sketches to the finished model.
+          </p>
+          <div className="mt-8" data-fade>
+            <MouseStages />
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="life"
+          data-zone="net"
+          className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
+        >
+          <p className="font-mono text-xs tracking-widest text-muted uppercase">
+            Outside work
+          </p>
+          <h2
+            id="life"
+            data-words
+            className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          >
+            <Words text="Volunteering, football and good company" />
+          </h2>
+
+          <h3 className="mt-12 text-xl font-semibold">Volunteering</h3>
+          <ul className="mt-4 grid gap-5 md:grid-cols-2">
+            {volunteering.map((v) => (
+              <li
+                key={v.role + v.place}
+                data-fade
+                className="overflow-hidden rounded-2xl border border-line bg-black/20"
+              >
+                {v.photo && (
+                  <Image
+                    src={v.photo.src}
+                    alt={v.photo.alt}
+                    width={v.photo.w}
+                    height={v.photo.h}
+                    sizes="(min-width:768px) 45vw, 95vw"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                )}
+                <div className="p-4">
+                  <p className="font-semibold">
+                    {v.role}, {v.place}
+                  </p>
+                  {v.line && <p className="mt-1 text-muted">{v.line}</p>}
+                  {v.photo && v.photo.caption !== v.line && (
+                    <p className="mt-2 text-xs text-muted">{v.photo.caption}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-14 text-xl font-semibold">Hobbies and community</h3>
+          <div className="mt-4">
+            <FootballAnim />
+          </div>
+          <ul className="mt-5 grid gap-5 md:grid-cols-2">
+            {hobbies.map((h) => (
+              <li
+                key={h.title}
+                data-fade
+                className="overflow-hidden rounded-2xl border border-line bg-black/20"
+              >
+                <Image
+                  src={h.photo.src}
+                  alt={h.photo.alt}
+                  width={h.photo.w}
+                  height={h.photo.h}
+                  sizes="(min-width:768px) 45vw, 95vw"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <div className="p-4">
+                  <p className="font-semibold">{h.title}</p>
+                  <p className="mt-1 text-muted">{h.line}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <p
+            data-fade
+            className="mt-10 inline-block rounded-xl border border-line px-5 py-3"
+          >
+            <span className="font-mono text-xs tracking-widest text-muted uppercase">
+              Award
+            </span>
+            <br />
+            <span className="text-lg font-semibold">
+              {award.title}, {award.when}
+            </span>
+          </p>
         </section>
 
         <section

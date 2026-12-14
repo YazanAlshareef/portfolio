@@ -503,3 +503,37 @@ body {
 [data-scene="on"] .world {
   opacity: 0 !important;
 }
+
+/* Mouse project: the finger pads light up one after another. */
+@keyframes mouse-pad {
+  0%, 60%, 100% { filter: none; }
+  25% { filter: brightness(1.45) saturate(1.2); }
+}
+.mouse-pad { animation: mouse-pad 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mouse-pad { animation: none; }
+}
+
+/* Football strip */
+.football-anim .fb-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #cfd3d8 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+  offset-path: path("M60 84 Q 80 10 100 84 T 300 84 T 500 84 T 300 84 T 100 84");
+  offset-rotate: 0deg;
+  animation: fb-pass 6s linear infinite;
+}
+@keyframes fb-pass { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.football-anim .fb-player { animation: fb-bob 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.football-anim .fb-p1 { animation-delay: .3s; }
+.football-anim .fb-p2 { animation-delay: .6s; }
+@keyframes fb-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .football-anim .fb-ball { animation: none; offset-distance: 25%; }
+  .football-anim .fb-player { animation: none; }
+}

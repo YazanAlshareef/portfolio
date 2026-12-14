@@ -118,7 +118,7 @@ export default function NetworkBg() {
       }
       for (let k = pulses.length - 1; k >= 0; k--) {
         const p = pulses[k];
-        const age = now - p.t;
+        const age = Math.max(0, now - p.t);
         if (age > 1100) {
           pulses.splice(k, 1);
           continue;

@@ -1,4 +1,5 @@
 // Edit this file to update the site. Pages read everything from here.
+import { agencyPhotos, cafePhotos, type Photo } from "./life.ts";
 
 export const profile = {
   name: "Yazan Alshareef",
@@ -703,7 +704,7 @@ export type Job = {
   /** Leave out until confirmed. */
   when?: string;
   facts: string[];
-  photo?: { src: string; alt: string };
+  photos?: Photo[];
 };
 
 /** From the resume. Numbers marked "about" are my own estimates. Add `photo` once an approved, location-free photo exists. */
@@ -716,6 +717,7 @@ export const experience: Job[] = [
       "Set up and ran the POS system, entering menu items and prices, for a cafe making 150+ drinks a day",
       "Managed inventory, counted stock, ordered supplies and handled sales reports",
     ],
+    photos: cafePhotos,
   },
   {
     role: "Interpreter",
@@ -736,11 +738,12 @@ export const experience: Job[] = [
     ],
   },
   {
-    role: "Family business",
+    role: "Sales Assistant, later Sales Manager (family business)",
     org: "Honey and Health, Saudi Arabia",
     facts: [
       "Did a bit of everything: customers, stock, packing and point-of-sale",
-      "Kept customer records and reconciled cash",
+      "Set up packing and cleaning routines that cut packing time by 20%, and trained 20+ new staff on filling, cleaning and packing",
+      "Created a low-cost small box for tasting 12 types of honey that lifted sales by 20%, and kept customer records to follow up regular buyers",
     ],
   },
   {
@@ -751,6 +754,8 @@ export const experience: Job[] = [
       "Unloaded trucks and stocked aisles in a team of 3, about 200 to 400 cartons a shift, from 7am",
       "Sorted, scanned and loaded parcels against manifests at a freight depot, working to cut-off times",
       "Worked a school building site in full PPE every shift, including my own steel cap boots",
+      "Also: event hire (marquees), a convention centre (pump in, pump out and removals), kitchen hand and cleaner including aged care, and civil labouring",
     ],
+    photos: agencyPhotos,
   },
 ];
