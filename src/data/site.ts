@@ -160,10 +160,10 @@ const projectList: Project[] = [
     ],
     tagline: "Teachers grade, students track all 114 surahs",
     image: {
-      src: "/work/quran-tracker.webp",
-      alt: "Student dashboard of the Quran tracker in Arabic, showing pages left to memorise and the teacher's notes on each surah.",
-      width: 1440,
-      height: 900,
+      src: "/work/quran-six-v2.webp",
+      alt: "Six screens of the Quran memorization tracker with English captions: welcome, teacher class overview, one student's tasks and notes, the 114-surah grid, updating progress on a surah, and the student view. Demo data.",
+      width: 1800,
+      height: 994,
     },
     summary:
       "A bilingual web app for Quran teachers and students: teachers grade each surah and chat with students; students track all 114 surahs on a colour-coded grid. Includes dark mode and notifications.",
@@ -208,10 +208,10 @@ const projectList: Project[] = [
     theme: "pixels",
     tagline: "Object-oriented C++ game for a university course",
     image: {
-      src: "/work/pokemon-cpp.webp",
-      alt: "Welcome screen of the C++ battle game: seven original elemental characters in a row and a Continue button. Real screenshot, cropped.",
-      width: 1600,
-      height: 560,
+      src: "/work/pokemon-battle-v2.webp",
+      alt: "A Fire versus Fire battle in the C++ game: two original fire characters on a sunset lake, health bars, and Attack and Ultimate buttons. Real screenshot.",
+      width: 1400,
+      height: 1050,
     },
     built: [
       "Turn-based battle game with 12 elemental types built as C++ classes, including type effectiveness",
@@ -236,10 +236,10 @@ const projectList: Project[] = [
     tools: ["Excel", "Python", "pandas", "openpyxl", "SUMIFS", "pywin32"],
     tagline: "Messy sales data cleaned into a one-page dashboard",
     image: {
-      src: "/work/excel-dashboard.webp",
-      alt: "One-page Excel sales dashboard with KPI tiles, monthly revenue bars, top products and orders by month.",
+      src: "/work/excel-sales-v2.webp",
+      alt: "Sales operations dashboard drawn from the cleaned workbook data: six KPI tiles, net revenue by month, top 10 products, top countries outside the UK and orders by month. UCI Online Retail sample, 400 invoices. Not a screenshot of Excel.",
       width: 1600,
-      height: 1236,
+      height: 900,
     },
     summary:
       "A messy sales dataset cleaned step by step in a workbook with a cleaning log, summary tables and an interactive one-page dashboard. Built with an AI coding assistant and checked in Excel 365 only; not tested in LibreOffice or on Mac.",
@@ -442,10 +442,10 @@ const projectList: Project[] = [
     tools: ["JavaScript", "HTML", "CSS", "GitHub Actions", "Vercel"],
     tagline: "Searchable shortcuts, usable without a mouse",
     image: {
-      src: "/work/keyboard-cheatsheet.webp",
-      alt: "Keyboard cheatsheet page with a search box, app filters and a list of shortcuts.",
-      width: 1568,
-      height: 749,
+      src: "/work/keyboard-v2.webp",
+      alt: "Keyboard cheatsheet in dark mode: a search box with ctrl shift typed, app filters for Windows 11, VS Code, Excel and Chrome, and matching shortcuts.",
+      width: 1400,
+      height: 967,
     },
     summary:
       "A searchable page of Windows, VS Code, Excel and Chrome shortcuts you can use without a mouse.",
