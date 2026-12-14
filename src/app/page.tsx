@@ -10,6 +10,7 @@ import Outback from "@/components/Outback";
 import Nav from "@/components/Nav";
 import {
   about,
+  experience,
   learning,
   next,
   overview,
@@ -65,6 +66,7 @@ export default function Home() {
     { label: "About", href: "#about" },
     { label: "My Projects", href: "#work" },
     { label: "Skills", href: "#skills" },
+    { label: "Experience", href: "#experience" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -327,6 +329,48 @@ export default function Home() {
               have not built a project with them yet: {learning.join(", ")}.
             </p>
           </div>
+        </section>
+
+        <section
+          aria-labelledby="experience"
+          className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-6"
+        >
+          <p className="font-mono text-xs tracking-widest text-muted uppercase">
+            Experience
+          </p>
+          <h2
+            id="experience"
+            data-words
+            className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          >
+            <Words text="Work with numbers attached" />
+          </h2>
+          <ol className="mt-10 space-y-10">
+            {experience.map((j) => (
+              <li
+                key={j.role + j.org}
+                data-fade
+                className="grid gap-4 border-t border-line pt-5 md:grid-cols-[1fr_2fr]"
+              >
+                <div>
+                  <h3 className="text-xl font-semibold">{j.role}</h3>
+                  <p className="text-muted">{j.org}</p>
+                  <p className="mt-1 font-mono text-xs text-muted">{j.when}</p>
+                </div>
+                <ul className="space-y-2">
+                  {j.facts.map((f) => (
+                    <li key={f} className="flex gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"
+                      />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section

@@ -25,7 +25,8 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       const max = el.scrollWidth - el.clientWidth;
-      const canMove = e.deltaY > 0 ? el.scrollLeft < max - 1 : el.scrollLeft > 1;
+      const canMove =
+        e.deltaY > 0 ? el.scrollLeft < max - 1 : el.scrollLeft > 1;
       if (!canMove) return;
       e.preventDefault();
       e.stopPropagation(); // keeps the page's smooth scroll from also moving
@@ -67,8 +68,13 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
     const first = t?.firstElementChild as HTMLElement | null;
     if (!t || !first) return;
     const gap = parseFloat(getComputedStyle(t).columnGap || "0");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    t.scrollBy({ left: dir * (first.offsetWidth + gap), behavior: reduced ? "auto" : "smooth" });
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    t.scrollBy({
+      left: dir * (first.offsetWidth + gap),
+      behavior: reduced ? "auto" : "smooth",
+    });
   };
 
   const onScroll = () => {
@@ -78,7 +84,9 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
     const progress = max > 0 ? t.scrollLeft / max : 0;
     if (bar.current) bar.current.style.transform = `scaleX(${progress})`;
     if (counter.current) {
-      counter.current.textContent = String(Math.round(progress * (slides.length - 1)) + 1).padStart(2, "0");
+      counter.current.textContent = String(
+        Math.round(progress * (slides.length - 1)) + 1,
+      ).padStart(2, "0");
     }
   };
 
@@ -86,10 +94,18 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
     <section aria-labelledby="work" className="w-full py-28">
       <div className="mx-auto mb-10 flex w-full max-w-6xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6">
         <div>
-          <p className="font-mono text-xs tracking-widest text-muted uppercase">Work</p>
-          <h2 id="work" data-words className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">
+          <p className="font-mono text-xs tracking-widest text-muted uppercase">
+            Work
+          </p>
+          <h2
+            id="work"
+            data-words
+            className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl"
+          >
             <span className="w">My </span>
-            <span className="w font-serif font-normal italic text-accent">Projects</span>
+            <span className="w font-serif font-normal italic text-accent">
+              Projects
+            </span>
           </h2>
         </div>
         <div className="flex items-center gap-4">
@@ -99,10 +115,20 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
             </span>{" "}
             / {String(slides.length).padStart(2, "0")}
           </p>
-          <button type="button" className="btn !p-3" aria-label="Previous project" onClick={() => go(-1)}>
+          <button
+            type="button"
+            className="btn !p-3"
+            aria-label="Previous project"
+            onClick={() => go(-1)}
+          >
             <Arrow className="rotate-180" />
           </button>
-          <button type="button" className="btn !p-3" aria-label="Next project" onClick={() => go(1)}>
+          <button
+            type="button"
+            className="btn !p-3"
+            aria-label="Next project"
+            onClick={() => go(1)}
+          >
             <Arrow />
           </button>
         </div>
@@ -156,16 +182,23 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
 
             <div className="grid gap-6 md:grid-cols-[1fr_1fr]">
               <div>
-                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h3>
+                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                  {p.title}
+                </h3>
                 <p className="mt-3 text-muted text-pretty">{p.summary}</p>
               </div>
               {p.built && (
                 <div>
-                  <p className="font-mono text-xs tracking-widest text-muted uppercase">What I built</p>
+                  <p className="font-mono text-xs tracking-widest text-muted uppercase">
+                    What I built
+                  </p>
                   <ul className="mt-2 space-y-2 text-sm leading-relaxed">
                     {p.built.map((b) => (
                       <li key={b} className="flex gap-2">
-                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                        />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -176,7 +209,10 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
 
             <ul aria-label="Tools used" className="flex flex-wrap gap-1.5">
               {(p.tools ?? p.stack).map((t) => (
-                <li key={t} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px]">
+                <li
+                  key={t}
+                  className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px]"
+                >
                   {t}
                 </li>
               ))}
@@ -184,12 +220,27 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
 
             <div className="mt-auto flex flex-wrap gap-2">
               {p.demo && (
-                <a href={p.demo} className="btn btn-accent text-sm" target="_blank" rel="noreferrer">
+                <a
+                  href={p.demo}
+                  className="btn btn-accent text-sm"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Live demo <Arrow className="-rotate-45" />
                 </a>
               )}
+              {p.privateCode && !p.repo && (
+                <span className="font-mono text-xs text-muted">
+                  University work, code is not public.
+                </span>
+              )}
               {p.repo && (
-                <a href={p.repo} className="btn text-sm" target="_blank" rel="noreferrer">
+                <a
+                  href={p.repo}
+                  className="btn text-sm"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   View code on GitHub
                 </a>
               )}
@@ -205,16 +256,48 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
 }
 
 /** Original line art used when a project has no real screenshot. Labelled as an illustration on the card. */
-function Cover({ kind, title }: { kind: "web" | "ml" | "device" | "game"; title: string }) {
+function Cover({
+  kind,
+  title,
+}: {
+  kind: "web" | "ml" | "device" | "game";
+  title: string;
+}) {
   return (
-    <svg viewBox="0 0 800 500" role="img" aria-label={`Illustration for ${title}`} className="absolute inset-0 size-full">
+    <svg
+      viewBox="0 0 800 500"
+      role="img"
+      aria-label={`Illustration for ${title}`}
+      className="absolute inset-0 size-full"
+    >
       <defs>
-        <pattern id={`g-${kind}`} width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M40 0H0V40" fill="none" stroke="currentColor" strokeOpacity=".08" />
+        <pattern
+          id={`g-${kind}`}
+          width="40"
+          height="40"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M40 0H0V40"
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity=".08"
+          />
         </pattern>
       </defs>
-      <rect width="800" height="500" fill={`url(#g-${kind})`} className="text-foreground" />
-      <g fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <rect
+        width="800"
+        height="500"
+        fill={`url(#g-${kind})`}
+        className="text-foreground"
+      />
+      <g
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         {kind === "web" && (
           <>
             <rect x="170" y="110" width="460" height="280" rx="16" />
@@ -230,12 +313,28 @@ function Cover({ kind, title }: { kind: "web" | "ml" | "device" | "game"; title:
         {kind === "ml" && (
           <>
             <path d="M150 360h500M150 360V120" />
-            {[[220, 300], [270, 260], [310, 290], [360, 220], [420, 240], [470, 170], [520, 200], [580, 140]].map(([x, y]) => (
+            {[
+              [220, 300],
+              [270, 260],
+              [310, 290],
+              [360, 220],
+              [420, 240],
+              [470, 170],
+              [520, 200],
+              [580, 140],
+            ].map(([x, y]) => (
               <circle key={x} cx={x} cy={y} r="7" fill="var(--accent)" />
             ))}
-            <path d="M200 320L600 130" strokeDasharray="8 10" stroke="var(--clean)" />
+            <path
+              d="M200 320L600 130"
+              strokeDasharray="8 10"
+              stroke="var(--clean)"
+            />
             <circle cx="640" cy="110" r="34" stroke="var(--dirty)" />
-            <path d="M640 60v-14M640 174v14M590 110h-14M704 110h14" stroke="var(--dirty)" />
+            <path
+              d="M640 60v-14M640 174v14M590 110h-14M704 110h14"
+              stroke="var(--dirty)"
+            />
           </>
         )}
         {kind === "device" && (
@@ -243,9 +342,18 @@ function Cover({ kind, title }: { kind: "web" | "ml" | "device" | "game"; title:
             <rect x="260" y="150" width="280" height="200" rx="20" />
             <circle cx="400" cy="250" r="62" />
             {[0, 60, 120, 180, 240, 300].map((a) => (
-              <path key={a} d="M400 250 L400 198" transform={`rotate(${a} 400 250)`} stroke="var(--clean)" />
+              <path
+                key={a}
+                d="M400 250 L400 198"
+                transform={`rotate(${a} 400 250)`}
+                stroke="var(--clean)"
+              />
             ))}
-            <path d="M120 230q40-30 80 0t80 0M520 230q40-30 80 0t80 0M120 290q40-30 80 0t80 0M520 290q40-30 80 0t80 0" stroke="var(--dirty)" strokeOpacity=".8" />
+            <path
+              d="M120 230q40-30 80 0t80 0M520 230q40-30 80 0t80 0M120 290q40-30 80 0t80 0M520 290q40-30 80 0t80 0"
+              stroke="var(--dirty)"
+              strokeOpacity=".8"
+            />
           </>
         )}
         {kind === "game" && (

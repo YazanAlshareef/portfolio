@@ -45,6 +45,8 @@ export type Project = {
   tools?: string[];
   /** Original illustration used when there is no real screenshot. Always labelled as an illustration. */
   cover?: "web" | "ml" | "device" | "game";
+  /** Set when the code is university work and not public, so there is no repo link. */
+  privateCode?: boolean;
 };
 
 export const projects: Project[] = [
@@ -287,11 +289,18 @@ export const projects: Project[] = [
   {
     title: "BlindSpot",
     tagline: "Does solar glare make intersection crashes worse?",
-    summary: "A machine learning study of solar glare and intersection crash severity, built for a university ML course.",
-    stack: ["scikit-learn", "Machine learning"],
-    tools: ["scikit-learn", "Machine learning"],
+    summary:
+      "A university machine learning study of whether sun glare changes how severe an intersection crash is, using South Australian crash data. The honest result: glare added no meaningful predictive gain.",
+    built: [
+      "Cleaned 36,731 rain-free South Australian intersection crashes from 2018 to 2024 and fixed a deduplication problem across overlapping extracts",
+      "Built a glare feature from sun position (pvlib) and each driver's heading, and compared 7 models with and without it",
+      "Result: PR AUC change of +0.0003 (95% interval -0.0011 to +0.0019), so no meaningful gain; a crash-type claim was retracted after checking",
+    ],
+    tools: ["Python", "scikit-learn", "pandas", "pvlib", "Jupyter"],
+    image: { src: "/work/blindspot.webp", alt: "Bar chart of the share of crashes with a killed or seriously injured person by sun condition: 5.92% at night, 3.91% in high sun, 3.57% in low sun with misaligned heading and 4.66% in low sun with aligned heading.", width: 1280, height: 600 },
+    stack: ["Python", "scikit-learn", "pandas"],
     status: "done",
-    cover: "ml",
+    privateCode: true,
   },
   {
     title: "VentGuard",
@@ -334,4 +343,58 @@ export const overview: { ability: string; value: string }[] = [
   { ability: "AI that cites and checks itself", value: "AI features that refuse when unsure, are scored on test questions, and send doubtful results to a person." },
   { ability: "Working software, not slides", value: "Live demos, public code, tests and CI, so a reviewer can verify what I say." },
   { ability: "Finance and fintech problems", value: "Budgeting, invoices and sales data are the kind of work banks and finance teams run on." },
+];
+
+export type Job = { role: string; org: string; when: string; facts: string[]; photo?: { src: string; alt: string } };
+
+/** From the resume. Numbers marked "about" are my own estimates. Add `photo` once an approved, location-free photo exists. */
+export const experience: Job[] = [
+  {
+    role: "Barista and Sales Assistant",
+    org: "The Orient Cafe",
+    when: "Jun 2025 to Dec 2025",
+    facts: [
+      "Cut cafe costs by 18% through less waste and portion control",
+      "Improved service speed by 25% and profit margin by 22% with a work system, stronger hires and a clearer work area",
+      "Made 150+ drinks a day and ran POS setup, menu entries, reports and stock orders",
+    ],
+  },
+  {
+    role: "Interpreter",
+    org: "TheBigWord",
+    when: "Jun 2023 to Jan 2024",
+    facts: [
+      "Interpreted English to Arabic live across 60+ training sessions with zero complaints",
+      "Supported 1000+ students through practice tests, work associated with a 24% improvement in test scores",
+    ],
+  },
+  {
+    role: "Sales Assistant",
+    org: "Jarir Bookstore, Saudi Arabia",
+    when: "Feb 2022 to Jan 2023",
+    facts: [
+      "Exceeded sales targets by 16% while serving 200+ customers a day",
+      "Managed stock across 2,000+ products: checked deliveries against paperwork, ran stocktakes, restocked shelves",
+    ],
+  },
+  {
+    role: "Sales Assistant",
+    org: "Honey and Health (family business), Saudi Arabia",
+    when: "Jan 2019 to Jan 2022",
+    facts: [
+      "Cut packing time by 20% with new packing and cleaning routines",
+      "Designed a low-cost box for tasting 12 honeys, which lifted sales by 20%",
+      "Helped train 20+ new staff; kept customer records and reconciled cash daily, with a 92% customer return rate",
+    ],
+  },
+  {
+    role: "Casual agency and site work",
+    org: "Adelaide, South Australia",
+    when: "Aug 2026 to present",
+    facts: [
+      "Unloaded trucks and stocked aisles in a team of 3, about 200 to 400 cartons a shift, from 7am",
+      "Sorted, scanned and loaded parcels against manifests at a freight depot, working to cut-off times",
+      "Worked a school building site in full PPE every shift, including my own steel cap boots",
+    ],
+  },
 ];

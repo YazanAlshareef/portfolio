@@ -47,7 +47,7 @@ test("every slideshow project says what was built and which tools were used", ()
     if (!p.image) continue;
     assert.ok(p.built && p.built.length >= 2, `needs built points: ${p.title}`);
     assert.ok(p.tools && p.tools.length >= 3, `needs tools: ${p.title}`);
-    assert.ok(p.demo || p.repo, `needs a demo or repo link: ${p.title}`);
+    assert.ok(p.demo || p.repo || p.privateCode, `needs a demo or repo link: ${p.title}`);
   }
 });
 
