@@ -32,3 +32,12 @@ test("demo and profile links are absolute https URLs", () => {
     assert.equal(parsed.protocol, "https:", u);
   }
 });
+
+test("every project screenshot exists in public/ and has alt text", async () => {
+  const fs = await import("node:fs");
+  for (const p of all) {
+    if (!p.image) continue;
+    assert.ok(fs.existsSync(new URL(`../public${p.image.src}`, import.meta.url)), `missing ${p.image.src}`);
+    assert.ok(p.image.alt.trim().length > 20, `short alt: ${p.title}`);
+  }
+});

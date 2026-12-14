@@ -32,6 +32,10 @@ export type Project = {
   status: "live" | "building" | "done" | "planned";
   repo?: string;
   demo?: string;
+  /** Screenshot in public/work, shown in the gallery and on hover in the index. */
+  image?: { src: string; alt: string; width: number; height: number };
+  /** One short line for the gallery slide. */
+  tagline?: string;
 };
 
 export const projects: Project[] = [
@@ -44,6 +48,8 @@ export const projects: Project[] = [
   },
   {
     title: "FinWise",
+    tagline: "Budgeting tool built to be embedded by banks",
+    image: { src: "/work/finwise.webp", alt: "FinWise landing page in dark mode, with a currency switcher and the call to action to open the advisor portal.", width: 1440, height: 900 },
     summary:
       "A smart budgeting tool that banks and finance platforms could embed for their own customers. It started as a hackathon idea and I'm developing it further.",
     stack: ["Budgeting tool", "Embeddable widget"],
@@ -51,6 +57,8 @@ export const projects: Project[] = [
   },
   {
     title: "Quran Memorization Tracker",
+    tagline: "Teachers grade, students track all 114 surahs",
+    image: { src: "/work/quran-tracker.webp", alt: "Student dashboard of the Quran tracker in Arabic, showing pages left to memorise and the teacher's notes on each surah.", width: 1440, height: 900 },
     summary:
       "A bilingual web app for Quran teachers and students: teachers grade each surah and chat with students; students track all 114 surahs on a colour-coded grid. Includes dark mode and notifications.",
     stack: ["TypeScript", "Vite", "Node server"],
@@ -59,6 +67,8 @@ export const projects: Project[] = [
   },
   {
     title: "Keys of Dunya",
+    tagline: "Arabic texts with translations and notes",
+    image: { src: "/work/keys-of-dunya.webp", alt: "Keys of Dunya page in Arabic with category filters and cards of hadith text with explanations.", width: 1440, height: 900 },
     summary:
       "A website of Arabic content with translations, tooltips and explanations. I wrote Python scripts to fix Arabic encoding and translations across the data.",
     stack: ["TypeScript", "Vite", "Python"],
@@ -74,6 +84,8 @@ export const projects: Project[] = [
   },
   {
     title: "Excel Sales Dashboard",
+    tagline: "Messy sales data cleaned into a one-page dashboard",
+    image: { src: "/work/excel-dashboard.webp", alt: "One-page Excel sales dashboard with KPI tiles, monthly revenue bars, top products and orders by month.", width: 1600, height: 1236 },
     summary:
       "A messy sales dataset cleaned step by step in a workbook with a cleaning log, summary tables and an interactive one-page dashboard. Built with an AI coding assistant and checked in Excel 365 only; not tested in LibreOffice or on Mac.",
     stack: ["Excel","Python","openpyxl"],
@@ -98,6 +110,8 @@ export const projects: Project[] = [
   },
   {
     title: "Handbook RAG Chatbot",
+    tagline: "Answers with citations, refuses when it cannot",
+    image: { src: "/work/handbook-rag.webp", alt: "Ask the Handbook page answering a password question with numbered citations to the handbook passages.", width: 900, height: 760 },
     summary:
       "Answers questions over openly licensed handbook pages, cites the source for each answer, and refuses when the documents do not cover the question.",
     stack: ["Next.js","TypeScript","Gemini API"],
@@ -107,6 +121,8 @@ export const projects: Project[] = [
   },
   {
     title: "RAG Eval Harness",
+    tagline: "Scores a RAG chatbot across two configurations",
+    image: { src: "/work/rag-eval.webp", alt: "Bar chart comparing two retrieval settings on retrieval hit, rubric, citation and refusal accuracy, labelled as fixture data.", width: 900, height: 500 },
     summary:
       "Scores the RAG chatbot on retrieval, answers, citations and refusals across two configurations. Offline replay works; results shown are fixtures, not a live run.",
     stack: ["TypeScript","Node","LLM evaluation"],
@@ -139,6 +155,8 @@ export const projects: Project[] = [
   },
   {
     title: "Job Fit Extension",
+    tagline: "Alt+Shift+F on a job page for a fit score",
+    image: { src: "/work/job-fit.webp", alt: "Chrome extension panel over a fictional job post, showing a 5 out of 10 fit score with matched skills and gaps.", width: 1084, height: 705 },
     summary:
       "A Chrome extension: press Alt+Shift+F on a job page to get a 0-10 fit score, matched skills and gaps. Tested in mock mode; the live Gemini call is untested.",
     stack: ["JavaScript","Chrome extension","Gemini API"],
@@ -147,6 +165,8 @@ export const projects: Project[] = [
   },
   {
     title: "Keyboard Cheatsheet",
+    tagline: "Searchable shortcuts, usable without a mouse",
+    image: { src: "/work/keyboard-cheatsheet.webp", alt: "Keyboard cheatsheet page with a search box, app filters and a list of shortcuts.", width: 1568, height: 749 },
     summary:
       "A searchable page of Windows, VS Code, Excel and Chrome shortcuts you can use without a mouse.",
     stack: ["JavaScript","HTML","CSS"],
