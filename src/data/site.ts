@@ -94,7 +94,7 @@ const projectList: Project[] = [
       "LLM APIs",
     ],
     repo: "https://github.com/YazanAlshareef/bridgeknowledge",
-    demo: "https://bridgeknowledge-five.vercel.app",
+    demo: "https://bridgeknowledge-nine.vercel.app",
     tagline: "School listings and applications, with an AI assistant",
     built: [
       "Full-stack web app, built from scratch",

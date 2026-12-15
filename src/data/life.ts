@@ -88,6 +88,13 @@ const M = (n: number, w: number, h: number, caption: string, alt: string): Photo
   caption,
   alt,
 });
+const R4 = (name: string, w: number, h: number, caption: string, alt: string): Photo => ({
+  src: `/mouse/${name}-v4.webp`,
+  w,
+  h,
+  caption,
+  alt,
+});
 const R = (name: string, w: number, h: number, caption: string, alt: string): Photo => ({
   src: `/mouse/${name}-v3.webp`,
   w,
@@ -169,7 +176,7 @@ export const mouseStages: {
     title: "4. Final model",
     heading: "The painted model and a 3D rebuild",
     blurb:
-      "The painted final model has a grey dome on a black base, red button pads, a yellow scroll wheel and a blue thumb stick. Below it is a 3D model of the right-hand version, rebuilt from my sketches and photos, on a plain orange mat. Drag to turn it, pick a side, or show a hand on it.",
+      "The painted final model has a grey dome on a black base, red button pads, a yellow scroll wheel and a blue thumb stick. Below it is a 3D model of the right-hand version, rebuilt from my sketches and photos, on a plain orange mat. Drag the live model to turn it, pick a side, or show a hand on it. The still renders were made in Blender.",
     photos: [
       M(17, 1200, 1650, "My painted model from above", "Painted final model from above: grey dome, black base, red pads, blue thumb stick and yellow scroll wheel."),
       M(21, 1200, 505, "My painted model from the side", "Side view of the painted model with the blue stick cup."),
@@ -180,8 +187,8 @@ export const mouseStages: {
 ];
 
 export const finalStills: Photo[] = [
-  R("final-hero", 1400, 875, "With a hand on it", "3D render of the right-hand mouse on an orange mat with a right hand resting on the finger channels and the thumb on the blue stick."),
-  R("final-top", 1000, 1200, "From above, with a hand", "3D render from above of a right hand on the mouse."),
-  R("final-side", 1400, 800, "From the side", "3D render of the mouse from the thumb side."),
+  R4("final-hero", 1400, 875, "With a hand on it", "3D render of the right-hand mouse on an orange mat with a right hand resting on the finger channels and the thumb on the blue stick."),
+  R4("final-top", 1000, 970, "From above, with a hand", "3D render from above of a right hand on the mouse."),
+  R4("final-side", 1400, 800, "From the side", "3D render of the mouse from the thumb side."),
 ];
-export const modelTop = R("model-top", 1000, 1200, "The 3D model from above", "3D render from above of the mouse on the orange mat.");
+export const modelTop = R4("model-top", 1000, 860, "The 3D model from above", "3D render from above of the mouse on the orange mat.");
