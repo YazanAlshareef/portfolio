@@ -435,10 +435,11 @@ export default function Home() {
           <p className="mt-4 max-w-prose text-muted">
             For a university course I designed a new tech product: a mouse built
             around the whole hand, shaped like a game controller grip. Each
-            finger rests in its own channel with buttons at the fingertip, the
-            thumb has a stick like the ones on a PlayStation controller, and the
-            pinky has a scroll wheel. Here is how it went from sketches to a
-            clay model to the painted final model.
+            finger rests in its own channel with three buttons at the fingertip
+            (left, right and below), the thumb has a stick like the ones on a
+            PlayStation controller, and the index finger has a scroll wheel.
+            Here is how it went from sketches to a clay model to the painted
+            final model.
           </p>
           <div className="mt-8" data-fade>
             <MouseStages />

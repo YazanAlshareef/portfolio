@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { drawingViews, finalStills, modelTop, mouseStages, sketchViews, type Photo } from "@/data/life";
+import { clayViews, drawingViews, finalStills, modelTop, mouseStages, sketchViews, type Photo } from "@/data/life";
 
 // The 3D library is only fetched when the final stage opens and scrolls into view.
 const Viewer = dynamic(() => import("@/components/mouse3d/Viewer"), {
@@ -75,6 +75,7 @@ export default function MouseStages() {
         <div className="mt-6">
           {s.key === "sketch" && <Gallery views={sketchViews} label="Sketch views" />}
           {s.key === "drawing" && <Gallery views={drawingViews} label="Drawing views" />}
+          {s.key === "mvp" && <Gallery views={clayViews} label="Digital clay model views" />}
           {s.key === "final" && (
             <>
               <Viewer />

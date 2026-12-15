@@ -31,24 +31,24 @@ const TARGET = new THREE.Vector3(0, 2.4, 0.5);
 export function createScene(canvas: HTMLCanvasElement, o: SceneOptions): Scene3D {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: o.bg == null, preserveDrawingBuffer: !!o.preserve });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = o.style === "realistic";
+  renderer.shadowMap.enabled = (o.style === "realistic" || o.style === "clay");
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = o.style === "realistic" ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+  renderer.toneMapping = (o.style === "realistic" || o.style === "clay") ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
   renderer.toneMappingExposure = 0.85;
   renderer.setClearColor(o.bg ?? 0x000000, o.bg == null ? 0 : 1);
 
   const scene = new THREE.Scene();
   let pmrem: THREE.PMREMGenerator | null = null;
-  if (o.style === "realistic") {
+  if ((o.style === "realistic" || o.style === "clay")) {
     pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.3;
   }
-  const hemi = new THREE.HemisphereLight(0xfff1e0, 0x3a2a22, o.style === "realistic" ? 0.3 : 1.0);
+  const hemi = new THREE.HemisphereLight(0xfff1e0, 0x3a2a22, (o.style === "realistic" || o.style === "clay") ? 0.3 : 1.0);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff0dd, o.style === "realistic" ? 1.7 : 1.8);
+  const sun = new THREE.DirectionalLight(0xfff0dd, (o.style === "realistic" || o.style === "clay") ? 1.7 : 1.8);
   sun.position.set(-14, 30, -16);
-  sun.castShadow = o.style === "realistic";
+  sun.castShadow = (o.style === "realistic" || o.style === "clay");
   sun.shadow.mapSize.set(2048, 2048);
   const c = sun.shadow.camera;
   c.left = -26; c.right = 26; c.top = 24; c.bottom = -24; c.near = 5; c.far = 90;

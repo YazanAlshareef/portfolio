@@ -2,13 +2,13 @@ import * as THREE from "three";
 
 /**
  * A 3D rebuild of my university mouse project, made from my sketches, my
- * clay model and my painted model. Left-hand version: thumb stick on the right,
- * three red button pads for the index, middle and ring fingers, and a yellow
- * scroll wheel for the pinky. Proportions are approximate, not measured.
+ * clay model and my painted model. Right-hand version (mirrored from the left-hand
+ * prototype): thumb stick on the left, a red button pad under each fingertip with
+ * three buttons (left, right and below), and a yellow scroll wheel for the index finger. Proportions are approximate, not measured.
  *
  * Axes: +x right, +y up, -z toward the fingertips.
  */
-export type Style = "realistic" | "toon" | "sketch";
+export type Style = "realistic" | "toon" | "sketch" | "clay";
 
 const sstep = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -18,6 +18,8 @@ const sstep = (a: number, b: number, x: number) => {
 const CHANNELS = [-3.7, -1.25, 1.2, 3.65];
 const HALF = [0.72, 0.84, 0.84, 0.84];
 const BASE = 0.5;
+const WHEEL_Z = -4.6;
+const WHEEL_LIFT = 0.7;
 
 /** Height of the finger platform, with one trough per finger. */
 export function platformY(x: number, z: number) {
@@ -99,6 +101,14 @@ function materials(style: Style): Mats {
     m.sleeve = new THREE.MeshStandardMaterial({ color: col.sleeve, roughness: 0.95 });
     return m;
   }
+  if (style === "clay") {
+    const crumb = noiseTexture("#808080", "#000", 256, 3);
+    crumb.repeat.set(5, 5);
+    const c = new THREE.MeshStandardMaterial({ color: 0xcfb894, roughness: 0.93, bumpMap: crumb, bumpScale: 1.4 });
+    (Object.keys(col) as (keyof Mats)[]).forEach((k) => (m[k] = c));
+    m.orange = new THREE.MeshStandardMaterial({ color: 0xe9e7e2, roughness: 0.95 });
+    return m;
+  }
   const g = toonGradient(style === "sketch" ? [135, 200, 242] : [90, 170, 235]);
   const T = (c: number) => new THREE.MeshToonMaterial({ color: c, gradientMap: g });
   if (style === "sketch") {
@@ -108,6 +118,21 @@ function materials(style: Style): Mats {
   }
   (Object.keys(col) as (keyof Mats)[]).forEach((k) => (m[k] = T(col[k])));
   return m;
+}
+
+/** Hand-pressed look for the clay model: small soft lumps along the normals. */
+function lumpy(g: THREE.BufferGeometry) {
+  const pos = g.attributes.position as THREE.BufferAttribute | undefined;
+  if (!pos || pos.count < 1500 || g.userData.lumpy) return;
+  g.userData.lumpy = true;
+  g.computeVertexNormals();
+  const nor = g.attributes.normal as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const d = 0.03 * Math.sin(x * 1.3 + z * 0.7) * Math.sin(z * 1.1 - y * 0.9) + 0.02 * Math.sin(x * 3.1 + y * 2.3 + z * 2.7);
+    pos.setXYZ(i, x + nor.getX(i) * d, y + nor.getY(i) * d, z + nor.getZ(i) * d);
+  }
+  g.computeVertexNormals();
 }
 
 function outline(mesh: THREE.Mesh, thickness: number, color: number) {
@@ -192,18 +217,19 @@ function baseShape() {
 export function buildMouse(style: Style, withHand: boolean, showPad = true) {
   const M = materials(style);
   const root = new THREE.Group();
-  const lines = style !== "realistic";
+  const lines = style !== "realistic" && style !== "clay";
   const edge = style === "sketch" ? 0x1f1e1c : 0x0d0d0f;
   const add = (mesh: THREE.Mesh, parent: THREE.Object3D, o0 = 0.035) => {
     const o = style === "sketch" ? o0 * 1.7 : o0;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
+    if (style === "clay") lumpy(mesh.geometry);
     parent.add(mesh);
     if (lines) outline(mesh, o, edge);
     return mesh;
   };
 
-  // Orange pad (the concept board): a thick dark edge, orange top, raised green shapes.
+  // The mat under the mouse is just a colour: a flat rounded orange slab.
   const pad = new THREE.Group();
   const padShape = new THREE.Shape();
   const W = 19, D = 15, R = 1.6;
@@ -212,29 +238,15 @@ export function buildMouse(style: Style, withHand: boolean, showPad = true) {
   padShape.lineTo(W, D - R); padShape.quadraticCurveTo(W, D, W - R, D);
   padShape.lineTo(-W + R, D); padShape.quadraticCurveTo(-W, D, -W, D - R);
   padShape.lineTo(-W, -D + R); padShape.quadraticCurveTo(-W, -D, -W + R, -D);
-  const slab = new THREE.Mesh(new THREE.ExtrudeGeometry(padShape, { depth: 0.9, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 2 }), M.black);
-  slab.rotation.x = Math.PI / 2; slab.position.y = -0.1;
-  add(slab, pad, 0.05);
-  const top = new THREE.Mesh(new THREE.ExtrudeGeometry(padShape, { depth: 0.12, bevelEnabled: false }), M.orange);
-  top.rotation.x = Math.PI / 2; top.position.y = 0.02; top.scale.set(0.985, 0.985, 1);
-  add(top, pad, 0.02);
-  const green = (shape: THREE.Shape, x: number, z: number, rot = 0, s = 1) => {
-    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.12, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.04, bevelSegments: 2 }), M.green);
-    m.rotation.x = Math.PI / 2; m.rotation.z = rot; m.position.set(x, 0.17, z); m.scale.setScalar(s);
-    add(m, pad, 0.015);
-  };
-  const tri = new THREE.Shape(); tri.moveTo(0, -1.3); tri.lineTo(1.2, 1); tri.lineTo(-1.2, 1); tri.closePath();
-  const blob = new THREE.Shape(); blob.absellipse(0, 0, 1.0, 0.7, 0, Math.PI * 2, false, 0);
-  const drip = new THREE.Shape(); drip.moveTo(-0.5, -0.4); drip.quadraticCurveTo(0, -1.8, 0.5, -0.4); drip.quadraticCurveTo(0.6, 0.6, 0, 0.8); drip.quadraticCurveTo(-0.6, 0.6, -0.5, -0.4);
-  green(tri, 12.5, -9, 0.4, 1.4); green(tri, -12, -7, 2.8, 1.2); green(tri, 14, 5, 1.3, 1.1);
-  green(blob, -13.5, 6, 0.5, 1.6); green(blob, 9, 9, 1.2, 1.1); green(drip, -9.5, -10.5, 0.4, 1.5);
-  green(drip, 11, -1.5, 3.2, 1.3); green(tri, -10, 11, 0.2, 0.9); green(blob, -15.5, -2, 0, 1.0);
+  const slab = new THREE.Mesh(new THREE.ExtrudeGeometry(padShape, { depth: 0.5, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelSegments: 3 }), M.orange);
+  slab.rotation.x = Math.PI / 2; slab.position.y = 0.02;
+  add(slab, pad, 0.04);
   if (showPad) root.add(pad);
 
   // Mouse
   const mouse = new THREE.Group();
-  const baseMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(baseShape(), { depth: BASE, bevelEnabled: false }), M.black);
-  baseMesh.rotation.x = Math.PI / 2; baseMesh.position.y = BASE;
+  const baseMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(baseShape(), { depth: BASE - 0.12, bevelEnabled: true, bevelSize: 0.16, bevelThickness: 0.12, bevelSegments: 4, curveSegments: 4 }), M.black);
+  baseMesh.rotation.x = Math.PI / 2; baseMesh.position.y = BASE - 0.13;
   add(baseMesh, mouse, 0.05);
 
   const dome = new THREE.Mesh(domeGeometry(), M.gray);
@@ -245,24 +257,25 @@ export function buildMouse(style: Style, withHand: boolean, showPad = true) {
   );
   add(plat, mouse, 0.03);
 
-  // Red pads with three buttons each, in the index, middle and ring channels.
-  const padGeo = new THREE.BoxGeometry(1.7, 0.16, 2.7);
-  const capGeo = new THREE.BoxGeometry(1.4, 0.2, 0.62);
-  for (let i = 1; i < 4; i++) {
+  // A red pad under every fingertip. Each has three buttons: left, right and below.
+  const padGeo = new THREE.BoxGeometry(1.7, 0.16, 2.9);
+  const capSide = new THREE.BoxGeometry(0.5, 0.22, 0.95);
+  const capDown = new THREE.BoxGeometry(1.2, 0.22, 0.5);
+  for (let i = 0; i < 4; i++) {
     const x = CHANNELS[i];
     const zc = -8.1;
     const y = platformY(x, zc);
     const p = new THREE.Mesh(padGeo, M.red);
     p.position.set(x, y + 0.02, zc);
     add(p, mouse, 0.02);
-    for (let k = 0; k < 3; k++) {
-      const c = new THREE.Mesh(capGeo, M.redCap);
-      c.position.set(x, y + 0.14, zc - 0.92 + k * 0.92);
+    ([[-0.5, -0.45, capSide], [0.5, -0.45, capSide], [0, 0.78, capDown]] as const).forEach(([dx, dz, g]) => {
+      const c = new THREE.Mesh(g, M.redCap);
+      c.position.set(x + dx, y + 0.15, zc + dz);
       add(c, mouse, 0.015);
-    }
+    });
   }
 
-  // Yellow ridged scroll wheel for the pinky.
+  // Yellow ridged scroll wheel for the index finger (the channel beside the thumb), set a little higher.
   const wheel = new THREE.Group();
   const wc = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.9, 40), M.yellow);
   wc.rotation.z = Math.PI / 2;
@@ -276,11 +289,13 @@ export function buildMouse(style: Style, withHand: boolean, showPad = true) {
     r.castShadow = true;
     wheel.add(r);
   }
-  const wz = -5.0;
-  wheel.position.set(CHANNELS[0], platformY(CHANNELS[0], wz) + 0.3, wz);
+  const wz = WHEEL_Z;
+  const wx = CHANNELS[3];
+  const wy = platformY(wx, wz) + WHEEL_LIFT;
+  wheel.position.set(wx, wy, wz);
   mouse.add(wheel);
-  const housing = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3, 2.3), M.dark);
-  housing.position.set(CHANNELS[0], platformY(CHANNELS[0], wz) + 0.05, wz);
+  const housing = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3 + WHEEL_LIFT * 0.9, 2.3), M.dark);
+  housing.position.set(wx, wy - 0.25, wz);
   add(housing, mouse, 0.02);
   wheel.userData.spin = true;
   mouse.userData.wheel = wheel;
@@ -304,7 +319,7 @@ export function buildMouse(style: Style, withHand: boolean, showPad = true) {
     stick.add(rib);
   }
   stick.rotation.z = -Math.PI / 2 + 0.2;
-  stick.position.set(3.7, 3.0, 0.6);
+  stick.position.set(3.45, 2.2, 0.6);
   mouse.add(stick);
 
   // Small round button near the thumb.
@@ -317,9 +332,12 @@ export function buildMouse(style: Style, withHand: boolean, showPad = true) {
   disc.position.copy(ring.position);
   add(disc, mouse, 0.015);
 
-  root.add(mouse);
-
-  if (withHand && style === "realistic") root.add(buildHand(M));
+  // Mirror the whole prototype so it is a right-hand mouse: the thumb stick ends up on the left.
+  const side = new THREE.Group();
+  side.scale.x = -1;
+  side.add(mouse);
+  if (withHand && style === "realistic") side.add(buildHand(M));
+  root.add(side);
   return { root, wheel };
 }
 
@@ -384,7 +402,7 @@ function buildHand(M: Mats) {
     { x: 1.2, r: 0.9, k: -1.1, len: [3.7, 2.5, 2.1], pad: 1.0 },
     { x: 3.65, r: 0.86, k: -0.6, len: [3.3, 2.2, 1.9], pad: 1.0 },
   ];
-  const tipZ = [-5.7, -8.4, -8.6, -8.4];
+  const tipZ = [-7.5, -8.4, -8.6, -8.4];
   fingers.forEach((f, i) => {
     const tipY = platformY(f.x, tipZ[i]) + f.r + 0.12;
     const kn = new THREE.Vector3(f.x, 5.25, f.k);
