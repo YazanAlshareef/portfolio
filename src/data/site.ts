@@ -80,7 +80,7 @@ export const projects: Project[] = [
     summary: "A game I built for a university programming course, using object-oriented C++.",
     stack: ["C++"],
     status: "done",
-    repo: "https://github.com/YazanAlshareef/CPP-pokimone-game",
+    repo: "https://github.com/YazanAlshareef/pokemon-game",
   },
   {
     title: "Excel Sales Dashboard",
