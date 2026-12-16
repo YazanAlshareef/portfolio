@@ -521,10 +521,13 @@ const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 export default function ProjectScene({
   theme,
   on,
+  fade = 1,
   origin,
 }: {
   theme?: Theme;
   on: boolean;
+  /** 0 to 1: dims the background as the text below the projects scrolls in. */
+  fade?: number;
   /** Where the burst starts: the centre of the project picture. */
   origin?: () => { x: number; y: number } | null;
 }) {
@@ -756,7 +759,7 @@ export default function ProjectScene({
       data-theme={theme}
       aria-hidden="true"
       className="scene-canvas pointer-events-none fixed inset-0 -z-10 size-full transition-opacity duration-300"
-      style={{ opacity: on ? 1 : 0 }}
+      style={{ opacity: on ? fade : 0 }}
     />
   );
 }

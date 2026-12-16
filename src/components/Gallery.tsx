@@ -36,6 +36,7 @@ export default function Gallery({ slides }: { slides: Project[] }) {
   );
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
+  const [fade, setFade] = useState(1);
 
   const maxLeft = () => {
     const el = track.current;
@@ -186,6 +187,9 @@ export default function Gallery({ slides }: { slides: Project[] }) {
       const top = s.getBoundingClientRect().top;
       const end = line.getBoundingClientRect().bottom;
       setInView(top < window.innerHeight * 0.75 && end > 0);
+      // Dim the background over the last stretch so the text under the cards stays readable.
+      const t = Math.min(1, Math.max(0, end / (window.innerHeight * 0.55)));
+      setFade(Math.round(t * t * (3 - 2 * t) * 20) / 20);
     };
     const onScroll = () => {
       if (!tick) tick = requestAnimationFrame(check);
@@ -266,6 +270,7 @@ export default function Gallery({ slides }: { slides: Project[] }) {
       <ProjectScene
         theme={slides[active]?.theme}
         on={inView}
+        fade={fade}
         origin={getOrigin}
       />
       <div
