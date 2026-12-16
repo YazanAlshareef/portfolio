@@ -109,14 +109,42 @@ export default function Home() {
         </div>
 
         <div className="mx-auto grid w-full max-w-6xl flex-1 items-end gap-10 px-4 pt-28 pb-12 sm:px-6 lg:grid-cols-[1fr_auto]">
-          <h1 className="font-semibold leading-[0.86] tracking-[-0.045em] text-[clamp(3.6rem,12vw,10.5rem)]">
-            <span className="sr-only">{profile.name}</span>
-            <Letters text={first} />
-            <br />
-            <span className="font-serif font-normal italic tracking-[-0.02em] text-accent">
-              <Letters text={last} offset={first.length} />
-            </span>
-          </h1>
+          <div>
+            <h1 className="font-semibold leading-[0.86] tracking-[-0.045em] text-[clamp(3.6rem,12vw,10.5rem)]">
+              <span className="sr-only">{profile.name}</span>
+              <Letters text={first} />
+              <br />
+              <span className="font-serif font-normal italic tracking-[-0.02em] text-accent">
+                <Letters text={last} offset={first.length} />
+              </span>
+            </h1>
+            <nav
+              aria-label="Profiles"
+              className="fade-in mt-8 flex flex-wrap gap-3"
+              style={{ "--d": "0.9s" } as CSSProperties}
+            >
+              <a
+                href={profile.linkedin}
+                data-magnetic
+                className="btn btn-accent px-7 py-3.5 text-base"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn
+                <span className="ml-2 font-mono text-xs opacity-70">in/yazanalshareef</span>
+              </a>
+              <a
+                href={profile.github}
+                data-magnetic
+                className="btn btn-accent px-7 py-3.5 text-base"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+                <span className="ml-2 font-mono text-xs opacity-70">YazanAlshareef</span>
+              </a>
+            </nav>
+          </div>
 
           {/* The photo at its original 3:2 shape and full resolution, not cropped or resized. */}
           <div className="portrait-reveal relative aspect-3/2 w-full max-w-md overflow-hidden rounded-[1.25rem] border border-line lg:w-[26rem] xl:w-[30rem]">
@@ -149,20 +177,22 @@ export default function Home() {
               <a
                 href={`mailto:${profile.email}`}
                 data-magnetic
-                className="btn btn-accent"
+                className="btn"
               >
                 Email me
               </a>
             )}
-            <a
-              href={profile.github}
-              data-magnetic
-              className="btn"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
+            {profile.resume && (
+              <a
+                href={profile.resume}
+                data-magnetic
+                className="btn"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Resume (PDF)
+              </a>
+            )}
           </div>
         </div>
       </section>
