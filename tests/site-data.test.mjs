@@ -41,3 +41,37 @@ test("every project screenshot exists in public/ and has alt text", async () => 
     assert.ok(p.image.alt.trim().length > 20, `short alt: ${p.title}`);
   }
 });
+
+test("every slideshow project says what was built and which tools were used", () => {
+  for (const p of all) {
+    if (!p.image) continue;
+    assert.ok(p.built && p.built.length >= 2, `needs built points: ${p.title}`);
+    assert.ok(p.tools && p.tools.length >= 3, `needs tools: ${p.title}`);
+    assert.ok(p.demo || p.repo || p.codeNote, `needs a demo or repo link: ${p.title}`);
+  }
+});
+
+test("every project has a real image", () => {
+  for (const p of projects) assert.ok(p.image, `no visual: ${p.title}`);
+});
+
+test("every skill says what it enables and where it was used", async () => {
+  const { skills } = await import("../src/data/site.ts");
+  for (const s of skills) {
+    assert.ok(s.enables.length > 20 && s.used.length > 5, s.name);
+  }
+});
+
+test("the ranking lists every project exactly once", async () => {
+  const { projects: ranked } = await import("../src/data/site.ts");
+  assert.equal(new Set(ranked.map((p) => p.title)).size, ranked.length);
+  assert.deepEqual(ranked.slice(0, 3).map((p) => p.title), ["BridgeKnowledge", "FinWise", "Pokemon Game in C++"]);
+});
+
+test("every project has one employer line with no invented numbers", async () => {
+  const { projects: all } = await import("../src/data/site.ts");
+  for (const p of all) {
+    assert.ok(p.proof && p.proof.length > 20, `no proof line: ${p.title}`);
+    assert.ok(!/\d/.test(p.proof), `proof line has a number: ${p.title}`);
+  }
+});

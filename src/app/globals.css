@@ -29,10 +29,11 @@
 
 html {
   background: var(--ink);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--ink);
+  overflow-x: clip;
   color: var(--paper);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
@@ -101,8 +102,9 @@ body {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  /* room for the italic serif's overhang, so the last letter is not clipped */
+  padding: 0.12em 0.16em 0.3em 0.04em;
+  margin: -0.12em -0.16em -0.3em -0.04em;
 }
 .rise {
   display: inline-block;
@@ -207,26 +209,93 @@ body {
 
 /* ---------- Gallery ---------- */
 .gallery-track {
+  --edge: 1rem;
+  --g: 1.5rem;
+  position: relative;
+  container-type: inline-size;
   display: flex;
-  gap: clamp(1rem, 3vw, 2.5rem);
+  gap: var(--g);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
-  padding-inline: max(1rem, calc((100vw - 72rem) / 2));
+  /* Spans from the heading's "M" to the right end of the arrow buttons: anything scrolled past either edge is cut off. */
+  margin-inline: var(--edge);
+  /* A card is two thirds of the strip, so a quarter of each neighbour shows beside it. */
+  --cw: calc((100cqw - 2 * var(--g)) / 1.5);
 }
 .gallery-track::-webkit-scrollbar {
   display: none;
 }
-.gallery-track > * {
+.gallery-track > [data-slide] {
+  flex: 0 0 var(--cw);
   scroll-snap-align: center;
 }
-/* When GSAP pins the section, the track is moved by transform instead. */
-.is-pinned .gallery-track {
-  overflow: visible;
-  scroll-snap-type: none;
+.gallery-track > .gallery-spacer {
+  flex: 0 0 calc(var(--cw) / 4);
+}
+@media (max-width: 767px) {
+  .gallery-track {
+    --cw: calc(100cqw - 3rem);
+  }
+  .gallery-track > .gallery-spacer {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .gallery-track {
+    scroll-snap-type: x mandatory;
+  }
+}
+/* On a desktop screen the whole card fits on one screen: picture, text, tools and buttons. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .gallery-card {
+    height: max(34rem, calc(100dvh - 15rem));
+  }
 }
 
-/* Shutter slats over each slide image. */
+/* Each project paints its own colour into the card, tags, dots and buttons. */
+.pc-card {
+  border-color: rgba(var(--pc), 0.55);
+  background:
+    linear-gradient(160deg, rgba(var(--pc), 0.24), rgba(var(--pc), 0.06) 60%),
+    rgba(14, 13, 11, 0.62);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 30px 80px -30px rgba(var(--pc), 0.55);
+}
+.pc-dot {
+  background: rgb(var(--pc));
+  box-shadow: 0 0 8px rgba(var(--pc), 0.8);
+}
+.pc-chip {
+  border: 1px solid rgba(var(--pc), 0.55);
+  background: rgba(var(--pc), 0.12);
+  color: rgb(var(--pc));
+}
+.pc-btn {
+  background: rgb(var(--pc));
+  color: #0e0d0b;
+  border-color: rgb(var(--pc));
+}
+.pc-btn:hover {
+  filter: brightness(1.12);
+}
+.pc-btn-ghost {
+  border-color: rgba(var(--pc), 0.8);
+  color: rgb(var(--pc));
+  background: rgba(var(--pc), 0.1);
+}
+.pc-btn-ghost:hover {
+  background: rgba(var(--pc), 0.22);
+}
+.pc-label {
+  color: rgb(var(--pc));
+}
+.pc-bar {
+  background: rgb(var(--pc));
+  transition: background-color 0.6s;
+}
+
+/* Shutter slats over each slide image. They open once, when the slide first shows. */
 .slats {
   position: absolute;
   inset: 0;
@@ -235,9 +304,28 @@ body {
   pointer-events: none;
 }
 .slats span {
-  background: var(--ink);
+  background: var(--ink-2);
   transform-origin: right;
   transform: scaleX(0);
+}
+[data-in] .slats span {
+  animation: slat-open 0.8s var(--ease-out) both;
+}
+@keyframes slat-open {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- Nav hides while scrolling down, returns on scroll up ---------- */
+.site-nav {
+  transition: transform 0.45s var(--ease-out);
+}
+.site-nav[data-hidden="true"] {
+  transform: translateY(-110%);
 }
 
 /* ---------- Project index rows ---------- */
@@ -253,7 +341,111 @@ body {
   color: var(--accent);
 }
 
+/* ---------- Crew: four original SVG characters ---------- */
+.crew-btn {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+}
+.crew-pupil {
+  transform: translate(calc(var(--ex, 0) * 2.4px), calc(var(--ey, 0) * 2.4px));
+  transition: transform 0.12s linear;
+}
+.crew-bob {
+  animation: crew-bob 3.2s ease-in-out infinite;
+  transform-origin: 50% 95%;
+}
+.crew-btn:hover .crew-bob {
+  animation-duration: 1.2s;
+}
+.crew-hop {
+  animation: crew-hop 0.6s var(--ease-out) 1, crew-bob 3.2s ease-in-out 0.6s infinite;
+}
+.crew-blink {
+  animation: crew-blink 5s infinite;
+}
+.crew-sway {
+  animation: crew-sway 2.8s ease-in-out infinite;
+}
+.crew-float {
+  animation: crew-float 3s ease-in-out infinite;
+}
+@keyframes crew-bob {
+  50% {
+    transform: translateY(-4px) scaleY(1.015);
+  }
+}
+@keyframes crew-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(-26px) scale(0.96, 1.05);
+  }
+  60% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+@keyframes crew-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes crew-sway {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes crew-float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.crew-bubble {
+  --bx: -50%;
+  opacity: 0;
+  transform: translate(var(--bx), 6px) scale(0.9);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+.crew-bubble[data-open="true"] {
+  opacity: 1;
+  transform: translate(var(--bx), 0) scale(1);
+}
+/* The outer two bubbles stay inside the screen on narrow phones. */
+@media (max-width: 40rem) {
+  .crew-bubble[data-edge="start"] {
+    --bx: 0%;
+    left: 0;
+  }
+  .crew-bubble[data-edge="end"] {
+    --bx: 0%;
+    left: auto;
+    right: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .crew-bob,
+  .crew-hop,
+  .crew-blink,
+  .crew-sway,
+  .crew-float,
+  .crew-pupil,
+  .crew-bubble {
+    animation: none;
+    transition: none;
+  }
   .shutter {
     display: none;
   }
@@ -265,10 +457,83 @@ body {
   }
   .btn::before,
   .index-row,
-  .draw {
+  .draw,
+  .site-nav {
     transition: none;
   }
   .index-row:hover {
     padding-left: 0;
   }
+}
+
+/* ---------- Purple hacker backdrop (hero) and About detail ---------- */
+.hacker-scan {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 4px);
+  mix-blend-mode: multiply;
+}
+.hacker-grid {
+  background-image:
+    linear-gradient(to right, rgb(168 85 247 / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(168 85 247 / 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(500px) rotateX(62deg) translateY(-12%);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, black 10%, transparent 75%);
+  animation: grid-drift 3.2s linear infinite;
+}
+@keyframes grid-drift {
+  to {
+    background-position: 0 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hacker-grid {
+    animation: none;
+  }
+}
+
+.site-nav a[data-active="true"] {
+  background-size: 100% 1px;
+}
+
+
+/* Only one full-page background at a time: the project scene replaces the network. */
+[data-scene="on"] .net,
+[data-scene="on"] .flow,
+[data-scene="on"] .world {
+  opacity: 0 !important;
+}
+
+/* Mouse project: the finger pads light up one after another. */
+@keyframes mouse-pad {
+  0%, 60%, 100% { filter: none; }
+  25% { filter: brightness(1.45) saturate(1.2); }
+}
+.mouse-pad { animation: mouse-pad 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mouse-pad { animation: none; }
+}
+
+/* Football strip */
+.football-anim .fb-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #cfd3d8 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+  offset-path: path("M60 84 Q 80 10 100 84 T 300 84 T 500 84 T 300 84 T 100 84");
+  offset-rotate: 0deg;
+  animation: fb-pass 6s linear infinite;
+}
+@keyframes fb-pass { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.football-anim .fb-player { animation: fb-bob 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.football-anim .fb-p1 { animation-delay: .3s; }
+.football-anim .fb-p2 { animation-delay: .6s; }
+@keyframes fb-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .football-anim .fb-ball { animation: none; offset-distance: 25%; }
+  .football-anim .fb-player { animation: none; }
 }
