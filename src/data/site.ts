@@ -5,7 +5,7 @@ export const profile = {
   name: "Yazan Alshareef",
   headline: "I build AI apps, data tools and automations that ship with tests.",
   intro:
-    "Computer Science student (AI and ML) at Adelaide University. My projects are public on GitHub, and several have live demos you can open.",
+    "Computer Science student (AI and ML) at Adelaide University. Most of my projects are public on GitHub, and several have live demos you can open.",
   location: "Adelaide, Australia",
   github: "https://github.com/YazanAlshareef",
   linkedin: "https://www.linkedin.com/in/yazanalshareef",
@@ -141,7 +141,6 @@ const projectList: Project[] = [
       "A smart budgeting tool that banks and finance platforms could embed for their own customers. It started as a hackathon idea and I'm developing it further.",
     stack: ["React", "TypeScript", "Express", "Gemini API"],
     status: "building",
-    repo: "https://github.com/YazanAlshareef/FinWise",
     demo: "https://fin-wise-2q8c.vercel.app",
   },
   {
@@ -174,7 +173,6 @@ const projectList: Project[] = [
     stack: ["TypeScript", "Vite", "Node server"],
     status: "done",
     demo: "https://quran-henna-psi.vercel.app",
-    repo: "https://github.com/YazanAlshareef/Hafiz_alquran",
   },
   {
     title: "Keys of Dunya",
@@ -205,7 +203,6 @@ const projectList: Project[] = [
     stack: ["TypeScript", "Vite", "Python"],
     status: "done",
     demo: "https://keys-of-dunya.vercel.app",
-    repo: "https://github.com/YazanAlshareef/keys-of-dunya",
   },
   {
     title: "Pokemon Game in C++",
